@@ -20,9 +20,11 @@
 #    cookie is withheld and the app bounces back to /login forever. Page and API have to share
 #    a scheme. Serving both over https satisfies that and gets HTTP/2 at the same time.
 #
-# Usage (run Caddy on the host — NOT in Docker; containers break HTTP/2):
-#   caddy trust            # one-time: trust Caddy's local CA (needs admin / UAC)
+# Usage (run Caddy directly in the VM, NOT in Docker; containers break HTTP/2):
 #   caddy run              # auto-loads this Caddyfile from the repo root
+#
+# The browser is outside the VM, so its machine has to trust this Caddy's local CA. See "Dev
+# ports" in CLAUDE.md.
 #
 # Each upstream keeps its own Host header so Vite's host checks and Better Auth's
 # BETTER_AUTH_URL (http://localhost:3543) still match, and the session cookie stays host-only
@@ -30,20 +32,10 @@
 #
 # Ports: every MCMEC port sits in one block. Browse on 3443-3448; each proxies to the upstream
 # carrying the same last two digits one hundred above, 3543-3548. The rule is *upstream = browse
-# port + 100*, so a URL in the address bar names the port behind it without a lookup. The Caddy
-# admin endpoint is on 2020.
-#
-# The block avoids 3000, 3001, 3002, 4173, 5173-5176, 55432, 80 and 2019, which the concurrent
-# project on this machine reserves (see CLAUDE.md). The upstreams used to be 3001-3007, and that
-# is exactly what went wrong: that project's docker-compose maps ElectricSQL to host 3001 and
-# took central's port out from under it, with `strictPort` reporting it as a dead upstream rather
-# than as a collision. 30xx was never a range we could sit adjacent to safely.
+# port + 100*, so a URL in the address bar names the port behind it without a lookup.
 
-# Move the admin endpoint off the default :2019 so this instance can coexist with another
-# Caddy already running, and skip the automatic HTTP->HTTPS redirect listener (it would try to
-# bind :80, already taken on Windows by http.sys / the other Caddy).
+# No HTTP->HTTPS redirect listener: it would bind :80, which needs root.
 {
-	admin localhost:2020
 	auto_https disable_redirects
 }
 

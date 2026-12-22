@@ -40,7 +40,7 @@ const note = noteFlag !== -1 ? args[noteFlag + 1] : "";
 const BRANCH = "develop";
 const MARKER = "deploy/staging-release.txt";
 
-/** No shell: `git` is a real executable, and a shell would mangle multi-word args on Windows. */
+/** No shell, so a multi-word commit message needs no escaping. */
 function git(...gitArgs) {
 	return execFileSync("git", gitArgs, {
 		encoding: "utf8",

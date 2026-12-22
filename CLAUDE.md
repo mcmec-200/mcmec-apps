@@ -25,12 +25,13 @@ and shouldn't be opened directly.
 | 3444 | 3544 | central |
 | 3448 | 3548 | public |
 
-**Upstream = browse port + 100.** Every MCMEC port is one of these six plus 2020, and the
-two columns carry the same last two digits, so a URL in the address bar names the port behind
-it without a lookup.
+**Upstream = browse port + 100.** The two columns carry the same last two digits, so a URL in the
+address bar names the port behind it without a lookup.
 
-Caddy's admin endpoint is on 2020. Start it with `caddy trust` (once) then `caddy run` from
-the repo root.
+Start Caddy with `caddy run` from the repo root. The browser runs on the Windows host, not in the
+dev VM, so the host has to trust Caddy's local CA once: copy
+`~/.local/share/caddy/pki/authorities/local/root.crt` to the host and import it into Trusted Root
+Certification Authorities. (`caddy trust` only covers clients inside the VM.)
 
 Caddy is a **separate process from `pnpm dev`** — `pnpm dev` only starts the Vite/API upstreams
 in the right-hand column. Without `caddy run` in its own terminal, the https browse ports do not
@@ -48,25 +49,10 @@ Each app's `server.hmr.clientPort` points at its https port so the HMR socket is
 as mixed content. `apps/public`'s server-side `API_URL` stays on plain http — that's Node
 calling localhost, not the browser.
 
-**Do not use these ports** — a concurrent project on this machine (`F:/simmer-mosquito`) binds
-them: **3000** (its Hono server), **3001** (Docker → ElectricSQL), **3002** (its Caddy),
-**4173** (`vite preview`), **5173–5176** (its Vite servers and their Caddy fronts), **55432**
-(Docker → Postgres), and **80** / **2019** (Caddy defaults). Two of those — 3001 and 55432 —
-come up with `docker compose up` and stay up, so they are held even when nobody is running that
-project's dev servers.
-
-That list is why our upstreams are in the 35xx block and not, as they were until recently, in
-3001–3007. When that project mapped Electric to host 3001 it took `central`'s port, and the
-symptom was not a bind error: Docker's relay accepts the connection, so `pnpm dev` reported
-nothing and Caddy served a bare `Not found` on `https://localhost:3444`. **The lesson is about
-adjacency, not about 3001** — pick blocks that are ours end to end rather than ports that merely
-happen to be free today.
-
-Every Vite config here sets `strictPort: true`, so a collision we *can* detect fails loudly
-instead of silently landing on a neighbouring port (Windows will happily let two processes both
-"listen" on the same port, which makes the origin ambiguous rather than erroring). Our Caddy
-sets `admin localhost:2020` and `auto_https disable_redirects` for the same reason — the
-defaults would take 2019 and 80.
+Development happens in a Linux VM that forwards its ports to the host's `localhost`. A port the
+host already uses is not forwarded: if a browse port doesn't load, run `windevvm ports` on the
+host. Every Vite config here sets `strictPort: true`, so a collision inside the VM fails loudly
+instead of silently landing on a neighbouring port.
 
 ### Packages
 - **ui** (`packages/ui`) — Shared component library (Radix UI + Tailwind CSS v4 + shadcn pattern)
