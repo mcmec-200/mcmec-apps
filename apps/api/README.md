@@ -18,9 +18,8 @@ Stop it with `docker rm -f mcmec-api-test-db`. The suite applies the migrations 
 `src/db/triggers.sql` itself before the first test, and is idempotent — re-run it against the
 same container as often as you like. CI provisions the same database as a service container.
 
-Port **54329** is deliberate: the repo's dev ports and the ports the concurrent project
-described in `CLAUDE.md` reserves are both spoken for, and this suite **truncates tables
-between tests**. Pointing `TEST_DATABASE_URL` at a database you care about would empty it.
+Port **54329** keeps the test database off Postgres's default port, and this suite **truncates
+tables between tests**. Pointing `TEST_DATABASE_URL` at a database you care about would empty it.
 
 ### The two kinds of test here
 

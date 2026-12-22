@@ -8,16 +8,7 @@ import {
 } from "./entry-closure";
 
 describe("toRepoPath", () => {
-	it("makes a Windows module id repo-relative with forward slashes", () => {
-		expect(
-			toRepoPath(
-				"F:\\mcmec-apps\\apps\\central\\src\\apps\\hr\\gate.ts",
-				"F:\\mcmec-apps",
-			),
-		).toBe("apps/central/src/apps/hr/gate.ts");
-	});
-
-	it("handles a POSIX root and drops a query suffix", () => {
+	it("makes a module id repo-relative and drops a query suffix", () => {
 		expect(
 			toRepoPath(
 				"/home/runner/work/mcmec-apps/packages/ui/src/blocks/record-index.tsx?v=1",
@@ -29,8 +20,8 @@ describe("toRepoPath", () => {
 	it("maps a virtual wrapper of a repo file to that file, so the rule still sees it", () => {
 		expect(
 			toRepoPath(
-				"\0F:/mcmec-apps/apps/central/src/apps/hr/legacy.js?commonjs-module",
-				"F:\\mcmec-apps",
+				"\0/home/runner/work/mcmec-apps/apps/central/src/apps/hr/legacy.js?commonjs-module",
+				"/home/runner/work/mcmec-apps",
 			),
 		).toBe("apps/central/src/apps/hr/legacy.js");
 	});

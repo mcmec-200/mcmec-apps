@@ -41,21 +41,15 @@ function forbiddenReason(moduleId: string): string | null {
 }
 
 /**
- * A Rollup module id as a repo-relative, forward-slash path, which is what the rule matches.
+ * A Rollup module id as a repo-relative path, which is what the rule matches.
  * Workspace packages resolve to their real path (`packages/ui/src/...`), not through
  * node_modules. A virtual wrapper around a repo file (`\0<path>?commonjs-module`) maps to that
  * file; a purely virtual module (`\0vite/...`) and anything outside the repo are returned as is.
  */
 export function toRepoPath(moduleId: string, repoRoot: string): string {
-	const id = moduleId
-		.replace(/^\0/, "")
-		.replace(/\\/g, "/")
-		.replace(/\?.*$/, "");
-	const root = `${repoRoot.replace(/\\/g, "/").replace(/\/+$/, "")}/`;
-	// Case-insensitive because Windows drive letters arrive in either case.
-	return id.toLowerCase().startsWith(root.toLowerCase())
-		? id.slice(root.length)
-		: moduleId;
+	const id = moduleId.replace(/^\0/, "").replace(/\?.*$/, "");
+	const root = `${repoRoot.replace(/\/+$/, "")}/`;
+	return id.startsWith(root) ? id.slice(root.length) : moduleId;
 }
 
 /** Breadth-first from the entry, so each chunk's `via` is the shortest static-import chain. */
