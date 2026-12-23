@@ -7,5 +7,5 @@
 #
 # Do not edit by hand — run `pnpm stage`.
 
-released: 2026-12-23T16:59:30.494Z
-commit: b0d595c fix(api): retry a shape request when Electric drops the connection (#333)
+released: 2026-12-23T18:19:20.346Z
+commit: 46c992f test: cover sign-in failures, password links and hard loads in e2e (#343)
