@@ -112,3 +112,44 @@ test("a Staff Event is cancelled, reinstated, and saved and cancelled together",
 		})
 		.toEqual({ cancelled: true, location, touched: true });
 });
+
+test("a Staff Event's page opens on a hard load straight after it is added or edited", async ({
+	page,
+}) => {
+	// The browser answered the load from its cache (#317). Two things turn that cache off: a
+	// `page.route`, so there is none here, and a certificate Chrome doesn't trust, which Caddy's is.
+	// Locally, then, only the header below can fail; on staging the page itself can.
+	const title = `${PREFIX} Just added`;
+	const saved = () =>
+		page.waitForResponse(
+			(res) => /\/api\/commands$/.test(res.url()) && res.ok(),
+		);
+	// Two loads, so the cache would hold the table from before the event, up to date and all.
+	await page.goto("/hr/staff-events");
+	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+	await page.goto("/hr/staff-events/create");
+	await page.getByLabel("Title").fill(title);
+	await pickDate(page, "Date", `${HR_YEAR}-05-12`);
+	await page.getByLabel("All day").click();
+	const added = saved();
+	await page.getByRole("button", { name: "Add Staff Event" }).click();
+	await added;
+	await page.waitForURL((url) => !url.pathname.endsWith("/create"));
+	const shape = page.waitForResponse(/\/api\/shapes\/staff_events/);
+	await page.reload();
+	expect((await shape).headers()["cache-control"]).toBe("private, no-cache");
+	await expect(page.getByRole("heading", { name: title })).toBeVisible();
+
+	// The same stale read would open the form on the old title, and saving would put it back.
+	const renamed = `${PREFIX} Just renamed`;
+	const detail = page.url();
+	await page.getByRole("link", { name: "Edit" }).click();
+	await page.getByLabel("Title").fill(renamed);
+	const updated = saved();
+	await page
+		.getByRole("button", { name: /^(Update|Save)(?!.*Cancel)/ })
+		.click();
+	await updated;
+	await page.goto(`${detail}/edit`);
+	await expect(page.getByLabel("Title")).toHaveValue(renamed);
+});

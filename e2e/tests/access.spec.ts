@@ -7,10 +7,9 @@ const APPS: {
 	home: string;
 	holder: Role;
 	other: Role;
-	/** A screen inside the App, for a deep link and a hard refresh. */
-	screen: string;
 	homeTables: string[];
-	screenTables: string[];
+	/** Screens inside the App, each with the tables a deep link to it loads. */
+	screens: Record<string, string[]>;
 }[] = [
 	{
 		holder: "website",
@@ -27,14 +26,16 @@ const APPS: {
 		],
 		name: "Website Management",
 		other: "hr",
-		screen: "/website-management/spray-missions",
-		screenTables: [
-			"employees",
-			"insecticides",
-			"municipalities",
-			"spray_schedule_municipalities",
-			"spray_schedules",
-		],
+		screens: {
+			"/website-management/notices": ["employees", "notice_types", "notices"],
+			"/website-management/spray-missions": [
+				"employees",
+				"insecticides",
+				"municipalities",
+				"spray_schedule_municipalities",
+				"spray_schedules",
+			],
+		},
 	},
 	{
 		holder: "hr",
@@ -42,8 +43,11 @@ const APPS: {
 		homeTables: ["employees"],
 		name: "HR",
 		other: "admin",
-		screen: "/hr/holidays",
-		screenTables: ["employees", "holidays"],
+		screens: {
+			"/hr/employees": ["employees"],
+			"/hr/holidays": ["employees", "holidays"],
+			"/hr/staff-events": ["employees", "staff_events"],
+		},
 	},
 	{
 		holder: "admin",
@@ -51,8 +55,7 @@ const APPS: {
 		homeTables: ["employees"],
 		name: "Admin",
 		other: "hr",
-		screen: "/admin/users",
-		screenTables: ["employees"],
+		screens: { "/admin/users": ["employees"] },
 	},
 ];
 
@@ -69,35 +72,36 @@ for (const app of APPS) {
 				await shapes.expectOnly(...app.homeTables);
 			});
 
-			test("survives a hard refresh on a deep link", async ({
-				page,
-				shapes,
-			}) => {
-				await page.goto(app.screen);
-				await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-				await shapes.expectOnly(...app.screenTables);
-				await page.reload();
-				await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-				await expect(page).toHaveURL(new RegExp(`${app.screen}(\\?|$)`));
-			});
+			for (const [screen, tables] of Object.entries(app.screens)) {
+				test(`${screen} survives a hard refresh`, async ({ page, shapes }) => {
+					await page.goto(screen);
+					await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+					await shapes.expectOnly(...tables);
+					await page.reload();
+					await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+					await expect(page).toHaveURL(new RegExp(`${screen}(\\?|$)`));
+				});
+			}
 		});
 
 		test.describe("with another App Role", () => {
 			signedInAs(app.other);
 
-			test("refuses a deep link, keeps the URL and loads none of its tables", async ({
-				page,
-				shapes,
-			}) => {
-				await page.goto(app.screen);
-				await expect(
-					page.getByRole("heading", {
-						name: `You do not have access to ${app.name}`,
-					}),
-				).toBeVisible();
-				await expect(page).toHaveURL(new RegExp(`${app.screen}(\\?|$)`));
-				await shapes.expectOnly("employees");
-			});
+			for (const screen of Object.keys(app.screens)) {
+				test(`${screen} is refused, keeps its URL and loads no table`, async ({
+					page,
+					shapes,
+				}) => {
+					await page.goto(screen);
+					await expect(
+						page.getByRole("heading", {
+							name: `You do not have access to ${app.name}`,
+						}),
+					).toBeVisible();
+					await expect(page).toHaveURL(new RegExp(`${screen}(\\?|$)`));
+					await shapes.expectOnly("employees");
+				});
+			}
 		});
 
 		test.describe("with no linked Employee", () => {

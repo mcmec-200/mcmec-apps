@@ -39,7 +39,7 @@ windevvm up
 ```
 
 The proxy then answers for that host with a certificate of its own, which Chrome has to be told to
-trust once per VM. Without this every sign-in fails, and the page blames the password:
+trust once per VM. Without this every sign-in fails, and the page says it couldn't be completed:
 
 ```bash
 sudo apt-get install -y libnss3-tools
@@ -54,6 +54,7 @@ behind.
 
 ## Not covered
 
+- Mailing a reset link, and choosing a password with a real one.
 - Submitting a public form: Turnstile is there to stop a browser like this one.
 - The Holiday Schedule's **Next** badge and muted past Holidays, which depend on the real ones.
   `central`'s Vitest suite covers both.

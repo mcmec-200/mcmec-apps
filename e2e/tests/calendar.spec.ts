@@ -322,3 +322,31 @@ test("the Holiday Schedule reads a year at a time", async ({
 		),
 	).toBeVisible();
 });
+
+test.describe("as HR", () => {
+	signedInAs("hr");
+
+	test("a day reads the same on the card, the Calendar and in HR", async ({
+		page,
+		records,
+	}) => {
+		const day = addDays(today, 1);
+		const title = `${PREFIX} Same day everywhere`;
+		const id = await staffEvent(records, { starts_on: day, title });
+
+		await page.goto("/");
+		await expect(item(page, title)).toContainText("Tomorrow");
+
+		await openCalendar(page, day.slice(0, 7), "agenda");
+		await expect(
+			page
+				.locator("main ol > li")
+				.filter({ has: page.getByRole("heading", { name: dayShort(day) }) }),
+		).toContainText(title);
+
+		await page.goto(`/hr/staff-events/${id}`);
+		await expect(
+			page.getByText(`${dayShort(day)}, ${day.slice(0, 4)} · All day`),
+		).toBeVisible();
+	});
+});
