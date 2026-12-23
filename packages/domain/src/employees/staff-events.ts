@@ -1,5 +1,5 @@
 /**
- * `staff_events` — the five commands of a Staff Event (CONTEXT.md).
+ * `staff_events` — the five commands of a Staff Event (GLOSSARY.md).
  *
  * The meetings shape (`website/meetings.ts`), less its one precondition: a Staff Event is born
  * uncancelled, `is_cancelled` moves only through `cancelStaffEvent` / `uncancelStaffEvent`, and

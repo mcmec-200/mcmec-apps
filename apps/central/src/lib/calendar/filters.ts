@@ -52,7 +52,7 @@ export function upcomingItems(
 		.slice(0, limit);
 }
 
-/** A year's Holidays, which belong to the year they are observed in (CONTEXT.md: Holiday). */
+/** A year's Holidays, which belong to the year they are observed in (GLOSSARY.md: Holiday). */
 export function holidaysInYear(
 	items: CalendarItem[],
 	year: number,

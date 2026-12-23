@@ -7,7 +7,7 @@ import type { DisplayRequestStatus } from "@/src/lib/website-management-search";
  */
 
 /**
- * The four kinds, spelled the way `CONTEXT.md` spells them.
+ * The four kinds, spelled the way `GLOSSARY.md` spells them.
  *
  * "Mosquito Fish" and "Adult Mosquito" were the interface's own words for two of these, and
  * neither is the Commission's: the glossary says *mosquitofish* — one word, the name of the
@@ -23,7 +23,7 @@ export const REQUEST_TYPE_LABELS: Record<RequestType, string> = {
 /**
  * The two states a Public Request has.
  *
- * `CONTEXT.md` is explicit — "A Public Request is either New or Resolved; the Commission does not
+ * `GLOSSARY.md` is explicit — "A Public Request is either New or Resolved; the Commission does not
  * track work in progress on one" — and ADR 0001 records that the button convention deliberately
  * dropped `in_progress`. It survived here in the display layer, which put a third choice in the
  * status filter that no command could produce, and gave it the filled Commission Green while New,

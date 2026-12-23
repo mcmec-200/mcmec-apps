@@ -200,7 +200,7 @@ export const employees = pgTable(
 	(t) => [index("employees_user_id_idx").on(t.userId)],
 );
 
-// A day the Commission observes with its offices closed (CONTEXT.md: Holiday). The year is
+// A day the Commission observes with its offices closed (GLOSSARY.md: Holiday). The year is
 // `observed_on`'s, never stored. `observed_on` is unique because an office can only close once a
 // day: coinciding Holidays share one row with a combined name. `falls_on` is the nominal date
 // when it differs (July 4 on a Saturday is observed Friday the 3rd); null means the same day.
@@ -212,7 +212,7 @@ export const holidays = pgTable("holidays", {
 	...timestamps,
 });
 
-// A dated item every Employee should know about (CONTEXT.md: Staff Event). One row is one
+// A dated item every Employee should know about (GLOSSARY.md: Staff Event). One row is one
 // Calendar item: there is no series (#301). `ends_on` null is a single day; `start_time` null is
 // all day. `is_cancelled` moves only through the lifecycle commands.
 export const staffEvents = pgTable(

@@ -60,7 +60,7 @@ claim.
 - Public content flows one way: staff author in Website Management, and `apps/public` renders
   what was Published. There is no second authoring path.
 - The Commission's four domains — Website, Employees, Users, Reference — are bounded contexts
-  named for the work, not for the app the work happens in. `CONTEXT.md` is the ubiquitous
+  named for the work, not for the app the work happens in. `GLOSSARY.md` is the ubiquitous
   language and governs the words in every interface. Use its terms; honor its `_Avoid_` lists.
 - Lifecycle Actions (publish, archive, cancel, close, resolve) are deliberate acts performed on a
   record, never a status field someone edits and saves. ADR 0001 fixes them as buttons.
@@ -89,7 +89,7 @@ Constraints:
   `noindex, nofollow` (production included), as does staging.
 - **Anonymous intake.** Public Requests carry no identity beyond what the submitter types.
   Nothing in the public UI may imply an account, a login, or a request-status lookup.
-- **Deliberate vocabulary.** Interface copy uses `CONTEXT.md`'s terms — "Spray Mission" not
+- **Deliberate vocabulary.** Interface copy uses `GLOSSARY.md`'s terms — "Spray Mission" not
   "spray event", "Public Request" not "service request" or "ticket", "Notice" not "post".
   Note that the public-facing route is `/contact/service-request`; the URL is legacy and the
   visible language should not follow it.
@@ -113,7 +113,7 @@ Design work stays inside this identity. Improvements are craft within it, not a 
 
 ## Evidence on Hand
 
-- `CONTEXT.md` — the ubiquitous language, authoritative for terminology.
+- `GLOSSARY.md` — the ubiquitous language, authoritative for terminology.
 - `docs/adr/0001-lifecycle-actions-are-buttons.md` — the one recorded architectural decision.
 - Real brand imagery in `apps/api/assets/`, served at `/assets/*`.
 - `packages/ui` — the incumbent design system: tokens in `styles/globals.css`, the shared
@@ -131,7 +131,7 @@ on a published Insecticide label or SDS.
    Archived Notices stay visible because the public record must show they existed.
 2. **One urgent question, answered fast.** A resident's path to the spray schedule, a notice, or
    a request form is the public site's whole job; everything else defers to it.
-3. **Speak the Commission's language.** `CONTEXT.md` governs interface copy across every app.
+3. **Speak the Commission's language.** `GLOSSARY.md` governs interface copy across every app.
    Consistent naming is a correctness requirement, not a style preference.
 4. **One design system, every frontend.** `packages/ui` is the single visual authority. A pattern
    solved once is solved for every MCMEC frontend that exists now and every one added later;

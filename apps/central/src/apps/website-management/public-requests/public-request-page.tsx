@@ -107,7 +107,7 @@ export function PublicRequestPage() {
 	const status = request.status as RequestStatus;
 
 	// One button per legal transition, not a dropdown of states (ADR 0001). The dropdown this
-	// replaces offered `in_progress` as a third equal choice, which `CONTEXT.md` rejects — a
+	// replaces offered `in_progress` as a third equal choice, which `GLOSSARY.md` rejects — a
 	// request is either New or Resolved. So no command mints it, and the only thing that can be
 	// done to a request that already holds it is resolve it.
 	//

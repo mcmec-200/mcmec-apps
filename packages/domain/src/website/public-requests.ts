@@ -25,7 +25,7 @@
  *
  * `status` appears in no payload. A request is born `new`, and the two transitions that exist
  * are named. `in_progress` is a third enum value that no command mints — ADR 0001 dropped it from
- * the UI because `CONTEXT.md` says a request is either New or Resolved, and the button convention
+ * the UI because `GLOSSARY.md` says a request is either New or Resolved, and the button convention
  * made the drift visible where a `<Select>` had been assigning all three states equally. The
  * value stays in the `pgEnum` because existing rows may hold it; `resolveRequest` accepts one.
  *

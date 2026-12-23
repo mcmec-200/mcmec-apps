@@ -1,7 +1,7 @@
 /**
  * `notice_types` — the three commands of #134's vocabulary (W-1…3).
  *
- * A Notice Category is a grouping the Commission names (CONTEXT.md); the table is called
+ * A Notice Category is a grouping the Commission names (GLOSSARY.md); the table is called
  * `notice_types` and the commands are not, because the glossary says "category" and the column
  * name is a fact about Postgres rather than about the domain.
  *
