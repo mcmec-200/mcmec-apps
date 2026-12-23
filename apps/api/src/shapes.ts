@@ -5,7 +5,7 @@
 // (authorization — the client can never widen it), append ELECTRIC_SECRET, and reverse-proxy
 // to Electric. Read rules mirror the old Postgres RLS SELECT policies.
 
-import type { Context } from "hono";
+import type { Context, MiddlewareHandler } from "hono";
 import { getSessionInfo, type SessionInfo } from "./session";
 
 // Server-injected shape params, or null to DENY the request.
@@ -91,7 +91,7 @@ const SAFE_PARAMS = [
 //   - sanitize the request BODY instead of the query string — strip any client-supplied
 //     `table`/`where`/`columns`/`secret` and inject the policy's server-side, since the
 //     allowlist below only guards the URL,
-//   - keep the cache headers below on the POST responses too.
+//   - keep `shapeCacheHeaders` on the POST route too.
 // The security property itself still holds either way — Electric intersects the subset with
 // the shape's `where` regardless of how the request is framed.
 const SAFE_PARAM_PREFIX = "subset__";
@@ -122,6 +122,22 @@ async function fetchElectric(url: URL): Promise<Response> {
 		return await fetch(url);
 	}
 }
+
+// Sets the cache headers on every answer from the shape route: Electric's, the proxy's own
+// refusals, and an uncaught error, which Hono has already turned into a response by the time
+// `next()` resolves.
+//
+// Electric marks its responses cacheable (a catch-up for 60s, the initial snapshot for a week) so
+// a CDN can collapse requests. We have no CDN, and in the browser that cache is a bug: a fresh
+// page whose catch-up comes from it reaches up-to-date without a row written a moment ago, and a
+// record route 404s or an edit form opens on old values (#317).
+//
+// Vary on Cookie so caches never mix authenticated and anonymous shapes.
+export const shapeCacheHeaders: MiddlewareHandler = async (c, next) => {
+	await next();
+	c.header("cache-control", "private, no-cache");
+	c.header("vary", "cookie");
+};
 
 export async function shapeProxy(c: Context): Promise<Response> {
 	const table = c.req.param("table");
@@ -164,23 +180,13 @@ export async function shapeProxy(c: Context): Promise<Response> {
 	} catch (e) {
 		// The Electric client retries a 5xx with backoff, so the browser recovers from this.
 		console.error(`[shapes] Electric request failed for ${table}`, e);
-		return c.json({ error: "electric unavailable" }, 502, {
-			"cache-control": "private, no-cache",
-			vary: "cookie",
-		});
+		return c.json({ error: "electric unavailable" }, 502);
 	}
 
-	// Stream Electric's response back. Drop encoding/length (undici already decoded the body),
-	// and Vary on Cookie so caches never mix authenticated and anonymous shapes.
+	// Stream Electric's response back. Drop encoding/length (undici already decoded the body).
 	const headers = new Headers(electricRes.headers);
 	headers.delete("content-encoding");
 	headers.delete("content-length");
-	headers.set("vary", "cookie");
-	// Electric marks its responses cacheable (a catch-up for 60s, the initial snapshot for a
-	// week) so a CDN can collapse requests. We have no CDN, and in the browser that cache is a
-	// bug: a fresh page whose catch-up comes from it reaches up-to-date without a row written a
-	// moment ago, and a record route 404s or an edit form opens on old values (#317).
-	headers.set("cache-control", "private, no-cache");
 
 	return new Response(electricRes.body, {
 		status: electricRes.status,
