@@ -14,11 +14,12 @@ Five services per environment, in one Railway project (`mcmec`):
 | `electric` | Docker image | ElectricSQL sync | no |
 | `api` | git → repo | Hono API + shape proxy | no |
 | `central` | git → repo | static SPA (`dist/`) | yes |
-| `public` | git → repo | SSR (Nitro) | **no** |
+| `public` | git → repo | SSR (Nitro) | staging only |
 
 The staff app is **Serverless (app sleep)** — it is a low-traffic internal tool, and
-Railway zeroes idle cost regardless of how many services exist. `public` stays always-on so
-search engines never hit a cold boot.
+Railway zeroes idle cost regardless of how many services exist. In production, `public`
+stays always-on so search engines never hit a cold boot. Staging has no such visitors, so there it
+sleeps too, and the first request after a quiet spell is slow.
 
 They are separate services rather than one combined static server so each app deploys
 independently: a Railway service is one build producing one container, so bundling them would
@@ -404,7 +405,8 @@ For each service:
 4. Confirm the build variables (the CLI can set these ahead of time). On `public`, that includes
    `PUBLIC_ENV`. Never create `NIXPACKS_NODE_VERSION` — Railpack ignores it and its presence
    invites someone to "fix" a build by changing it.
-5. Enable Serverless on `central`; leave `public` always-on.
+5. Enable Serverless on `central`, and on `public` in staging only; production `public` stays
+   always-on.
 6. Add the custom domain and the matching DNS CNAME.
 7. Add the new origin to the `api` service's `TRUSTED_ORIGINS` (not needed for `public`).
 8. Once the API's own domain resolves, update `BETTER_AUTH_URL` to match and redeploy.
@@ -447,9 +449,8 @@ What sync carried, when production was built from staging:
 >
 > Setting a variable *without* `--skip-deploys` triggers the rebuild that re-bakes it.
 
-Sync also does not carry the Serverless toggle, and it will happily propagate a setting that is
-wrong at the source: staging had `public` on Serverless, which contradicts the always-on rule
-above. Check it per service rather than assuming the source environment is right.
+Sync also does not carry the Serverless toggle, and the environments differ on purpose: `public`
+sleeps on staging and must not in production. Set it per service after a sync.
 
 Finally, a health check on a Serverless service can take longer than a naive timeout allows — a
 cold boot plus TLS negotiation exceeded `curl --max-time 12` repeatedly and reported `000` on a
