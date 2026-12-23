@@ -1,5 +1,5 @@
 /**
- * The Calendar's one item shape (CONTEXT.md: Calendar), and its order.
+ * The Calendar's one item shape (GLOSSARY.md: Calendar), and its order.
  *
  * Every source — Staff Events, Holidays, Meetings, Spray Missions — is mapped into this before
  * anything draws it (see ./mappers). It holds local days (`YYYY-MM-DD`) and local times
@@ -18,7 +18,7 @@ export type CalendarSource =
 /**
  * `delayed` is a Spray Mission's original date once it has been put off; `rainDate` is the extra
  * item drawn on the rain date itself, and `completed` a mission carried out (on its rain date, if
- * it has one — CONTEXT.md: Mission Status).
+ * it has one — GLOSSARY.md: Mission Status).
  */
 export type CalendarItemStatus =
 	| "normal"

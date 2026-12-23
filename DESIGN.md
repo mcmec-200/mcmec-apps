@@ -524,7 +524,7 @@ One deliberate exemption: a **confirming register**, like the dashboard's "What 
 - **Do** let borders in Rule (`oklch(0.8 0.02 150)`) carry structure. Reach for a border before a shadow, every time.
 - **Do** spell out record state as a word inside the badge, with color as reinforcement only.
 - **Do** compose staff screens from `mcmec-layout` and `packages/ui`. A pattern solved once is solved for all five frontends and every one added later.
-- **Do** use the `CONTEXT.md` vocabulary in visible copy — "Spray Mission," "Public Request," "Notice" — regardless of what a legacy route path says.
+- **Do** use the `GLOSSARY.md` vocabulary in visible copy — "Spray Mission," "Public Request," "Notice" — regardless of what a legacy route path says.
 - **Do** cap reading measure at 65–75ch on the public site and keep `max-w-7xl` as the outer bound everywhere.
 - **Do** preserve the opaque `3px` focus ring on every interactive element, inverted to the pale foreground on Commission Green. It is the only focus treatment in the system, and it must be measured against the ground it lands on.
 - **Do** keep uppercase and letterspacing structural — the public footer's identity block and column headings, and the staff rail's group labels, nothing else.

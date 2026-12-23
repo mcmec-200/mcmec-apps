@@ -320,7 +320,7 @@ The five canonical triage roles, each label string equal to its name (`needs-tri
 
 ### Domain docs
 
-Single-context — one root `CONTEXT.md` plus `docs/adr/`, created lazily. See `docs/agents/domain.md`.
+Single-context — one root `GLOSSARY.md` plus `docs/adr/`, created lazily. See `docs/agents/domain.md`.
 
 <!-- intent-skills:start -->
 ## TanStack DB Skill Mappings

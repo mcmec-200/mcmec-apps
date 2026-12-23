@@ -118,7 +118,7 @@ type SprayMissionRow = Pick<
  * | Completed | null      | original, completed                                           |
  *
  * A Completed mission that still carries a rain date was carried out on its rain date
- * (CONTEXT.md: Mission Status), which is why its original date reads as delayed.
+ * (GLOSSARY.md: Mission Status), which is why its original date reads as delayed.
  */
 export function fromSprayMission(mission: SprayMissionRow): CalendarItem[] {
 	const original = dayOfUtcDate(new Date(mission.mission_date));

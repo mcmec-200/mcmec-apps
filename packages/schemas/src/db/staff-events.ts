@@ -1,7 +1,7 @@
 import z from "zod";
 
 /**
- * Staff Events (CONTEXT.md: Staff Event) — a dated item every Employee should know about.
+ * Staff Events (GLOSSARY.md: Staff Event) — a dated item every Employee should know about.
  *
  * Days are `YYYY-MM-DD` strings and times `HH:MM[:SS]` strings, never Dates, so the day cannot
  * slip (#298). `ends_on` null is a single day; `start_time` null is all day.

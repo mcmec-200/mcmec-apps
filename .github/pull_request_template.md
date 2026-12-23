@@ -10,7 +10,7 @@
 - [ ] No secrets committed
 
 ### If this PR includes Drizzle migrations:
-> **Warning:** Migrations auto-apply on deploy — to staging on merge to `develop`, and to the production database on merge to `main`.
+> **Warning:** Migrations auto-apply on deploy — to staging on `pnpm run stage`, and to the production database on merge to `main`.
 
 - [ ] Migration generated with `pnpm --filter api db:generate` (not hand-written)
 - [ ] Migration applied and tested against staging

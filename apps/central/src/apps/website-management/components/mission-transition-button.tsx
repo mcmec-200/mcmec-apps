@@ -38,7 +38,7 @@ import type { MissionTransition } from "../lib/spray-mission-transitions";
  *   public schedule, which is the forward act and the undo for the other two.
  * - **Ask first** — Cancel and Mark Complete. An `AlertDialog` naming the mission and saying
  *   what the public will see, per DESIGN.md's Confirm Is For The Public rule.
- * - **Ask for a rain date** — Delay. A `Dialog` with a real date field, because `CONTEXT.md`
+ * - **Ask for a rain date** — Delay. A `Dialog` with a real date field, because `GLOSSARY.md`
  *   says a Delayed mission carries a rain date and the button used not to ask for one.
  *
  * The rain date rides back out through `onAct` rather than being written here: the caller owns

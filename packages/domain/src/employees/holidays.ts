@@ -1,7 +1,7 @@
 /**
  * `holidays` — three commands: create, update, delete.
  *
- * A Holiday has no lifecycle (CONTEXT.md: Holiday). One adopted in error, or revoked, is deleted;
+ * A Holiday has no lifecycle (GLOSSARY.md: Holiday). One adopted in error, or revoked, is deleted;
  * nothing is ever "cancelled" about a day the Commission closes. So the update is plain
  * `updateHoliday` rather than `update…Details`: the suffix exists to set the detail fields apart
  * from lifecycle commands, and here there are none.

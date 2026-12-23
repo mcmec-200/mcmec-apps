@@ -65,7 +65,7 @@ export function validateMissionsSearch(
 }
 
 /**
- * The two states a Public Request is shown in. `CONTEXT.md`: a Public Request is either New or
+ * The two states a Public Request is shown in. `GLOSSARY.md`: a Public Request is either New or
  * Resolved. A legacy `in_progress` row displays, and filters, as New.
  */
 export const REQUEST_STATUSES = ["new", "resolved"] as const;

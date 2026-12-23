@@ -562,7 +562,7 @@ export function commissionToday(now: Date = new Date()): string {
 
 /**
  * The year a `YYYY-MM-DD` day belongs to. Read off the text, not through a Date, so no zone can
- * move it — the day a Holiday is observed decides its year (CONTEXT.md: Holiday).
+ * move it — the day a Holiday is observed decides its year (GLOSSARY.md: Holiday).
  */
 export function yearOf(day: string): number {
 	return Number(day.slice(0, 4));

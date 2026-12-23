@@ -7,7 +7,7 @@ type StaffEvents = CentralCollection<"staffEvents">;
 
 /**
  * Cancel Event / Reinstate, in one place for the list's row menu, the detail view and the edit
- * form. A cancelled Staff Event stays on the Calendar marked as such (CONTEXT.md: Cancelled), so
+ * form. A cancelled Staff Event stays on the Calendar marked as such (GLOSSARY.md: Cancelled), so
  * the opposite of cancelling is Reinstate rather than delete.
  *
  * `save` is the edit form's half of a Save-and-X: the changed details travel with the lifecycle

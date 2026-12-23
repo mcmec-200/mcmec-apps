@@ -70,7 +70,7 @@ export function SprayMissionPage() {
 	//
 	// Each button carries its own guard: Cancel and Mark Complete ask first, because a mission is
 	// on the public spray schedule and residents plan an evening around it, and Delay asks for
-	// the rain date `CONTEXT.md` says a delayed mission carries. `MissionTransitionButton` owns
+	// the rain date `GLOSSARY.md` says a delayed mission carries. `MissionTransitionButton` owns
 	// which is which, so no screen can guard the same command differently.
 	const transitions = transitionsFrom(schedule.status);
 

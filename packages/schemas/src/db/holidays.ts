@@ -1,7 +1,7 @@
 import z from "zod";
 
 /**
- * Holidays (CONTEXT.md: Holiday) — a day the Commission observes with its offices closed.
+ * Holidays (GLOSSARY.md: Holiday) — a day the Commission observes with its offices closed.
  *
  * The two dates are `YYYY-MM-DD` strings, not Dates. A `date` column names a day, not an instant,
  * and a Date built from one is UTC midnight, which every zone west of Greenwich reads as the day
