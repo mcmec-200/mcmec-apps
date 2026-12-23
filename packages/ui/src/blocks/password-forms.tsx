@@ -14,10 +14,19 @@ import {
 } from "./auth-shell";
 
 /**
+ * Stands in for the response when the api is never reached. The client resolves with an `error`
+ * when the api answers with one, but throws when there is no answer.
+ */
+const UNREACHED = {
+	data: null,
+	error: { code: undefined, message: undefined, status: 0 },
+};
+
+/**
  * Ask for a reset link.
  *
- * Whether the address exists is not ours to disclose, so the confirmation is unconditional and
- * worded to say nothing either way.
+ * Whether the address exists is not ours to disclose, so the confirmation is worded to say nothing
+ * either way, and a failure never shows the server's own message.
  */
 export function RequestPasswordResetForm({
 	authClient,
@@ -30,14 +39,27 @@ export function RequestPasswordResetForm({
 	backLink?: React.ReactNode;
 }) {
 	const [submitted, setSubmitted] = useState(false);
+	const [errorMessage, setErrorMessage] = useState("");
 
 	const form = useAppForm({
 		defaultValues: { email: "" },
 		onSubmit: async ({ value }) => {
-			await authClient.requestPasswordReset({
-				email: value.email,
-				redirectTo,
-			});
+			setErrorMessage("");
+			const { data, error } = await authClient
+				.requestPasswordReset({
+					email: value.email,
+					redirectTo,
+				})
+				.catch(() => UNREACHED);
+
+			if (error || !data) {
+				setErrorMessage(
+					error?.status === 429
+						? "Too many reset requests. Wait a moment and try again."
+						: "The request couldn't be completed. Try again.",
+				);
+				return;
+			}
 			setSubmitted(true);
 		},
 	});
@@ -79,6 +101,8 @@ export function RequestPasswordResetForm({
 				</form.AppField>
 			</AuthFieldset>
 
+			<AuthStatus>{errorMessage}</AuthStatus>
+
 			<AuthActions aside={backLink}>
 				<form.AppForm>
 					<form.SubmitFormButton label="Send reset link" />
@@ -98,6 +122,23 @@ interface ChoosePasswordCopy {
 	invalidToken: string;
 	doneTitle: string;
 	doneDescription: string;
+}
+
+/** Blames the link only when the api rejected its token. */
+function choosePasswordFailure(
+	error: { code?: string; message?: string; status: number } | null,
+	copy: ChoosePasswordCopy,
+): string {
+	if (error?.status === 400 && error.code === "INVALID_TOKEN") {
+		return copy.invalidToken;
+	}
+	if (error?.status === 400 && error.message) {
+		return error.message;
+	}
+	if (error?.status === 429) {
+		return "Too many attempts. Wait a moment and try again.";
+	}
+	return "Your password couldn't be saved. Try again.";
 }
 
 /**
@@ -129,6 +170,9 @@ export function ChoosePasswordForm({
 			password: "",
 		},
 		onSubmit: async ({ value }) => {
+			setStatus("idle");
+			setErrorMessage("");
+
 			if (value.password !== value.confirmPassword) {
 				setStatus("error");
 				setErrorMessage("Those two passwords don't match.");
@@ -141,14 +185,16 @@ export function ChoosePasswordForm({
 				return;
 			}
 
-			const { error } = await authClient.resetPassword({
-				newPassword: value.password,
-				token,
-			});
+			const { data, error } = await authClient
+				.resetPassword({
+					newPassword: value.password,
+					token,
+				})
+				.catch(() => UNREACHED);
 
-			if (error) {
+			if (error || !data) {
 				setStatus("error");
-				setErrorMessage(error.message ?? copy.invalidToken);
+				setErrorMessage(choosePasswordFailure(error, copy));
 				return;
 			}
 
