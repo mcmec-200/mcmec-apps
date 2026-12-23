@@ -7,7 +7,7 @@ every app arrives here as a named command through `POST /api/commands`.
 
 `pnpm dev:setup` from the repo root starts Postgres and Electric from `compose.yaml`, writes any
 missing `.env` files, applies the migrations and `src/db/triggers.sql`, and seeds sample content
-and two accounts (it prints how to sign in). Re-run it after pulling new migrations; it leaves
+and an account per role (it prints how to sign in). Re-run it after pulling new migrations; it leaves
 existing files and data alone. The api connects as `app_rw`, with the grants production has.
 
 `docker compose stop` stops it. `docker compose down -v` also **deletes the local database**; run

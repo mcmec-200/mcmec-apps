@@ -86,7 +86,7 @@ The local backend listens on **3530** (Electric) and **3532** (Postgres).
 pnpm install
 
 # Set up the local backend: starts Postgres and Electric (compose.yaml), writes missing .env
-# files, applies migrations and seeds two accounts. Needs Docker; safe to re-run
+# files, applies migrations and seeds an account per role. Needs Docker; safe to re-run
 pnpm dev:setup
 
 # Run all dev servers (Vite/API upstreams only — run `caddy run` separately
@@ -120,6 +120,9 @@ pnpm --filter api test:run                # any of the five, same scripts —
 
 # Everything CI checks, in parallel. The pre-push hook runs this
 pnpm verify
+
+# Browser tests against production builds (Playwright; not part of verify or CI). See e2e/README.md
+pnpm e2e
 
 # Changesets (versioning)
 pnpm changeset

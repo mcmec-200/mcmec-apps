@@ -34,6 +34,7 @@
 		"check-types": "pnpm -r check-types",
 		"dev": "pnpm -r --parallel dev",
 		"dev:setup": "docker compose up -d --wait && pnpm --filter api dev:setup",
+		"e2e": "pnpm --filter e2e e2e",
 		"fix-pkgs": "manypkg fix",
 		"lint": "biome lint",
 		"lint:fix": "biome check --write .",

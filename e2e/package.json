@@ -1,0 +1,16 @@
+{
+	"name": "e2e",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"e2e": "playwright test"
+	},
+	"devDependencies": {
+		"@mcmec/typescript-config": "workspace:*",
+		"@playwright/test": "^1.66.1",
+		"@types/node": "25.0.9",
+		"typescript": "^5.9.3"
+	}
+}

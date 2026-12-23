@@ -22,10 +22,31 @@ const OWNER_URL = `postgresql://postgres:postgres@${DATABASE}`;
 const APP_URL = `postgresql://app_rw:app_rw@${DATABASE}`;
 
 const PASSWORD = "local-dev-password";
-/** One User who can open every App, and one with no App Role, to see the gates refuse. */
-const ACCOUNTS = [
+/**
+ * One User who can open every App, then the five of docs/staff-spa-staging-check.md, which the e2e
+ * suite signs in as: one per App Role, one with none, and one with no linked Employee.
+ */
+const ACCOUNTS: {
+	email: string;
+	name: string;
+	role: string | null;
+	employee?: false;
+}[] = [
 	{ email: "admin@example.com", name: "Local Admin", role: APP_ROLES.join() },
+	{
+		email: "website@example.com",
+		name: "Local Website",
+		role: "manage_website",
+	},
+	{ email: "hr@example.com", name: "Local HR", role: "manage_employees" },
+	{ email: "users@example.com", name: "Local Users", role: "manage_users" },
 	{ email: "staff@example.com", name: "Local Staff", role: null },
+	{
+		email: "noemployee@example.com",
+		employee: false,
+		name: "Local NoEmployee",
+		role: null,
+	},
 ];
 
 const ENV_FILES = {
@@ -99,7 +120,7 @@ const doc = (text: string) => ({
 type Db = ReturnType<typeof drizzle<typeof schema>>;
 
 async function seedAccounts(db: Db): Promise<void> {
-	for (const { email, name, role } of ACCOUNTS) {
+	for (const { email, employee, name, role } of ACCOUNTS) {
 		const [existing] = await db
 			.select({ id: schema.users.id })
 			.from(schema.users)
@@ -118,6 +139,7 @@ async function seedAccounts(db: Db): Promise<void> {
 				providerId: "credential",
 				userId: user.id,
 			});
+			if (employee === false) return;
 			await tx
 				.insert(schema.employees)
 				.values({ displayName: name, email, userId: user.id });
@@ -218,6 +240,12 @@ async function seedContent(db: Db): Promise<void> {
 	console.log("· added sample content");
 }
 
+function describe({ employee, role }: (typeof ACCOUNTS)[number]): string {
+	if (employee === false) return "no linked Employee";
+	if (role === APP_ROLES.join()) return "every App Role";
+	return role ?? "no App Role";
+}
+
 await writeEnvFiles();
 const pool = new Pool({ connectionString: OWNER_URL });
 try {
@@ -234,4 +262,4 @@ try {
 console.log(`
 Ready. Run \`caddy run\` and \`pnpm dev\` in separate terminals, then sign in at
 https://localhost:3444 with password "${PASSWORD}":
-${ACCOUNTS.map((a) => `  ${a.email}  ${a.role ? "every App Role" : "no App Role"}`).join("\n")}`);
+${ACCOUNTS.map((a) => `  ${a.email}  ${describe(a)}`).join("\n")}`);
