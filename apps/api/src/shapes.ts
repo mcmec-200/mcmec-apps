@@ -96,6 +96,33 @@ const SAFE_PARAMS = [
 // the shape's `where` regardless of how the request is framed.
 const SAFE_PARAM_PREFIX = "subset__";
 
+// How undici reports a connection that closed before any response arrived.
+const DROPPED_CONNECTION_CODES = new Set([
+	"UND_ERR_SOCKET",
+	"ECONNRESET",
+	"EPIPE",
+]);
+
+function isDroppedConnection(e: unknown): boolean {
+	const cause = e instanceof Error ? e.cause : undefined;
+	return (
+		cause instanceof Error &&
+		"code" in cause &&
+		DROPPED_CONNECTION_CODES.has(String(cause.code))
+	);
+}
+
+// Node reuses connections to Electric, and Electric can close one just as a request goes out on
+// it (#331). Reading a shape changes nothing, so a dropped connection is safe to retry, once.
+async function fetchElectric(url: URL): Promise<Response> {
+	try {
+		return await fetch(url);
+	} catch (e) {
+		if (!isDroppedConnection(e)) throw e;
+		return await fetch(url);
+	}
+}
+
 export async function shapeProxy(c: Context): Promise<Response> {
 	const table = c.req.param("table");
 	const policy = table ? POLICIES[table] : undefined;
@@ -131,7 +158,17 @@ export async function shapeProxy(c: Context): Promise<Response> {
 		if (k.startsWith(SAFE_PARAM_PREFIX)) origin.searchParams.set(k, v);
 	}
 
-	const electricRes = await fetch(origin, { method: "GET" });
+	let electricRes: Response;
+	try {
+		electricRes = await fetchElectric(origin);
+	} catch (e) {
+		// The Electric client retries a 5xx with backoff, so the browser recovers from this.
+		console.error(`[shapes] Electric request failed for ${table}`, e);
+		return c.json({ error: "electric unavailable" }, 502, {
+			"cache-control": "private, no-cache",
+			vary: "cookie",
+		});
+	}
 
 	// Stream Electric's response back. Drop encoding/length (undici already decoded the body),
 	// and Vary on Cookie so caches never mix authenticated and anonymous shapes.

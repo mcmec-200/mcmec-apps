@@ -160,23 +160,37 @@ export async function seedNotice(fields: {
  * Electric itself is not running here, so the proxy's outbound fetch is answered by a stub; what
  * a test observes is the policy's verdict (401/403 before any fetch) and, when it allows, the
  * shape it would have asked Electric for. `electric` sets the stub's reply, for tests of what the
- * proxy does to Electric's response on the way back.
+ * proxy does to Electric's response on the way back, and `electric.failures` are thrown first, one
+ * per attempt, before it replies.
  */
 export async function requestShape(
 	table: string,
 	session?: TestSession,
-	electric: { headers?: HeadersInit; status?: number } = {},
-): Promise<{ status: number; forwarded: URL | null; headers: Headers }> {
+	electric: {
+		failures?: Error[];
+		headers?: HeadersInit;
+		status?: number;
+	} = {},
+): Promise<{
+	attempts: number;
+	status: number;
+	forwarded: URL | null;
+	headers: Headers;
+}> {
 	const realFetch = globalThis.fetch;
 	const env = {
 		url: process.env.ELECTRIC_URL,
 		secret: process.env.ELECTRIC_SECRET,
 	};
 	let forwarded: URL | null = null;
+	let attempts = 0;
 	process.env.ELECTRIC_URL = "http://electric.test";
 	process.env.ELECTRIC_SECRET = "electric-test-secret";
 	globalThis.fetch = (async (input: RequestInfo | URL) => {
 		forwarded = new URL(String(input));
+		const failure = electric.failures?.[attempts];
+		attempts += 1;
+		if (failure) throw failure;
 		return new Response("[]", {
 			headers: electric.headers,
 			status: electric.status ?? 200,
@@ -186,7 +200,7 @@ export async function requestShape(
 		const res = await app.request(`/api/shapes/${table}?offset=-1`, {
 			headers: session?.headers ?? {},
 		});
-		return { forwarded, headers: res.headers, status: res.status };
+		return { attempts, forwarded, headers: res.headers, status: res.status };
 	} finally {
 		globalThis.fetch = realFetch;
 		if (env.url === undefined) delete process.env.ELECTRIC_URL;
