@@ -1,4 +1,4 @@
-/** What the signed-out forms say when the api refuses, limits or never answers (#332, #335). */
+/** What the signed-out forms say when the api refuses, limits or never answers (#332, #335, #341). */
 import type { Page } from "@playwright/test";
 import { target } from "../support/target";
 import { expect, fillSignIn, submitAuth, test } from "../support/test";
@@ -127,5 +127,24 @@ for (const { button, invalid, path } of [
 		const res = await submitAuth(page, button, RESET);
 		expect(res.status()).toBe(400);
 		await expect(message(page)).toHaveText(invalid);
+		await expect(
+			page.getByRole("link", { name: "Request a new link" }),
+		).toBeVisible();
+	});
+
+	// Where the api sends a mailed link whose token has expired or been used.
+	test(`${path} offers a new link at once when the api rejected this one`, async ({
+		page,
+	}) => {
+		await page.goto(`${path}?error=INVALID_TOKEN`);
+		await expect(page.getByText(invalid)).toBeVisible();
+		await expect(page.getByRole("heading")).toHaveCount(1);
+		await expect(page.getByLabel("New password")).toBeHidden();
+
+		await page.getByRole("link", { name: "Request a new link" }).click();
+		await expect(page).toHaveURL(/\/forgot-password$/);
+		await expect(
+			page.getByRole("heading", { name: "Reset your password" }),
+		).toBeVisible();
 	});
 }

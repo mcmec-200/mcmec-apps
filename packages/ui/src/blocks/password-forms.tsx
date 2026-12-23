@@ -116,22 +116,25 @@ interface ChoosePasswordCopy {
 	title: string;
 	description: string;
 	submitLabel: string;
-	/** Shown when the link arrived without a token — names the recovery, not just the problem. */
+	/** Shown when the link arrived without a token. */
 	missingToken: string;
-	/** Shown when the token is present but rejected. */
+	/** Shown when the api rejected the link, before the page opened or on submit. */
 	invalidToken: string;
 	doneTitle: string;
 	doneDescription: string;
 }
 
+type ResetError = { code?: string; message?: string; status: number } | null;
+
+const isTokenRejected = (error: ResetError) =>
+	error?.status === 400 && error.code === "INVALID_TOKEN";
+
 /** Blames the link only when the api rejected its token. */
 function choosePasswordFailure(
-	error: { code?: string; message?: string; status: number } | null,
+	error: ResetError,
 	copy: ChoosePasswordCopy,
 ): string {
-	if (error?.status === 400 && error.code === "INVALID_TOKEN") {
-		return copy.invalidToken;
-	}
+	if (isTokenRejected(error)) return copy.invalidToken;
 	if (error?.status === 400 && error.message) {
 		return error.message;
 	}
@@ -141,28 +144,59 @@ function choosePasswordFailure(
 	return "Your password couldn't be saved. Try again.";
 }
 
+interface ChoosePasswordProps {
+	authClient: AuthClient;
+	copy: ChoosePasswordCopy;
+	onDone: () => void;
+	/** Leads to where a new link is requested. Shown once this one can't be used. */
+	newLink: React.ReactNode;
+	backLink?: React.ReactNode;
+}
+
 /**
  * Choose a password against a tokenized link.
  *
  * Better Auth's `resetPassword` backs both the reset flow and the invite flow — they are the same
  * call against the same kind of token, and differ only in what the recipient thinks is happening.
  * The copy is therefore a parameter and the flow is not duplicated.
+ *
+ * A link that can't work gets no form, only the reason and `newLink`.
  */
 export function ChoosePasswordForm({
+	linkRejected,
+	token,
+	...props
+}: ChoosePasswordProps & {
+	/** The api already rejected this link, so any `token` is ignored. */
+	linkRejected: boolean;
+	token?: string;
+}) {
+	if (linkRejected || !token) {
+		const { backLink, copy, newLink } = props;
+		return (
+			<>
+				<AuthHeading
+					description={linkRejected ? copy.invalidToken : copy.missingToken}
+					title="This link can't be used"
+				/>
+				<AuthActions aside={backLink}>{newLink}</AuthActions>
+			</>
+		);
+	}
+	return <TokenPasswordForm {...props} token={token} />;
+}
+
+function TokenPasswordForm({
 	authClient,
 	token,
 	copy,
 	onDone,
+	newLink,
 	backLink,
-}: {
-	authClient: AuthClient;
-	token: string | undefined;
-	copy: ChoosePasswordCopy;
-	onDone: () => void;
-	backLink?: React.ReactNode;
-}) {
+}: ChoosePasswordProps & { token: string }) {
 	const [status, setStatus] = useState<"error" | "idle" | "success">("idle");
 	const [errorMessage, setErrorMessage] = useState("");
+	const [tokenRejected, setTokenRejected] = useState(false);
 
 	const form = useAppForm({
 		defaultValues: {
@@ -179,12 +213,6 @@ export function ChoosePasswordForm({
 				return;
 			}
 
-			if (!token) {
-				setStatus("error");
-				setErrorMessage(copy.missingToken);
-				return;
-			}
-
 			const { data, error } = await authClient
 				.resetPassword({
 					newPassword: value.password,
@@ -195,6 +223,8 @@ export function ChoosePasswordForm({
 			if (error || !data) {
 				setStatus("error");
 				setErrorMessage(choosePasswordFailure(error, copy));
+				// Never cleared: a rejected token stays rejected, whatever a retry runs into.
+				if (isTokenRejected(error)) setTokenRejected(true);
 				return;
 			}
 
@@ -252,7 +282,14 @@ export function ChoosePasswordForm({
 
 			<AuthStatus>{errorMessage}</AuthStatus>
 
-			<AuthActions aside={backLink}>
+			<AuthActions
+				aside={
+					<div className="flex flex-wrap gap-x-6 gap-y-4">
+						{tokenRejected && newLink}
+						{backLink}
+					</div>
+				}
+			>
 				<form.AppForm>
 					<form.SubmitFormButton label={copy.submitLabel} />
 				</form.AppForm>

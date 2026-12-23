@@ -16,6 +16,10 @@ test.afterAll(() => inbox.close());
 
 async function requestReset(page: Page, email: string): Promise<void> {
 	await page.goto("/forgot-password");
+	await submitResetRequest(page, email);
+}
+
+async function submitResetRequest(page: Page, email: string): Promise<void> {
 	await page.getByLabel("Email").fill(email);
 	await page.getByRole("button", { name: "Send reset link" }).click();
 	await expect(
@@ -23,8 +27,8 @@ async function requestReset(page: Page, email: string): Promise<void> {
 	).toBeVisible();
 }
 
-/** Opens the newest mail and follows its link. Returns the address of the form it leads to. */
-async function followLink(page: Page, count: number): Promise<string> {
+/** Opens the newest mail, once `count` have arrived, and follows its link. */
+async function followLink(page: Page, count: number): Promise<void> {
 	await expect
 		.poll(() => inbox.mail.length, "mail sent; is `pnpm dev:setup` up to date?")
 		.toBe(count);
@@ -34,8 +38,7 @@ async function followLink(page: Page, count: number): Promise<string> {
 	await page.setContent(mail?.html ?? "");
 	await expect(page.getByText("Hi Local Reset,")).toBeVisible();
 	await page.getByRole("link", { name: "Set your password" }).click();
-	await expect(page).toHaveURL(/\/reset-password\?token=/);
-	return page.url();
+	await expect(page).toHaveURL(/\/reset-password\?/);
 }
 
 async function choosePassword(page: Page, password: string): Promise<void> {
@@ -58,7 +61,7 @@ test("a mailed link sets a new password, once", async ({ page }) => {
 
 	const temporary = `e2e-${randomUUID()}`;
 	await requestReset(page, EMAIL);
-	const form = await followLink(page, 1);
+	await followLink(page, 1);
 	await choosePassword(page, temporary);
 	await expect(
 		page.getByRole("heading", { name: "Password updated" }),
@@ -67,16 +70,17 @@ test("a mailed link sets a new password, once", async ({ page }) => {
 	expect(await trySignIn(page, temporary)).toBe(200);
 	await expect(page).not.toHaveURL(/\/login/);
 
-	// The form's own address: the mailed link, once used, lands without a token (#341).
-	await page.goto(form);
-	await choosePassword(page, `e2e-${randomUUID()}`);
-	await expect(page.getByRole("alert")).toHaveText(
-		"That reset link is invalid or has expired.",
-	);
+	// The link works once. Following it again leads to no form.
+	await followLink(page, 1);
+	await expect(
+		page.getByText("That reset link is invalid or has expired."),
+	).toBeVisible();
+	await expect(page.getByLabel("New password")).toBeHidden();
 
 	// A second reset puts the usual password back, and the one before it stops working.
 	await page.context().clearCookies();
-	await requestReset(page, EMAIL);
+	await page.getByRole("link", { name: "Request a new link" }).click();
+	await submitResetRequest(page, EMAIL);
 	await followLink(page, 2);
 	await choosePassword(page, target.password ?? "");
 	await expect(
