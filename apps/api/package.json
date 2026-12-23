@@ -31,6 +31,7 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:push": "drizzle-kit push",
 		"dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+		"dev:setup": "tsx src/dev/setup.ts",
 		"start": "tsx src/index.ts",
 		"test": "vitest",
 		"test:run": "vitest run"

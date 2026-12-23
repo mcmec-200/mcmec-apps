@@ -54,6 +54,8 @@ host already uses is not forwarded: if a browse port doesn't load, run `windevvm
 host. Every Vite config here sets `strictPort: true`, so a collision inside the VM fails loudly
 instead of silently landing on a neighbouring port.
 
+The local backend listens on **3530** (Electric) and **3532** (Postgres).
+
 ### Packages
 - **ui** (`packages/ui`) — Shared component library (Radix UI + Tailwind CSS v4 + shadcn pattern)
 - **lib** (`packages/lib`) — Business logic, constants, validation schemas (Zod)
@@ -67,6 +69,10 @@ instead of silently landing on a neighbouring port.
 ```bash
 # Install dependencies
 pnpm install
+
+# Set up the local backend: starts Postgres and Electric (compose.yaml), writes missing .env
+# files, applies migrations and seeds two accounts. Needs Docker; safe to re-run
+pnpm dev:setup
 
 # Run all dev servers (Vite/API upstreams only — run `caddy run` separately
 # in another terminal for the https browse ports; see "Dev ports" above)
