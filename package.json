@@ -35,6 +35,7 @@
 		"check-pkgs": "manypkg check",
 		"check-types": "turbo run check-types",
 		"dev": "turbo run dev",
+		"dev:setup": "docker compose up -d --wait && pnpm --filter api dev:setup",
 		"fix-pkgs": "manypkg fix",
 		"lint": "biome lint",
 		"lint:fix": "biome check --write .",

@@ -29,9 +29,24 @@ and shouldn't be opened directly.
 address bar names the port behind it without a lookup.
 
 Start Caddy with `caddy run` from the repo root. The browser runs on the Windows host, not in the
-dev VM, so the host has to trust Caddy's local CA once: copy
-`~/.local/share/caddy/pki/authorities/local/root.crt` to the host and import it into Trusted Root
-Certification Authorities. (`caddy trust` only covers clients inside the VM.)
+dev VM, so the host has to trust Caddy's local CA once per VM (a recreated VM makes a new CA).
+The VM's files aren't reachable from Windows, so paste the certificate across:
+
+1. After the first `caddy run`, print it in the VM:
+   `cat ~/.local/share/caddy/pki/authorities/local/root.crt`
+2. In PowerShell on the host (no admin needed), paste it between the quotes, confirm the prompt,
+   then fully restart the browser:
+
+```powershell
+@'
+<the certificate, including its BEGIN and END lines>
+'@ | Set-Content -Encoding ascii "$env:TEMP\mcmec-caddy.crt"
+certutil -user -addstore Root "$env:TEMP\mcmec-caddy.crt"
+```
+
+The closing `'@` must be at the start of its line.
+
+`caddy trust` only covers clients inside the VM.
 
 Caddy is a **separate process from `pnpm dev`** — `pnpm dev` only starts the Vite/API upstreams
 in the right-hand column. Without `caddy run` in its own terminal, the https browse ports do not
@@ -54,6 +69,8 @@ host already uses is not forwarded: if a browse port doesn't load, run `windevvm
 host. Every Vite config here sets `strictPort: true`, so a collision inside the VM fails loudly
 instead of silently landing on a neighbouring port.
 
+The local backend listens on **3530** (Electric) and **3532** (Postgres).
+
 ### Packages
 - **ui** (`packages/ui`) — Shared component library (Radix UI + Tailwind CSS v4 + shadcn pattern)
 - **lib** (`packages/lib`) — Business logic, constants, validation schemas (Zod)
@@ -67,6 +84,10 @@ instead of silently landing on a neighbouring port.
 ```bash
 # Install dependencies
 pnpm install
+
+# Set up the local backend: starts Postgres and Electric (compose.yaml), writes missing .env
+# files, applies migrations and seeds two accounts. Needs Docker; safe to re-run
+pnpm dev:setup
 
 # Run all dev servers (Vite/API upstreams only — run `caddy run` separately
 # in another terminal for the https browse ports; see "Dev ports" above)

@@ -3,6 +3,18 @@
 The MCMEC backend: Hono + Better Auth + Drizzle + the ElectricSQL shape proxy. Every write in
 every app arrives here as a named command through `POST /api/commands`.
 
+## Local backend
+
+`pnpm dev:setup` from the repo root starts Postgres and Electric from `compose.yaml`, writes any
+missing `.env` files, applies the migrations and `src/db/triggers.sql`, and seeds sample content
+and two accounts (it prints how to sign in). Re-run it after pulling new migrations; it leaves
+existing files and data alone. The api connects as `app_rw`, with the grants production has.
+
+`docker compose stop` stops it. `docker compose down -v` also **deletes the local database**; run
+`pnpm dev:setup` for a fresh one.
+
+Mail is not configured locally, so invite and password-reset links are not sent.
+
 ## Tests
 
 `pnpm --filter api test` (watch) / `test:run` (single run, what CI runs).
