@@ -118,6 +118,9 @@ pnpm --filter @mcmec/schemas test:run     # single run
 pnpm --filter api test:run                # any of the five, same scripts —
                                           # api needs a Postgres, see apps/api/README.md
 
+# Everything CI checks, in parallel. The pre-push hook runs this
+pnpm verify
+
 # Changesets (versioning)
 pnpm changeset
 pnpm version-pkgs
@@ -193,9 +196,9 @@ All changes go through branches and pull requests — never commit directly to `
 1. **Create a feature branch** from `develop`
 2. **Make changes and commit** — pre-commit hooks auto-run Biome lint/format on staged files
 3. **Add a changeset** if the PR affects app behavior: `pnpm change` — skip for CI/config-only changes
-4. **Push and open a PR to `develop`** — the PR template pre-fills a checklist; auto-labeler tags the PR by affected area
-5. **CI runs automatically** — lint, type-check, build, and tests must all pass
-6. **Review, resolve conversations, and squash merge** into `develop`
+4. **Push and open a PR to `develop`** — the pre-push hook runs `pnpm verify` first (about a minute; docs-only pushes skip it); the PR template pre-fills a checklist; auto-labeler tags the PR by affected area
+5. **Review, resolve conversations, and squash merge** into `develop` — no need to wait for CI
+6. **CI runs on `develop` after the merge** — if it fails, fix it before merging anything else
 7. **When ready to release**, run `pnpm release` on `develop` — see below
 8. **Railway deploys production** on merge to `main` — see Deployment below
 
@@ -238,14 +241,18 @@ gates, which shapes load, and sign-out.
 - `api`'s Railway start command is `pnpm --filter api db:migrate && pnpm --filter api start`, so **migrations auto-apply on deploy** — to `develop`'s staging database, and to production when merged to `main`
 - Always apply and test a migration against staging before promoting to `main`
 
-### CI checks on every PR
+### CI checks
+
+`pnpm verify` runs these locally before a push. GitHub runs them on every PR into `main`, where they
+block the merge, and on `develop` after each merge, where they report. Keep `scripts/verify.mjs` and
+`.github/workflows/ci.yml` in step.
+
 - **Lint, Types & Build** — `pnpm lint`, `pnpm check-pkgs`, `pnpm check-types`, `pnpm build`, then
   `pnpm check-bundle` — the same root scripts you run locally, so a deleted or broken root script
   fails CI instead of drifting silently
 - **Tests** — `test:run` in `@mcmec/auth`, `@mcmec/lib`, `@mcmec/schemas`, `api` (against a
   Postgres service container) and `central`
 - **Changeset check** — blocking in both directions; see Releasing
-- CI runs on PRs to both `develop` and `main`
 
 ### Branch protection
 **`main`** (strict):
@@ -256,7 +263,7 @@ gates, which shapes load, and sign-out.
 
 **`develop`** (relaxed):
 - PRs required — no direct pushes
-- CI status checks must pass before merge
+- CI is not required before a merge; it runs after one
 - Force pushes allowed
 - Branches do not need to be up to date
 

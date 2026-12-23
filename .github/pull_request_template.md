@@ -4,7 +4,7 @@
 
 ## Checklist
 - [ ] Tested locally (`pnpm dev` / `pnpm --filter api db:migrate` if migrations changed)
-- [ ] Types pass (`pnpm check-types`)
+- [ ] Checks pass (`pnpm verify`; the pre-push hook runs it)
 - [ ] Changeset added (`pnpm change`) — or N/A for config/CI-only changes
 - [ ] No new env vars without updating `.env.example`
 - [ ] No secrets committed
