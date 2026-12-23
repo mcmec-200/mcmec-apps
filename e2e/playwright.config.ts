@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "@playwright/test";
-import { isLocal, proxy, target } from "./support/target";
+import { isLocal, MAIL_PORT, proxy, target } from "./support/target";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
@@ -57,7 +57,10 @@ export default defineConfig({
 					`${API_UPSTREAM}/health`,
 					{
 						BETTER_AUTH_URL: API_UPSTREAM,
+						EMAIL_FROM: "MCMEC <noreply@example.com>",
 						PORT: "3743",
+						RESEND_API_KEY: "e2e",
+						RESEND_API_URL: `http://localhost:${MAIL_PORT}`,
 						TRUSTED_ORIGINS: target.central,
 					},
 				),
