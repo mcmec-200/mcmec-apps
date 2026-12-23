@@ -1,3 +1,17 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+overrides:
+  '@tanstack/db': ^0.8.3
+  '@tanstack/react-router': ^1.157.18
+  zod@^4: 4.3.5
+
+# An install fails on a dependency with an install script that is not listed here. esbuild does not
+# need its script: the binary comes from an optional dependency.
+allowBuilds:
+  esbuild: false
+
+# pnpm 11+ defaults to reinstalling before `pnpm run` when it thinks node_modules is stale. The
+# Railway start commands are `pnpm run`s, and a deployed container must never install at startup.
+verifyDepsBeforeRun: false
