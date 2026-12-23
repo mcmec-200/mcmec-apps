@@ -120,7 +120,22 @@ export async function fillSignIn(page: Page, role: Role): Promise<void> {
 	if (!target.password) throw new Error("set E2E_PASSWORD");
 	await page.getByLabel("Email").fill(target.emails[role]);
 	await page.getByLabel("Password", { exact: true }).fill(target.password);
-	await page.getByRole("button", { name: "Sign in" }).click();
+	const submit = async () => {
+		const answered = page.waitForResponse(
+			(res) =>
+				res.url() === `${target.api}/api/auth/sign-in/email` &&
+				res.request().method() === "POST",
+		);
+		await page.getByRole("button", { name: "Sign in" }).click();
+		return answered;
+	};
+	const res = await submit();
+	// Deployed, the api limits how fast one address may sign in; five Users in a row is too fast.
+	if (res.status() === 429) {
+		const seconds = Number(res.headers()["x-retry-after"] ?? 10);
+		await page.waitForTimeout((seconds + 1) * 1000);
+		await submit();
+	}
 	await page.waitForURL((url) => url.pathname !== "/login");
 }
 

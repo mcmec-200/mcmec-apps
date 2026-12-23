@@ -28,6 +28,30 @@ It needs Google Chrome installed, and Caddy. A failure leaves a screenshot and a
 `E2E_TARGET=staging E2E_PASSWORD=… pnpm e2e` signs in as the staging Users, who must share that
 password. It writes to the staging database, and deletes what it wrote.
 
+Staging limits how fast one address may sign in, so the setup step pauses for about ten seconds.
+
+In a windevvm VM, keep the password on the host. Run these there, in the project folder:
+
+```powershell
+windevvm secret set E2E_PASSWORD --hosts api-staging.middlesexmosquito.org --in body
+windevvm secret use E2E_PASSWORD
+windevvm up
+```
+
+The proxy then answers for that host with a certificate of its own, which Chrome has to be told to
+trust once per VM. Without this every sign-in fails, and the page blames the password:
+
+```bash
+sudo apt-get install -y libnss3-tools
+mkdir -p ~/.pki/nssdb
+[ -f ~/.pki/nssdb/cert9.db ] || certutil -d sql:$HOME/.pki/nssdb -N --empty-password
+certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n "windevvm local CA" \
+  -i /usr/local/share/ca-certificates/windevvm.crt
+```
+
+Open a new shell to pick up `E2E_PASSWORD`. If a certificate is "not yet valid", the VM's clock is
+behind.
+
 ## Not covered
 
 - Submitting a public form: Turnstile is there to stop a browser like this one.
