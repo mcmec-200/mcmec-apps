@@ -15,12 +15,10 @@ export function EditEmployeePage() {
 	const { employeeId } = route.useParams();
 	const { employees } = route.useRouteContext();
 
-	const { data: liveEmployees } = useLiveQuery(
-		(q) =>
-			q
-				.from({ employee: employees })
-				.where(({ employee }) => eq(employee.id, employeeId)),
-		[employees, employeeId],
+	const { data: liveEmployees } = useLiveQuery((q) =>
+		q
+			.from({ employee: employees })
+			.where(({ employee }) => eq(employee.id, employeeId)),
 	);
 	const employee = liveEmployees[0] ?? loadedEmployee;
 

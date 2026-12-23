@@ -135,7 +135,7 @@ pnpm version-pkgs
 - **Tailwind CSS v4** with `@tailwindcss/vite` plugin
 - **Radix UI** primitives for accessible components
 - **Biome** for linting and formatting (no ESLint/Prettier)
-- **Vite 7** for bundling; **Nitro** for SSR server in public app
+- **Vite 8** for bundling; **Nitro** for SSR server in public app
 - **Vitest** for unit tests
 - **Zod v4** for schema validation
 

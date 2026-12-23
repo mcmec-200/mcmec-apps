@@ -89,17 +89,15 @@ export function WeeklyActivityPage() {
 
 	// The whole dataset streams in from the on-demand Electric collection, so a re-import
 	// shows up here without an explicit refetch.
-	const { data: chartData } = useLiveQuery(
-		(q) =>
-			q.from({ row: mosquitoActivityData }).select(({ row }) => ({
-				mosquito_count: row.mosquito_count,
-				rainfall_inches: row.rainfall_inches,
-				species_group: row.species_group,
-				species_name: row.species_name,
-				week_number: row.week_number,
-				year: row.year,
-			})),
-		[mosquitoActivityData],
+	const { data: chartData } = useLiveQuery((q) =>
+		q.from({ row: mosquitoActivityData }).select(({ row }) => ({
+			mosquito_count: row.mosquito_count,
+			rainfall_inches: row.rainfall_inches,
+			species_group: row.species_group,
+			species_name: row.species_name,
+			week_number: row.week_number,
+			year: row.year,
+		})),
 	) as { data: MosquitoActivityRow[] };
 
 	const stats = useMemo(() => {

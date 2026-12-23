@@ -16,12 +16,10 @@ export function EditHolidayPage() {
 	const { holidayId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveHolidays } = useLiveQuery(
-		(q) =>
-			q
-				.from({ holiday: holidays })
-				.where(({ holiday }) => eq(holiday.id, holidayId)),
-		[holidays, holidayId],
+	const { data: liveHolidays } = useLiveQuery((q) =>
+		q
+			.from({ holiday: holidays })
+			.where(({ holiday }) => eq(holiday.id, holidayId)),
 	);
 	const holiday = liveHolidays[0] ?? loadedHoliday;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(holiday));

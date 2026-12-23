@@ -2,10 +2,27 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
-import { defineConfig } from "vite";
+import { defineConfig, esmExternalRequirePlugin } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
+	environments: {
+		ssr: {
+			build: {
+				rolldownOptions: {
+					// Table and its store reach the server build through `@mcmec/ui`, so they are
+					// bundled while React stays external, and a CommonJS helper inside them does
+					// `require("react")`. Vite 8 leaves that as a runtime `require`, which loads a
+					// second React beside the one Nitro bundles: every page with a table then fails
+					// to render on the server, still answering 200. This turns the `require` into
+					// an `import`, so there is one React.
+					plugins: [
+						esmExternalRequirePlugin({ external: ["react", "react-dom"] }),
+					],
+				},
+			},
+		},
+	},
 	plugins: [
 		tailwindcss(),
 		tsConfigPaths({

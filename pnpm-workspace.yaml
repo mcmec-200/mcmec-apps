@@ -3,8 +3,8 @@ packages:
   - 'packages/*'
 
 overrides:
-  '@tanstack/db': ^0.8.3
-  '@tanstack/react-router': ^1.157.18
+  '@tanstack/db': 1.0.0-rc.1.10
+  '@tanstack/react-router': ^1.171.0
   zod@^4: 4.3.5
 
 # An install fails on a dependency with an install script that is not listed here. esbuild does not

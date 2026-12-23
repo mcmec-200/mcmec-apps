@@ -34,28 +34,23 @@ export function SprayMissionPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveSchedules } = useLiveQuery(
-		(q) =>
-			q
-				.from({ schedule: spraySchedules })
-				.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
-		[spraySchedules, sprayScheduleId],
+	const { data: liveSchedules } = useLiveQuery((q) =>
+		q
+			.from({ schedule: spraySchedules })
+			.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
 	);
 	const schedule = liveSchedules[0] ?? loadedSchedule;
 
-	const { data: links } = useLiveQuery(
-		(q) =>
-			q
-				.from({ link: sprayScheduleMunicipalities })
-				.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
-		[sprayScheduleMunicipalities, sprayScheduleId],
+	const { data: links } = useLiveQuery((q) =>
+		q
+			.from({ link: sprayScheduleMunicipalities })
+			.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
 	);
 	// Subscriptions rather than one-shot `get()`s: the loader preloads both tables, and a
 	// preloaded collection nobody subscribes to syncs for the rest of the session
 	// (src/lib/collections/registry.ts).
-	const { data: municipalityRows } = useLiveQuery(
-		(q) => q.from({ municipality: municipalities }),
-		[municipalities],
+	const { data: municipalityRows } = useLiveQuery((q) =>
+		q.from({ municipality: municipalities }),
 	);
 	const linkedIds = new Set(links.map((link) => link.municipality_id));
 	const municipalityNames = municipalityRows
@@ -63,14 +58,10 @@ export function SprayMissionPage() {
 		.map((municipality) => municipality.name)
 		.sort();
 
-	const { data: liveInsecticides } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.where(({ insecticide }) =>
-					eq(insecticide.id, schedule.insecticide_id),
-				),
-		[insecticides, schedule.insecticide_id],
+	const { data: liveInsecticides } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.where(({ insecticide }) => eq(insecticide.id, schedule.insecticide_id)),
 	);
 	const insecticideName = liveInsecticides[0]?.trade_name ?? "";
 

@@ -28,12 +28,10 @@ export function MeetingPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveMeetings } = useLiveQuery(
-		(q) =>
-			q
-				.from({ meeting: meetings })
-				.where(({ meeting }) => eq(meeting.id, meetingId)),
-		[meetings, meetingId],
+	const { data: liveMeetings } = useLiveQuery((q) =>
+		q
+			.from({ meeting: meetings })
+			.where(({ meeting }) => eq(meeting.id, meetingId)),
 	);
 	const meeting = liveMeetings[0] ?? loadedMeeting;
 	const {

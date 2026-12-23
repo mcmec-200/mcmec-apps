@@ -29,9 +29,8 @@ export function MeetingsPage() {
 	const { meetings } = route.useRouteContext();
 	const navigate = useNavigate();
 	const search = route.useSearch();
-	const { data, collection } = useLiveQuery(
-		(q) => q.from({ meeting: meetings }),
-		[meetings],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ meeting: meetings }),
 	);
 
 	const rows: MeetingRow[] = (data ?? []).map((meeting) => ({

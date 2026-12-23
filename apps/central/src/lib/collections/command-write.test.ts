@@ -39,10 +39,7 @@ describe("a refusal from sendCommand, through toastOnError", () => {
 	it("shows the server's sentence, not the fallback", async () => {
 		const error = await refusal(sentence);
 
-		toastOnError(
-			{ isPersisted: { promise: Promise.reject(error) } },
-			"Fallback.",
-		);
+		toastOnError({ when: () => Promise.reject(error) }, "Fallback.");
 
 		await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith(sentence));
 	});
@@ -52,10 +49,7 @@ describe("a refusal from sendCommand, through toastOnError", () => {
 			cause: await refusal(sentence),
 		});
 
-		toastOnError(
-			{ isPersisted: { promise: Promise.reject(wrapped) } },
-			"Fallback.",
-		);
+		toastOnError({ when: () => Promise.reject(wrapped) }, "Fallback.");
 
 		await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith(sentence));
 	});

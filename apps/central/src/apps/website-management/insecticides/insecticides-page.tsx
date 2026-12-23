@@ -23,9 +23,8 @@ export function InsecticidesPage() {
 	const { insecticides } = route.useRouteContext();
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
-	const { data, collection } = useLiveQuery(
-		(q) => q.from({ insecticide: insecticides }),
-		[insecticides],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ insecticide: insecticides }),
 	);
 
 	const rows: InsecticideRow[] = (data ?? []).map((insecticide) => ({

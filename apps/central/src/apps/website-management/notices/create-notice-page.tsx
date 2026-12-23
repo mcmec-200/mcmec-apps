@@ -13,16 +13,14 @@ const route = getRouteApi("/(app)/website-management/notices/create");
 export function CreateNoticePage() {
 	const { notices, noticeTypes } = route.useRouteContext();
 	const navigate = route.useNavigate();
-	const { data: categories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice_type: noticeTypes })
-				.orderBy(({ notice_type }) => notice_type.name)
-				.select(({ notice_type }) => ({
-					id: notice_type.id,
-					name: notice_type.name,
-				})),
-		[noticeTypes],
+	const { data: categories } = useLiveQuery((q) =>
+		q
+			.from({ notice_type: noticeTypes })
+			.orderBy(({ notice_type }) => notice_type.name)
+			.select(({ notice_type }) => ({
+				id: notice_type.id,
+				name: notice_type.name,
+			})),
 	);
 
 	const items = categories.map((category) => ({

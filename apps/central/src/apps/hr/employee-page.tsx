@@ -20,12 +20,10 @@ export function EmployeePage() {
 
 	// Live, so an invite's `user_id` link-up and an edit made on the next screen both show here
 	// rather than the values the loader captured.
-	const { data: liveEmployees } = useLiveQuery(
-		(q) =>
-			q
-				.from({ employee: employees })
-				.where(({ employee }) => eq(employee.id, employeeId)),
-		[employees, employeeId],
+	const { data: liveEmployees } = useLiveQuery((q) =>
+		q
+			.from({ employee: employees })
+			.where(({ employee }) => eq(employee.id, employeeId)),
 	);
 	const employee = liveEmployees[0] ?? loadedEmployee;
 

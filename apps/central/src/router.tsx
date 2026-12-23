@@ -11,6 +11,7 @@ import { NotFound } from "@mcmec/ui/blocks/not-found";
 import type { QueryClient } from "@tanstack/react-query";
 import {
 	createRouter,
+	type ErrorComponentProps,
 	Link,
 	type RouterHistory,
 	useMatches,
@@ -74,7 +75,7 @@ function NotFoundComponent() {
  * - `ForbiddenError` is thrown by an App's layout route, so it renders inside the shell, in the
  *   content area, with the URL kept. The shell falls back to the Self Service Portal's sidebar.
  */
-function ErrorComponent({ error }: { error: Error }) {
+function ErrorComponent({ error }: ErrorComponentProps) {
 	const router = useRouter();
 	const signOut = useSignOutOfCentral();
 	// The refused App is named from the matches, and its App Role from the App list the switcher
@@ -102,7 +103,7 @@ function ErrorComponent({ error }: { error: Error }) {
 
 	return (
 		<ErrorDisplay
-			message={error.message}
+			message={error instanceof Error ? error.message : String(error)}
 			onBack={() => router.history.back()}
 			onRetry={() => router.invalidate()}
 		/>

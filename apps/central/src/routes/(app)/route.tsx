@@ -76,13 +76,11 @@ function LayoutComponent() {
 
 	const handleLogout = useSignOutOfCentral();
 
-	const { data: employee } = useLiveQuery(
-		(q) =>
-			q
-				.from({ employee: employees })
-				.where(({ employee }) => eq(employee.user_id, userId))
-				.findOne(),
-		[employees, userId],
+	const { data: employee } = useLiveQuery((q) =>
+		q
+			.from({ employee: employees })
+			.where(({ employee }) => eq(employee.user_id, userId))
+			.findOne(),
 	);
 
 	return (

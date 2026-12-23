@@ -19,24 +19,20 @@ export function NoticeCategoryPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveCategories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice_type: noticeTypes })
-				.where(({ notice_type }) => eq(notice_type.id, categoryId)),
-		[noticeTypes, categoryId],
+	const { data: liveCategories } = useLiveQuery((q) =>
+		q
+			.from({ notice_type: noticeTypes })
+			.where(({ notice_type }) => eq(notice_type.id, categoryId)),
 	);
 	const category = liveCategories[0] ?? loadedCategory;
 
 	// The count is the whole reason this page has a danger zone rather than a row button: it is
 	// what decides whether Delete is offered at all, and the person about to click needs to see
 	// it. The server refuses the raced case with a 409 naming the blocker.
-	const { data: heldNotices } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice: notices })
-				.where(({ notice }) => eq(notice.notice_type_id, categoryId)),
-		[notices, categoryId],
+	const { data: heldNotices } = useLiveQuery((q) =>
+		q
+			.from({ notice: notices })
+			.where(({ notice }) => eq(notice.notice_type_id, categoryId)),
 	);
 	const noticeCount = heldNotices.length;
 

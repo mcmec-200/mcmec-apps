@@ -268,19 +268,18 @@ describe("tables each route asks for", () => {
 		);
 
 		expect(router.state.location.pathname).toBe(path);
-		expect(router.state.statusCode).toBe(200);
-		// A path no route matches still settles on 200 in the browser, with no table asked for
-		// beyond the shell's, so the row would pass on a route that does not exist. Every match
-		// must have loaded, and none may be the not-found fallback.
+		// A path no route matches asks for no table beyond the shell's, so the row would pass on a
+		// route that does not exist. Every match must have loaded, and none may be the not-found
+		// fallback.
 		expect(
 			router.state.matches.map((match) => ({
-				globalNotFound: match.globalNotFound ?? false,
+				notFound: match._notFound ?? false,
 				routeId: match.routeId,
 				status: match.status,
 			})),
 		).toEqual(
 			router.state.matches.map((match) => ({
-				globalNotFound: false,
+				notFound: false,
 				routeId: match.routeId,
 				status: "success",
 			})),

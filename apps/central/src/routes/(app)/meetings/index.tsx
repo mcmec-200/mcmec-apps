@@ -53,9 +53,8 @@ function RouteComponent() {
 	const navigate = useNavigate();
 	const search = Route.useSearch();
 	const { meetings } = Route.useRouteContext();
-	const { data, collection } = useLiveQuery(
-		(q) => q.from({ meeting: meetings }),
-		[meetings],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ meeting: meetings }),
 	);
 
 	const rows: MeetingRow[] = (data ?? []).map((meeting) => ({
