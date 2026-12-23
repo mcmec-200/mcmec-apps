@@ -1,5 +1,27 @@
 # api
 
+## 1.2.0
+
+### Minor Changes
+
+- c60f39e: HR can enter the Commission's Holidays: a `holidays` table with three commands (`employees.createHoliday`, `updateHoliday`, `deleteHoliday`) under `manage_employees`, readable by every signed-in Employee. HR's Holidays screen lists one year at a time and refuses a second Holiday on a day already closed. Constraint violations caught by command handlers now return their intended 409/422 instead of a 500.
+- 2b4da2a: HR can announce Staff Events — webinars, training dates — for every Employee: a `staff_events` table with five commands (`employees.createStaffEvent`, `updateStaffEventDetails`, `cancelStaffEvent`, `uncancelStaffEvent`, `deleteStaffEvent`) under `manage_employees`, readable by every signed-in Employee. HR's Staff Events screens offer Cancel Event / Reinstate on the list, the detail view and the edit form (as Save and… when the form has changes).
+
+### Patch Changes
+
+- 4d2127d: `pnpm dev:setup` now creates an account per App Role and one with no linked Employee, for the new e2e suite.
+- f20fd72: An optional `RESEND_API_URL` sends the api's mail somewhere other than Resend, so the e2e suite can read it. Deployed environments leave it unset
+- e432ed7: When a browser leaves a page or reloads, the api now closes that page's open shape requests to Electric instead of holding each one until Electric answers (#339)
+- 8a2b25f: Shape responses are no longer cached by the browser, so a record page opened straight after the record is created shows it instead of Not Found (#317)
+- 621a2b1: The shape proxy's own answers (an unknown table, a refused session, an unexpected error) now tell the browser not to cache them, as Electric's responses already do (#317)
+- b0d595c: A shape request whose connection to Electric drops is retried once instead of failing with a 500. If Electric still can't be reached, the api logs the error and answers 502 (#331)
+- 41ce218: The shape proxy answers 404 for every table without a read policy. Names every JavaScript object inherits, such as `constructor`, used to get past that check and reach Electric or fail with a 500 (#340)
+- Updated dependencies [c60f39e]
+- Updated dependencies [2b4da2a]
+- Updated dependencies [6deed86]
+  - @mcmec/domain@0.4.0
+  - @mcmec/lib@0.12.0
+
 ## 1.1.0
 
 ### Minor Changes

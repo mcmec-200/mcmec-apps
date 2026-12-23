@@ -1,5 +1,17 @@
 # @mcmec/auth
 
+## 0.5.1
+
+### Patch Changes
+
+- 6deed86: The sign-in form blames the email and password only when the api rejected them. A rate-limited sign-in now says there were too many attempts, and one that failed because the api couldn't be reached or returned an error says sign-in couldn't be completed (#332)
+
+  `@mcmec/auth`: `signIn` throws `UnauthenticatedError` for rejected credentials only. The other failures are the new `RateLimitedError` and `SignInIncompleteError`.
+
+- Updated dependencies [c60f39e]
+- Updated dependencies [6deed86]
+  - @mcmec/lib@0.12.0
+
 ## 0.5.0
 
 ### Minor Changes
