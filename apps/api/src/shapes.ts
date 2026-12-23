@@ -141,7 +141,9 @@ export const shapeCacheHeaders: MiddlewareHandler = async (c, next) => {
 
 export async function shapeProxy(c: Context): Promise<Response> {
 	const table = c.req.param("table");
-	const policy = table ? POLICIES[table] : undefined;
+	// Own keys only: a plain lookup also finds what every object inherits, such as `constructor`.
+	const policy =
+		table && Object.hasOwn(POLICIES, table) ? POLICIES[table] : undefined;
 	if (!table || !policy) {
 		return c.json({ error: `unknown shape: ${table}` }, 404);
 	}

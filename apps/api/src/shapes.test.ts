@@ -77,6 +77,20 @@ describe("the cache headers on the shape proxy's own answers", () => {
 		expectUncached(headers);
 	});
 
+	// #340: every object inherits these, so a plain lookup finds them.
+	it.each([
+		"constructor",
+		"toString",
+		"__proto__",
+		"hasOwnProperty",
+	])("covers %s, which is no table, without asking Electric", async (name) => {
+		const { attempts, headers, status } = await requestShape(name);
+
+		expect(status).toBe(404);
+		expect(attempts).toBe(0);
+		expectUncached(headers);
+	});
+
 	it("covers a refused anonymous request", async () => {
 		const { headers, status } = await requestShape("staff_events");
 
