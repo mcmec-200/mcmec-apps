@@ -1,3 +1,7 @@
+import { once } from "node:events";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
+import { serve } from "@hono/node-server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { app } from "./app";
 import { auth } from "./auth";
@@ -156,5 +160,90 @@ describe("the shape proxy when Electric can't be reached", () => {
 
 		expect(status).toBe(502);
 		expect(attempts).toBe(1);
+	});
+});
+
+// #339: a live request is held open by Electric for about 20 seconds. These run over real HTTP
+// because the server, not the app, notices that the browser has gone.
+describe("the shape proxy when the browser leaves", () => {
+	let electric: Server;
+	let api: Server;
+
+	// Electric as a long-poll sees it: it takes the request and never finishes answering, so only
+	// the proxy can close the connection.
+	async function startServers({ sendHeaders = false } = {}) {
+		electric = createServer((_, res) => {
+			if (sendHeaders) res.write("[");
+		});
+		electric.listen(0, "127.0.0.1");
+		await once(electric, "listening");
+		vi.stubEnv(
+			"ELECTRIC_URL",
+			`http://127.0.0.1:${(electric.address() as AddressInfo).port}`,
+		);
+		vi.stubEnv("ELECTRIC_SECRET", "electric-test-secret");
+
+		api = serve({
+			fetch: app.fetch,
+			hostname: "127.0.0.1",
+			port: 0,
+		}) as Server;
+		await once(api, "listening");
+	}
+
+	function requestLiveShape(signal: AbortSignal) {
+		const { port } = api.address() as AddressInfo;
+		return fetch(
+			`http://127.0.0.1:${port}/api/shapes/notices?offset=0_0&live=true&handle=h`,
+			{ signal },
+		);
+	}
+
+	afterEach(async () => {
+		vi.restoreAllMocks();
+		vi.unstubAllEnvs();
+		for (const server of [api, electric]) {
+			server.closeAllConnections();
+			await new Promise((resolve) => server.close(resolve));
+		}
+	});
+
+	it("closes its request to Electric, without a retry or an error", async () => {
+		await startServers();
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+		const fetches = vi.spyOn(globalThis, "fetch");
+		const browser = new AbortController();
+		const arrived = once(electric, "request");
+		const response = requestLiveShape(browser.signal).catch(() => "aborted");
+
+		const [, electricRes] = await arrived;
+		const closed = once(electricRes, "close");
+		browser.abort();
+
+		expect(await response).toBe("aborted");
+		await closed;
+		// Let the proxy handle its failed request, so that a retry or a log would show.
+		await fetches.mock.results[1]?.value.catch(() => {});
+		await new Promise((resolve) => setImmediate(resolve));
+		// The browser's own request, then the proxy's single one to Electric.
+		expect(fetches).toHaveBeenCalledTimes(2);
+		expect(log).not.toHaveBeenCalled();
+	});
+
+	it("closes its request to Electric while the body is still streaming", async () => {
+		await startServers({ sendHeaders: true });
+		const log = vi.spyOn(console, "error").mockImplementation(() => {});
+		const browser = new AbortController();
+		const arrived = once(electric, "request");
+		const response = await requestLiveShape(browser.signal);
+
+		const [, electricRes] = await arrived;
+		const closed = once(electricRes, "close");
+		browser.abort();
+
+		await expect(response.text()).rejects.toThrow();
+		await closed;
+		await new Promise((resolve) => setImmediate(resolve));
+		expect(log).not.toHaveBeenCalled();
 	});
 });
