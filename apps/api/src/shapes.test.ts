@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { app } from "./app";
+import { auth } from "./auth";
 import {
 	requestShape,
 	resetDatabase,
@@ -53,6 +55,59 @@ describe("the shape proxy's cache headers", () => {
 		expect(headers.get("electric-schema")).toBe('{"id":{"type":"uuid"}}');
 		expect(headers.has("electric-up-to-date")).toBe(true);
 		expect(headers.get("vary")).toMatch(/\bcookie\b/i);
+	});
+});
+
+// The proxy answers these itself, before it asks Electric for anything.
+describe("the cache headers on the shape proxy's own answers", () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+		vi.unstubAllEnvs();
+	});
+
+	function expectUncached(headers: Headers) {
+		expect(headers.get("cache-control")).toBe("private, no-cache");
+		expect(headers.get("vary")).toMatch(/\bcookie\b/i);
+	}
+
+	it("covers a table with no shape", async () => {
+		const { headers, status } = await requestShape("no_such_table", employee);
+
+		expect(status).toBe(404);
+		expectUncached(headers);
+	});
+
+	it("covers a refused anonymous request", async () => {
+		const { headers, status } = await requestShape("staff_events");
+
+		expect(status).toBe(401);
+		expectUncached(headers);
+	});
+
+	it("covers a refused session", async () => {
+		const { headers, status } = await requestShape("public_requests", employee);
+
+		expect(status).toBe(403);
+		expectUncached(headers);
+	});
+
+	it("covers an api with no Electric configured", async () => {
+		vi.stubEnv("ELECTRIC_URL", "");
+		const res = await app.request("/api/shapes/staff_events?offset=-1", {
+			headers: employee.headers,
+		});
+
+		expect(res.status).toBe(500);
+		expectUncached(res.headers);
+	});
+
+	it("covers an unexpected error", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		vi.spyOn(auth.api, "getSession").mockRejectedValue(new Error("db down"));
+		const { headers, status } = await requestShape("staff_events", employee);
+
+		expect(status).toBe(500);
+		expectUncached(headers);
 	});
 });
 
