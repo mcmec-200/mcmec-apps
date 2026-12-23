@@ -68,7 +68,7 @@ function checkPush() {
 			([, sha, remoteRef]) =>
 				!/^0+$/.test(sha) && // a branch deletion
 				remoteRef.startsWith("refs/heads/") &&
-				// `pnpm stage` and `pnpm release` push here; GitHub checks both.
+				// `pnpm run stage` and `pnpm release` push here; GitHub checks both.
 				remoteRef !== "refs/heads/develop",
 		)
 		.map(([, sha]) => sha);

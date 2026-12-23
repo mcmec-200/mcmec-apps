@@ -9,7 +9,7 @@ whether the session cookie survives a refresh, and whether one User's data reach
 ## How to use it
 
 1. Each fold-in PR links this doc in its description.
-2. After the PR merges, run `pnpm stage` (wake the sleeping staging services first, or Railway
+2. After the PR merges, run `pnpm run stage` (wake the sleeping staging services first, or Railway
    skips their builds; see `docs/railway-deployment.md`).
 3. Work through the App's section on `https://central-staging.middlesexmosquito.org`, signed in
    as the staging Users below.
