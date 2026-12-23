@@ -1,0 +1,61 @@
+# The local development backend: Postgres and ElectricSQL. Start it, and fill it, with
+# `pnpm dev:setup`. Every credential here is a local-only value; nothing deploys from this file.
+#
+# Ports sit in the 35xx block with the other upstreams and listen on loopback only.
+name: mcmec-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    # Electric reads changes through logical replication.
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      POSTGRES_DB: mcmec_dev
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:3532:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: the image's first-run init server listens on the socket only, so this cannot
+      # report ready before the real server is up.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "mcmec_dev"]
+      interval: 1s
+      retries: 60
+
+  # The api test suite's database. That suite truncates tables between tests, so it gets a server
+  # of its own, held in memory: it comes back empty and the suite migrates it.
+  postgres-test:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mcmec_api_test
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "127.0.0.1:54329:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "mcmec_api_test"]
+      interval: 1s
+      retries: 60
+
+  electric:
+    image: electricsql/electric:1.8.1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/mcmec_dev?sslmode=disable
+      ELECTRIC_SECRET: local-dev-electric-secret
+    ports:
+      - "127.0.0.1:3530:3000"
+    volumes:
+      - electric:/app/persistent
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:3000/v1/health"]
+      interval: 1s
+      retries: 60
+
+volumes:
+  postgres:
+  electric:

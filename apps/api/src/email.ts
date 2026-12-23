@@ -12,7 +12,9 @@ export async function sendEmail({
 	if (!apiKey || !from) {
 		throw new Error("email not configured (set RESEND_API_KEY and EMAIL_FROM)");
 	}
-	const res = await fetch("https://api.resend.com/emails", {
+	// Set only by the e2e suite, which reads the mail itself.
+	const resend = process.env.RESEND_API_URL ?? "https://api.resend.com";
+	const res = await fetch(`${resend}/emails`, {
 		method: "POST",
 		headers: {
 			authorization: `Bearer ${apiKey}`,

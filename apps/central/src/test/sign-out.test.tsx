@@ -52,7 +52,9 @@ function recordedCollections(tables: Record<string, { id: string }[]>) {
 				builds[name]?.push(build);
 				return createCollection<{ id: string }, string>({
 					getKey: (row) => row.id,
-					id: `${name}-${builds[name]?.length}`,
+					// The same id every session, as the real tables have: a mounted live query refuses
+					// a second collection under an id it has already read.
+					id: name,
 					startSync: false,
 					sync: {
 						sync: ({ begin, write, commit, markReady }) => {

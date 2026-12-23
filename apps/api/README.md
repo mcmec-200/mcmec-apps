@@ -3,24 +3,35 @@
 The MCMEC backend: Hono + Better Auth + Drizzle + the ElectricSQL shape proxy. Every write in
 every app arrives here as a named command through `POST /api/commands`.
 
+## Local backend
+
+`pnpm dev:setup` from the repo root starts Postgres and Electric from `compose.yaml`, writes any
+missing `.env` files, applies the migrations and `src/db/triggers.sql`, and seeds sample content
+and an account per role (it prints how to sign in). Re-run it after pulling new migrations; it leaves
+existing files and data alone. The api connects as `app_rw`, with the grants production has.
+
+`docker compose stop` stops it. `docker compose down -v` also **deletes the local database**; run
+`pnpm dev:setup` for a fresh one.
+
+Mail is not configured locally, so invite and password-reset links are not sent.
+
 ## Tests
 
 `pnpm --filter api test` (watch) / `test:run` (single run, what CI runs).
 
-**The suite needs a Postgres.** Start a throwaway one once:
+**The suite needs a Postgres.** `pnpm verify` and `pnpm dev:setup` both start it; to start only
+that:
 
 ```bash
-docker run --rm -d --name mcmec-api-test-db -p 54329:5432 \
-  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=mcmec_api_test postgres:17-alpine
+docker compose up -d --wait postgres-test
 ```
 
-Stop it with `docker rm -f mcmec-api-test-db`. The suite applies the migrations and
-`src/db/triggers.sql` itself before the first test, and is idempotent — re-run it against the
-same container as often as you like. CI provisions the same database as a service container.
+The suite applies the migrations and `src/db/triggers.sql` itself before the first test, and is
+idempotent: re-run it against the same container as often as you like. CI provisions the same
+database as a service container.
 
-Port **54329** is deliberate: the repo's dev ports and the ports the concurrent project
-described in `CLAUDE.md` reserves are both spoken for, and this suite **truncates tables
-between tests**. Pointing `TEST_DATABASE_URL` at a database you care about would empty it.
+Port **54329** keeps the test database off Postgres's default port, and this suite **truncates
+tables between tests**. Pointing `TEST_DATABASE_URL` at a database you care about would empty it.
 
 ### The two kinds of test here
 

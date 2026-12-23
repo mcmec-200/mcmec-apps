@@ -16,12 +16,16 @@ import {
 } from "@mcmec/ui/components/table";
 import {
 	type ColumnDef,
+	createPaginatedRowModel,
+	createSortedRowModel,
 	flexRender,
-	getCoreRowModel,
-	getPaginationRowModel,
-	getSortedRowModel,
+	rowPaginationFeature,
+	rowSortingFeature,
 	type SortingState,
-	useReactTable,
+	sortFn_alphanumeric,
+	sortFn_text,
+	tableFeatures,
+	useTable,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useState } from "react";
@@ -35,6 +39,21 @@ export type InsecticideTableRowType = {
 	label_url: string;
 	msds_url: string;
 };
+
+/**
+ * What this table can do; v9 bundles only what is listed. `sortFns` holds the ones automatic sorting
+ * picks for these columns' values, and a missing one falls back to a plain comparison.
+ */
+const features = tableFeatures({
+	paginatedRowModel: createPaginatedRowModel(),
+	rowPaginationFeature,
+	rowSortingFeature,
+	sortedRowModel: createSortedRowModel(),
+	sortFns: {
+		alphanumeric: sortFn_alphanumeric,
+		text: sortFn_text,
+	},
+});
 
 interface InsecticidesTableProps {
 	data: InsecticideTableRowType[];
@@ -52,7 +71,7 @@ export function InsecticidesTable({
 		{ desc: false, id: "trade_name" },
 	]);
 
-	const columns: ColumnDef<InsecticideTableRowType>[] = [
+	const columns: ColumnDef<typeof features, InsecticideTableRowType>[] = [
 		{
 			accessorKey: "type_name",
 			header: ({ column }) => {
@@ -181,14 +200,13 @@ export function InsecticidesTable({
 		},
 	];
 
-	const table = useReactTable({
+	const table = useTable({
 		columns,
 		data,
-		getCoreRowModel: getCoreRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		getSortedRowModel: getSortedRowModel(),
+		features,
 		initialState: {
 			pagination: {
+				pageIndex: 0,
 				pageSize: 20,
 			},
 		},
@@ -223,11 +241,8 @@ export function InsecticidesTable({
 					<TableBody>
 						{table.getRowModel().rows?.length ? (
 							table.getRowModel().rows.map((row) => (
-								<TableRow
-									data-state={row.getIsSelected() && "selected"}
-									key={row.id}
-								>
-									{row.getVisibleCells().map((cell) => (
+								<TableRow key={row.id}>
+									{row.getAllCells().map((cell) => (
 										<TableCell key={cell.id}>
 											{flexRender(
 												cell.column.columnDef.cell,
@@ -258,10 +273,10 @@ export function InsecticidesTable({
 						onValueChange={(value) => {
 							table.setPageSize(Number(value));
 						}}
-						value={`${table.getState().pagination.pageSize}`}
+						value={`${table.state.pagination.pageSize}`}
 					>
 						<SelectTrigger className="h-8 w-17.5">
-							<SelectValue placeholder={table.getState().pagination.pageSize} />
+							<SelectValue placeholder={table.state.pagination.pageSize} />
 						</SelectTrigger>
 						<SelectContent side="top">
 							{[10, 20, 30, 40, 50].map((pageSize) => (
@@ -275,7 +290,7 @@ export function InsecticidesTable({
 
 				<div className="flex items-center space-x-6 lg:space-x-8">
 					<div className="flex w-25 items-center justify-center font-medium text-sm">
-						Page {table.getState().pagination.pageIndex + 1} of{" "}
+						Page {table.state.pagination.pageIndex + 1} of{" "}
 						{table.getPageCount()}
 					</div>
 					<div className="flex items-center space-x-2">

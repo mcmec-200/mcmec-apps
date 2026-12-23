@@ -14,7 +14,7 @@ import { BUDGET_FILE, MEMBERSHIP_FILE } from "./paths";
 
 if (!existsSync(MEMBERSHIP_FILE)) {
 	console.error(
-		`✗ ${MEMBERSHIP_FILE} does not exist. Build central first (pnpm build, or pnpm turbo run build --filter=central).`,
+		`✗ ${MEMBERSHIP_FILE} does not exist. Build central first (pnpm build, or pnpm --filter central build).`,
 	);
 	process.exit(1);
 }

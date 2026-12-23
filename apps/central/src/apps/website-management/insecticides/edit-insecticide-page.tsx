@@ -18,12 +18,10 @@ export function EditInsecticidePage() {
 	const { insecticideId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveInsecticides } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.where(({ insecticide }) => eq(insecticide.id, insecticideId)),
-		[insecticides, insecticideId],
+	const { data: liveInsecticides } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.where(({ insecticide }) => eq(insecticide.id, insecticideId)),
 	);
 	const insecticide = liveInsecticides[0] ?? loadedInsecticide;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(insecticide));

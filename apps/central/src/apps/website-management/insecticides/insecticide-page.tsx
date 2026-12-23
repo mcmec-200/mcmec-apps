@@ -19,12 +19,10 @@ export function InsecticidePage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveInsecticides } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.where(({ insecticide }) => eq(insecticide.id, insecticideId)),
-		[insecticides, insecticideId],
+	const { data: liveInsecticides } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.where(({ insecticide }) => eq(insecticide.id, insecticideId)),
 	);
 	const insecticide = liveInsecticides[0] ?? loadedInsecticide;
 	const {

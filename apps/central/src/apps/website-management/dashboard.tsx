@@ -95,24 +95,22 @@ export function WebsiteManagementDashboard() {
 	// ---------------------------------------------------------------- spray missions
 	// One joined query for every mission, split below. The alternative — a query per status —
 	// re-derives the same join four times and still can't answer "what is on tonight".
-	const { data: missions, isReady: missionsReady } = useLiveQuery(
-		(q) =>
-			q
-				.from({ s: tables.spraySchedules })
-				.innerJoin({ i: tables.insecticides }, ({ s, i }) =>
-					eq(s.insecticide_id, i.id),
-				)
-				.select(({ s, i }) => ({
-					areaDescription: s.area_description,
-					endTime: s.end_time,
-					id: s.id,
-					insecticideName: i?.trade_name ?? "",
-					missionDate: s.mission_date,
-					startTime: s.start_time,
-					status: s.status,
-				}))
-				.orderBy(({ s }) => s.mission_date, "asc"),
-		[tables.insecticides, tables.spraySchedules],
+	const { data: missions, isReady: missionsReady } = useLiveQuery((q) =>
+		q
+			.from({ s: tables.spraySchedules })
+			.innerJoin({ i: tables.insecticides }, ({ s, i }) =>
+				eq(s.insecticide_id, i.id),
+			)
+			.select(({ s, i }) => ({
+				areaDescription: s.area_description,
+				endTime: s.end_time,
+				id: s.id,
+				insecticideName: i?.trade_name ?? "",
+				missionDate: s.mission_date,
+				startTime: s.start_time,
+				status: s.status,
+			}))
+			.orderBy(({ s }) => s.mission_date, "asc"),
 	);
 
 	const tonightMissions = missions.filter(
@@ -135,12 +133,10 @@ export function WebsiteManagementDashboard() {
 	].slice(0, 8);
 
 	// ---------------------------------------------------------------- public requests
-	const { data: allRequests, isReady: requestsReady } = useLiveQuery(
-		(q) =>
-			q
-				.from({ r: tables.publicRequests })
-				.orderBy(({ r }) => r.created_at, "asc"),
-		[tables.publicRequests],
+	const { data: allRequests, isReady: requestsReady } = useLiveQuery((q) =>
+		q
+			.from({ r: tables.publicRequests })
+			.orderBy(({ r }) => r.created_at, "asc"),
 	);
 
 	const openRequests = allRequests.filter((r) => r.status !== "resolved");
@@ -150,10 +146,8 @@ export function WebsiteManagementDashboard() {
 	const newRequests = allRequests.filter((r) => r.status === "new");
 
 	// ---------------------------------------------------------------- notices
-	const { data: notices, isReady: noticesReady } = useLiveQuery(
-		(q) =>
-			q.from({ n: tables.notices }).orderBy(({ n }) => n.notice_date, "desc"),
-		[tables.notices],
+	const { data: notices, isReady: noticesReady } = useLiveQuery((q) =>
+		q.from({ n: tables.notices }).orderBy(({ n }) => n.notice_date, "desc"),
 	);
 
 	const publishedNotices = notices.filter(
@@ -173,35 +167,24 @@ export function WebsiteManagementDashboard() {
 	// ------------------------------------------------- the public's published surface
 	// These four are what a resident actually loads, and none of them appear in the band above —
 	// which is the point. A register that reprints the instrument's counts confirms nothing.
-	const { data: publishedDocuments } = useLiveQuery(
-		(q) =>
-			q
-				.from({ d: tables.documents })
-				.where(({ d }) => eq(d.is_published, true)),
-		[tables.documents],
+	const { data: publishedDocuments } = useLiveQuery((q) =>
+		q.from({ d: tables.documents }).where(({ d }) => eq(d.is_published, true)),
 	);
 
-	const { data: insecticides } = useLiveQuery(
-		(q) => q.from({ i: tables.insecticides }),
-		[tables.insecticides],
+	const { data: insecticides } = useLiveQuery((q) =>
+		q.from({ i: tables.insecticides }),
 	);
 
-	const { data: openJobPostings } = useLiveQuery(
-		(q) =>
-			q
-				.from({ j: tables.jobPostings })
-				.where(({ j }) => eq(j.is_closed, false)),
-		[tables.jobPostings],
+	const { data: openJobPostings } = useLiveQuery((q) =>
+		q.from({ j: tables.jobPostings }).where(({ j }) => eq(j.is_closed, false)),
 	);
 
 	// ---------------------------------------------------------------- meetings
-	const { data: meetings, isReady: meetingsReady } = useLiveQuery(
-		(q) =>
-			q
-				.from({ m: tables.meetings })
-				.where(({ m }) => eq(m.is_cancelled, false))
-				.orderBy(({ m }) => m.meeting_at, "asc"),
-		[tables.meetings],
+	const { data: meetings, isReady: meetingsReady } = useLiveQuery((q) =>
+		q
+			.from({ m: tables.meetings })
+			.where(({ m }) => eq(m.is_cancelled, false))
+			.orderBy(({ m }) => m.meeting_at, "asc"),
 	);
 
 	// The screen this replaces sorted these descending and titled the card "Upcoming Meetings",

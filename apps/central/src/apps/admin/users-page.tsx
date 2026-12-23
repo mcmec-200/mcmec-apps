@@ -58,17 +58,15 @@ export function UsersPage() {
 
 	// The Employee column: whose login each row is. Narrowed in the query rather than given a
 	// collection of its own — one shape per table (#239), and this is the shell's instance.
-	const { data: linkedEmployees } = useLiveQuery(
-		(q) =>
-			q
-				.from({ employee: employees })
-				.where(({ employee }) => not(isNull(employee.user_id)))
-				.select(({ employee }) => ({
-					name: employee.display_name,
-					title: employee.display_title,
-					userId: employee.user_id,
-				})),
-		[employees],
+	const { data: linkedEmployees } = useLiveQuery((q) =>
+		q
+			.from({ employee: employees })
+			.where(({ employee }) => not(isNull(employee.user_id)))
+			.select(({ employee }) => ({
+				name: employee.display_name,
+				title: employee.display_title,
+				userId: employee.user_id,
+			})),
 	);
 	const employeeByUser = new Map<string, LinkedEmployee>(
 		(linkedEmployees ?? []).map((employee) => [

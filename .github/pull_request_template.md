@@ -4,13 +4,13 @@
 
 ## Checklist
 - [ ] Tested locally (`pnpm dev` / `pnpm --filter api db:migrate` if migrations changed)
-- [ ] Types pass (`pnpm check-types`)
-- [ ] Changeset added (`pnpm change`) — or N/A for config/CI-only changes
+- [ ] Checks pass (`pnpm verify`; the pre-push hook runs it)
+- [ ] Changeset added (`pnpm changeset`) — or N/A for config/CI-only changes
 - [ ] No new env vars without updating `.env.example`
 - [ ] No secrets committed
 
 ### If this PR includes Drizzle migrations:
-> **Warning:** Migrations auto-apply on deploy — to staging on merge to `develop`, and to the production database on merge to `main`.
+> **Warning:** Migrations auto-apply on deploy — to staging on `pnpm run stage`, and to the production database on merge to `main`.
 
 - [ ] Migration generated with `pnpm --filter api db:generate` (not hand-written)
 - [ ] Migration applied and tested against staging

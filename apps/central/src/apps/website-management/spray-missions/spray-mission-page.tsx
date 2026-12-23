@@ -8,7 +8,6 @@ import { eq, useLiveQuery } from "@tanstack/react-db";
 import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Edit, ExternalLink } from "lucide-react";
 import { MissionTransitionButton } from "@/src/apps/website-management/components/mission-transition-button";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
 import { transitionsFrom } from "@/src/apps/website-management/lib/spray-mission-transitions";
 import {
 	formatTimeRange,
@@ -16,6 +15,7 @@ import {
 	statusLabel,
 } from "@/src/apps/website-management/lib/spray-schedule";
 import { intents } from "@/src/lib/intents";
+import { runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/spray-missions/$sprayScheduleId",
@@ -34,28 +34,23 @@ export function SprayMissionPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveSchedules } = useLiveQuery(
-		(q) =>
-			q
-				.from({ schedule: spraySchedules })
-				.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
-		[spraySchedules, sprayScheduleId],
+	const { data: liveSchedules } = useLiveQuery((q) =>
+		q
+			.from({ schedule: spraySchedules })
+			.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
 	);
 	const schedule = liveSchedules[0] ?? loadedSchedule;
 
-	const { data: links } = useLiveQuery(
-		(q) =>
-			q
-				.from({ link: sprayScheduleMunicipalities })
-				.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
-		[sprayScheduleMunicipalities, sprayScheduleId],
+	const { data: links } = useLiveQuery((q) =>
+		q
+			.from({ link: sprayScheduleMunicipalities })
+			.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
 	);
 	// Subscriptions rather than one-shot `get()`s: the loader preloads both tables, and a
 	// preloaded collection nobody subscribes to syncs for the rest of the session
 	// (src/lib/collections/registry.ts).
-	const { data: municipalityRows } = useLiveQuery(
-		(q) => q.from({ municipality: municipalities }),
-		[municipalities],
+	const { data: municipalityRows } = useLiveQuery((q) =>
+		q.from({ municipality: municipalities }),
 	);
 	const linkedIds = new Set(links.map((link) => link.municipality_id));
 	const municipalityNames = municipalityRows
@@ -63,14 +58,10 @@ export function SprayMissionPage() {
 		.map((municipality) => municipality.name)
 		.sort();
 
-	const { data: liveInsecticides } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.where(({ insecticide }) =>
-					eq(insecticide.id, schedule.insecticide_id),
-				),
-		[insecticides, schedule.insecticide_id],
+	const { data: liveInsecticides } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.where(({ insecticide }) => eq(insecticide.id, schedule.insecticide_id)),
 	);
 	const insecticideName = liveInsecticides[0]?.trade_name ?? "";
 
@@ -79,7 +70,7 @@ export function SprayMissionPage() {
 	//
 	// Each button carries its own guard: Cancel and Mark Complete ask first, because a mission is
 	// on the public spray schedule and residents plan an evening around it, and Delay asks for
-	// the rain date `CONTEXT.md` says a delayed mission carries. `MissionTransitionButton` owns
+	// the rain date `GLOSSARY.md` says a delayed mission carries. `MissionTransitionButton` owns
 	// which is which, so no screen can guard the same command differently.
 	const transitions = transitionsFrom(schedule.status);
 

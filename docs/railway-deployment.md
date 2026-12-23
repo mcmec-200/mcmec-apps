@@ -14,11 +14,12 @@ Five services per environment, in one Railway project (`mcmec`):
 | `electric` | Docker image | ElectricSQL sync | no |
 | `api` | git → repo | Hono API + shape proxy | no |
 | `central` | git → repo | static SPA (`dist/`) | yes |
-| `public` | git → repo | SSR (Nitro) | **no** |
+| `public` | git → repo | SSR (Nitro) | staging only |
 
 The staff app is **Serverless (app sleep)** — it is a low-traffic internal tool, and
-Railway zeroes idle cost regardless of how many services exist. `public` stays always-on so
-search engines never hit a cold boot.
+Railway zeroes idle cost regardless of how many services exist. In production, `public`
+stays always-on so search engines never hit a cold boot. Staging has no such visitors, so there it
+sleeps too, and the first request after a quiet spell is slow.
 
 They are separate services rather than one combined static server so each app deploys
 independently: a Railway service is one build producing one container, so bundling them would
@@ -41,7 +42,7 @@ served to the internet; privacy lives in the Better Auth session and permission 
 Production deploys on every merge to `main`. **Staging does not deploy on every merge to
 `develop`** — see below.
 
-## Staging deploys on demand (`pnpm stage`)
+## Staging deploys on demand (`pnpm run stage`)
 
 Staging is only worth rebuilding when someone is about to browser-test it. Every service
 rebuilding on every merged PR is build minutes and churn spent on a copy nobody is looking at,
@@ -63,7 +64,7 @@ Railway skips a build when nothing in a service's watch patterns changed, so **p
 
 ```bash
 git checkout develop && git pull
-pnpm stage              # or: pnpm stage --dry-run
+pnpm run stage              # or: pnpm run stage --dry-run
 ```
 
 `scripts/stage.mjs` writes a timestamp into `deploy/staging-release.txt`, commits it and pushes
@@ -106,18 +107,20 @@ workspace install resolves, and its **config-as-code path** is set to `apps/<app
 
 ### Static apps
 
-Built with Vite to `dist/`, served by `sirv-cli`:
+Built with Vite to `dist/`, served by `apps/central/server/serve.mjs` (`pnpm --filter central
+start`), a few lines of Node around `sirv`:
 
-```
-sirv dist --single --etag --host 0.0.0.0
-```
-
-- `--single` is the SPA fallback, replacing Vercel's `/(.*) → /index.html` rewrite. Without it
-  every deep link (`/employees`, `/notices/:id`) 404s on refresh.
-- `--host 0.0.0.0` is **required**. `sirv-cli` defaults `--host` to `localhost`, which in a
-  container binds loopback only and makes the service unreachable — Railway returns 502.
-- `sirv-cli` reads `PORT` from the environment, which Railway injects.
-- `sirv-cli` is a regular `dependency`, not a devDependency: the production install prunes
+- The SPA fallback replaces Vercel's `/(.*) → /index.html` rewrite. Without it every deep link
+  (`/hr/employees`, `/notices/:id`) 404s on refresh. A path with a file extension never falls
+  back, so a missing asset is a 404 rather than the app shell.
+- **Cache headers.** The app shell (and everything outside `/assets/`) is `no-cache` with an
+  ETag, so each load revalidates and a deploy is picked up on the next navigation. Vite's
+  content-hashed `/assets/*` are `public, max-age=31536000, immutable`. `sirv-cli`, which served
+  `central` until #317's staging check, sent no `Cache-Control` at all, and browsers kept running
+  the previous build after a deploy until a manual reload.
+- It listens on `0.0.0.0`, which is **required**: binding `localhost` in a container is loopback
+  only and Railway returns 502. It reads `PORT`, which Railway injects.
+- `sirv` is a regular `dependency`, not a devDependency: the production install prunes
   devDependencies, so a devDependency would be missing at runtime. (Same reason `tsx` and
   `drizzle-kit` are dependencies of `api`.)
 
@@ -263,9 +266,9 @@ indexed, which shows up in Search Console instead of silently.
 anywhere. This is not gated on environment, so there is nothing
 to configure and nothing to forget.
 
-It gets a meta tag rather than a header because `sirv-cli` cannot set response headers. The
-coverage is equivalent here: `--single` serves that one document for every path, so every URL a
-crawler can reach carries the tag. It would not be equivalent on `public`, which serves PDFs and
+It gets a meta tag rather than a header; the tag predates `central`'s own server, when
+`sirv-cli` could not set response headers. The coverage is equivalent here: the SPA fallback
+serves that one document for every path, so every URL a crawler can reach carries the tag. It would not be equivalent on `public`, which serves PDFs and
 XML.
 
 ### HTTP Basic auth on staging `public`
@@ -402,7 +405,8 @@ For each service:
 4. Confirm the build variables (the CLI can set these ahead of time). On `public`, that includes
    `PUBLIC_ENV`. Never create `NIXPACKS_NODE_VERSION` — Railpack ignores it and its presence
    invites someone to "fix" a build by changing it.
-5. Enable Serverless on `central`; leave `public` always-on.
+5. Enable Serverless on `central`, and on `public` in staging only; production `public` stays
+   always-on.
 6. Add the custom domain and the matching DNS CNAME.
 7. Add the new origin to the `api` service's `TRUSTED_ORIGINS` (not needed for `public`).
 8. Once the API's own domain resolves, update `BETTER_AUTH_URL` to match and redeploy.
@@ -445,9 +449,8 @@ What sync carried, when production was built from staging:
 >
 > Setting a variable *without* `--skip-deploys` triggers the rebuild that re-bakes it.
 
-Sync also does not carry the Serverless toggle, and it will happily propagate a setting that is
-wrong at the source: staging had `public` on Serverless, which contradicts the always-on rule
-above. Check it per service rather than assuming the source environment is right.
+Sync also does not carry the Serverless toggle, and the environments differ on purpose: `public`
+sleeps on staging and must not in production. Set it per service after a sync.
 
 Finally, a health check on a Serverless service can take longer than a naive timeout allows — a
 cold boot plus TLS negotiation exceeded `curl --max-time 12` repeatedly and reported `000` on a

@@ -10,13 +10,9 @@ import {
 	type MeetingFormValues,
 	MeetingsForm,
 } from "@/src/apps/website-management/components/meetings-form";
-import {
-	changedFields,
-	type Draft,
-	runLifecycle,
-} from "@/src/apps/website-management/lib/lifecycle";
 import type { CentralCollection } from "@/src/lib/collections";
 import { intents } from "@/src/lib/intents";
+import { changedFields, type Draft, runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/meetings/$meetingId_/edit",
@@ -43,12 +39,10 @@ export function EditMeetingPage() {
 	const { meetingId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveMeetings } = useLiveQuery(
-		(q) =>
-			q
-				.from({ meeting: meetings })
-				.where(({ meeting }) => eq(meeting.id, meetingId)),
-		[meetings, meetingId],
+	const { data: liveMeetings } = useLiveQuery((q) =>
+		q
+			.from({ meeting: meetings })
+			.where(({ meeting }) => eq(meeting.id, meetingId)),
 	);
 	const meeting = liveMeetings[0] ?? loadedMeeting;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(meeting));

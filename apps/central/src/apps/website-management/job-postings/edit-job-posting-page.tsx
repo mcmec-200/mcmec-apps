@@ -9,13 +9,9 @@ import {
 	JobPostingForm,
 	type JobPostingFormValues,
 } from "@/src/apps/website-management/components/job-posting-form";
-import {
-	changedFields,
-	type Draft,
-	runLifecycle,
-} from "@/src/apps/website-management/lib/lifecycle";
 import type { CentralCollection } from "@/src/lib/collections";
 import { intents } from "@/src/lib/intents";
+import { changedFields, type Draft, runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/job-postings/$postingId_/edit",
@@ -31,12 +27,10 @@ export function EditJobPostingPage() {
 
 	// Live rather than loader data: the lifecycle buttons below read `posting` to decide which
 	// direction they act in, so they have to see their own optimistic update.
-	const { data: livePostings } = useLiveQuery(
-		(q) =>
-			q
-				.from({ posting: jobPostings })
-				.where(({ posting }) => eq(posting.id, postingId)),
-		[jobPostings, postingId],
+	const { data: livePostings } = useLiveQuery((q) =>
+		q
+			.from({ posting: jobPostings })
+			.where(({ posting }) => eq(posting.id, postingId)),
 	);
 	const posting = livePostings[0] ?? loadedPosting;
 

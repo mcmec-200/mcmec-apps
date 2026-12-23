@@ -23,11 +23,15 @@ import {
 } from "@mcmec/ui/components/table";
 import {
 	type ColumnDef,
+	createSortedRowModel,
 	flexRender,
-	getCoreRowModel,
-	getSortedRowModel,
+	rowSortingFeature,
 	type SortingState,
-	useReactTable,
+	sortFn_alphanumeric,
+	sortFn_datetime,
+	sortFn_text,
+	tableFeatures,
+	useTable,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import * as React from "react";
@@ -48,6 +52,20 @@ export type MeetingTableRowType = {
 	noticeUrl: string | null | undefined;
 	notes: string | null | undefined;
 };
+
+/**
+ * What this table can do; v9 bundles only what is listed. `sortFns` holds the ones automatic sorting
+ * picks for these columns' values, and a missing one falls back to a plain comparison.
+ */
+const features = tableFeatures({
+	rowSortingFeature,
+	sortedRowModel: createSortedRowModel(),
+	sortFns: {
+		alphanumeric: sortFn_alphanumeric,
+		datetime: sortFn_datetime,
+		text: sortFn_text,
+	},
+});
 
 interface MeetingsTableProps {
 	data: MeetingTableRowType[];
@@ -84,7 +102,7 @@ export function MeetingsTable({
 		setPeriod,
 	} = useMeetingPeriod(data);
 
-	const columns: ColumnDef<MeetingTableRowType>[] = [
+	const columns: ColumnDef<typeof features, MeetingTableRowType>[] = [
 		{
 			accessorKey: "name",
 			cell: ({ row }) => {
@@ -241,11 +259,10 @@ export function MeetingsTable({
 		});
 	}
 
-	const table = useReactTable({
+	const table = useTable({
 		columns,
 		data: filteredData,
-		getCoreRowModel: getCoreRowModel(),
-		getSortedRowModel: getSortedRowModel(),
+		features,
 		onSortingChange: setSorting,
 		state: {
 			sorting,
@@ -307,11 +324,8 @@ export function MeetingsTable({
 					<TableBody>
 						{table.getRowModel().rows?.length ? (
 							table.getRowModel().rows.map((row) => (
-								<TableRow
-									data-state={row.getIsSelected() && "selected"}
-									key={row.id}
-								>
-									{row.getVisibleCells().map((cell) => (
+								<TableRow key={row.id}>
+									{row.getAllCells().map((cell) => (
 										<TableCell key={cell.id}>
 											{flexRender(
 												cell.column.columnDef.cell,

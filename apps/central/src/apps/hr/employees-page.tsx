@@ -15,16 +15,14 @@ export function EmployeesPage() {
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
 
-	const { data, collection } = useLiveQuery(
-		(q) =>
-			q.from({ employee: employees }).select(({ employee }) => ({
-				displayName: employee.display_name,
-				displayTitle: employee.display_title,
-				email: employee.email,
-				id: employee.id,
-				userId: employee.user_id,
-			})),
-		[employees],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ employee: employees }).select(({ employee }) => ({
+			displayName: employee.display_name,
+			displayTitle: employee.display_title,
+			email: employee.email,
+			id: employee.id,
+			userId: employee.user_id,
+		})),
 	);
 
 	return (

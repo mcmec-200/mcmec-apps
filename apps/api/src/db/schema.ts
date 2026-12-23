@@ -200,6 +200,54 @@ export const employees = pgTable(
 	(t) => [index("employees_user_id_idx").on(t.userId)],
 );
 
+// A day the Commission observes with its offices closed (GLOSSARY.md: Holiday). The year is
+// `observed_on`'s, never stored. `observed_on` is unique because an office can only close once a
+// day: coinciding Holidays share one row with a combined name. `falls_on` is the nominal date
+// when it differs (July 4 on a Saturday is observed Friday the 3rd); null means the same day.
+export const holidays = pgTable("holidays", {
+	id: uuid("id").primaryKey().defaultRandom(),
+	name: text("name").notNull(),
+	observedOn: date("observed_on").notNull().unique(),
+	fallsOn: date("falls_on"),
+	...timestamps,
+});
+
+// A dated item every Employee should know about (GLOSSARY.md: Staff Event). One row is one
+// Calendar item: there is no series (#301). `ends_on` null is a single day; `start_time` null is
+// all day. `is_cancelled` moves only through the lifecycle commands.
+export const staffEvents = pgTable(
+	"staff_events",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		title: text("title").notNull(),
+		description: text("description"),
+		startsOn: date("starts_on").notNull(),
+		endsOn: date("ends_on"),
+		startTime: time("start_time"),
+		endTime: time("end_time"),
+		location: text("location"),
+		url: text("url"), // webinar or registration link
+		isCancelled: boolean("is_cancelled").notNull().default(false),
+		...timestamps,
+	},
+	(t) => [
+		check(
+			"staff_events_ends_after_starts",
+			sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`,
+		),
+		check(
+			"staff_events_end_time_needs_start_time",
+			sql`${t.endTime} is null or ${t.startTime} is not null`,
+		),
+		// On a single-day event the end has to come after the start. Across days, 17:00 to
+		// 09:00 the next morning is a real event, so the times are not compared.
+		check(
+			"staff_events_single_day_end_after_start",
+			sql`${t.endTime} is null or ${t.endsOn} is not null or ${t.endTime} > ${t.startTime}`,
+		),
+	],
+);
+
 // ══ Lookups ══════════════════════════════════════════════════════════════════
 export const zipCodes = pgTable("zip_codes", {
 	id: uuid("id").primaryKey().defaultRandom(),

@@ -7,15 +7,12 @@ import {
 	type SprayMissionFormValues,
 	SprayScheduleForm,
 } from "@/src/apps/website-management/components/spray-schedule-form";
-import {
-	changedFields,
-	runLifecycle,
-} from "@/src/apps/website-management/lib/lifecycle";
 import { transitionsFrom } from "@/src/apps/website-management/lib/spray-mission-transitions";
 import {
 	sameMunicipalities,
 	saveSprayMission,
 } from "@/src/apps/website-management/lib/spray-missions";
+import { changedFields, runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/spray-missions/$sprayScheduleId_/edit",
@@ -50,45 +47,37 @@ export function EditSprayMissionPage() {
 	const { sprayScheduleId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveSchedules } = useLiveQuery(
-		(q) =>
-			q
-				.from({ schedule: spraySchedules })
-				.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
-		[spraySchedules, sprayScheduleId],
+	const { data: liveSchedules } = useLiveQuery((q) =>
+		q
+			.from({ schedule: spraySchedules })
+			.where(({ schedule }) => eq(schedule.id, sprayScheduleId)),
 	);
 	const schedule = liveSchedules[0] ?? loadedSchedule;
 
-	const { data: insecticideData } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.orderBy(({ insecticide }) => insecticide.trade_name)
-				.select(({ insecticide }) => ({
-					label: insecticide.trade_name,
-					value: insecticide.id,
-				})),
-		[insecticides],
+	const { data: insecticideData } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.orderBy(({ insecticide }) => insecticide.trade_name)
+			.select(({ insecticide }) => ({
+				label: insecticide.trade_name,
+				value: insecticide.id,
+			})),
 	);
 
-	const { data: municipalityData } = useLiveQuery(
-		(q) =>
-			q
-				.from({ municipality: municipalities })
-				.orderBy(({ municipality }) => municipality.name)
-				.select(({ municipality }) => ({
-					label: municipality.name,
-					value: municipality.id,
-				})),
-		[municipalities],
+	const { data: municipalityData } = useLiveQuery((q) =>
+		q
+			.from({ municipality: municipalities })
+			.orderBy(({ municipality }) => municipality.name)
+			.select(({ municipality }) => ({
+				label: municipality.name,
+				value: municipality.id,
+			})),
 	);
 
-	const { data: currentLinks } = useLiveQuery(
-		(q) =>
-			q
-				.from({ link: sprayScheduleMunicipalities })
-				.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
-		[sprayScheduleMunicipalities, sprayScheduleId],
+	const { data: currentLinks } = useLiveQuery((q) =>
+		q
+			.from({ link: sprayScheduleMunicipalities })
+			.where(({ link }) => eq(link.spray_schedule_id, sprayScheduleId)),
 	);
 	const currentMunicipalityIds = currentLinks.map(
 		(link) => link.municipality_id,

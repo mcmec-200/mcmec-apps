@@ -1,5 +1,42 @@
 # central
 
+## 1.4.0
+
+### Minor Changes
+
+- a562624: The shared Calendar layer the Portal's Calendar, Upcoming card and Holiday Schedule are built on: one `CalendarItem` shape, a mapper per source (Staff Events, Holidays, Meetings in Edison's time, Spray Missions fanned out to their rain dates), Calendar ordering, week lane-packing, the month / upcoming / Holidays-in-a-year filters, the labels each surface reads them with, and `useCalendarItems`.
+- c60f39e: HR can enter the Commission's Holidays: a `holidays` table with three commands (`employees.createHoliday`, `updateHoliday`, `deleteHoliday`) under `manage_employees`, readable by every signed-in Employee. HR's Holidays screen lists one year at a time and refuses a second Holiday on a day already closed. Constraint violations caught by command handlers now return their intended 409/422 instead of a 500.
+- 2b4da2a: HR can announce Staff Events — webinars, training dates — for every Employee: a `staff_events` table with five commands (`employees.createStaffEvent`, `updateStaffEventDetails`, `cancelStaffEvent`, `uncancelStaffEvent`, `deleteStaffEvent`) under `manage_employees`, readable by every signed-in Employee. HR's Staff Events screens offer Cancel Event / Reinstate on the list, the detail view and the edit form (as Save and… when the form has changes).
+- 0d6f6ef: Add the Self Service Portal's Calendar page (`/calendar`): Staff Events, Holidays, Meetings and Spray Missions as a month grid or an agenda.
+- b49cf81: The Self Service Portal has a Holiday Schedule page at `/holidays`, listing a year's Holidays with the next one marked.
+- 7c476be: The Self Service Portal's Dashboard shows an Upcoming card: the next five Staff Events, Holidays, Meetings and Spray Missions, each opening its details, with a link to the Calendar.
+
+### Patch Changes
+
+- 126c97a: The breadcrumb no longer ends with a separator. When the trail stopped short of the current page (as it does on the refusal shown when a User opens an App without its App Role), the last crumb was followed by a `›` with nothing after it, so the trail read "Dashboard ›". Separators now appear only between crumbs.
+- 494d726: central now sends cache headers: the app shell always revalidates, so a deploy is picked up on the next page load instead of after a manual reload, and hashed assets are cached for a year
+- 350a105: A reset or invite link that has expired or been used says so as soon as it opens, instead of showing a password form that fails with "missing its token". It offers a link to request a new one, as does a link with no token, or one rejected when the password is submitted (#341)
+- 1a3de4c: The forgot-password form shows "Check your email" only when the request was accepted. When it was rate-limited or failed, the form says so. The reset and invite password forms blame the link only when the api rejected it, and say so when the password couldn't be saved (#335)
+- 6deed86: The sign-in form blames the email and password only when the api rejected them. A rate-limited sign-in now says there were too many attempts, and one that failed because the api couldn't be reached or returned an error says sign-in couldn't be completed (#332)
+
+  `@mcmec/auth`: `signIn` throws `UnauthenticatedError` for rejected credentials only. The other failures are the new `RateLimitedError` and `SignInIncompleteError`.
+
+- ea78558: Fixes from the Calendar's staging check. Date pickers reach five years ahead instead of stopping at December of the current year, so HR can enter next year's Holidays. The sidebar marks only the deepest matching destination as current, so an App's Dashboard no longer lights up (and announces itself as the current page) beside every screen under it. The Not Found page's image now loads from the api's assets instead of a path central never served.
+- 899498a: Upgrade TanStack Router, Start, Query, Form, Table (v9) and DB (1.0 release candidate), the Electric client, and Vite (v8). The public forms now refuse submissions sent from another site
+- Updated dependencies [126c97a]
+- Updated dependencies [350a105]
+- Updated dependencies [c60f39e]
+- Updated dependencies [2b4da2a]
+- Updated dependencies [1a3de4c]
+- Updated dependencies [6deed86]
+- Updated dependencies [ea78558]
+- Updated dependencies [899498a]
+  - @mcmec/ui@1.9.0
+  - @mcmec/domain@0.4.0
+  - @mcmec/schemas@3.2.0
+  - @mcmec/lib@0.12.0
+  - @mcmec/auth@0.5.1
+
 ## 1.3.0
 
 ### Minor Changes

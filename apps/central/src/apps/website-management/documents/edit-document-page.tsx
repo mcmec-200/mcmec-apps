@@ -11,13 +11,9 @@ import {
 	DocumentForm,
 	type DocumentFormValues,
 } from "@/src/apps/website-management/components/document-form";
-import {
-	changedFields,
-	type Draft,
-	runLifecycle,
-} from "@/src/apps/website-management/lib/lifecycle";
 import type { CentralCollection } from "@/src/lib/collections";
 import { intents } from "@/src/lib/intents";
+import { changedFields, type Draft, runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/documents/$documentId_/edit",
@@ -41,22 +37,18 @@ export function EditDocumentPage() {
 	const { documentId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveDocuments } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document: documents })
-				.where(({ document }) => eq(document.id, documentId)),
-		[documents, documentId],
+	const { data: liveDocuments } = useLiveQuery((q) =>
+		q
+			.from({ document: documents })
+			.where(({ document }) => eq(document.id, documentId)),
 	);
 	const document = liveDocuments[0] ?? loadedDocument;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(document));
 
-	const { data: categories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.orderBy(({ document_type }) => document_type.name),
-		[documentTypes],
+	const { data: categories } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.orderBy(({ document_type }) => document_type.name),
 	);
 
 	const items = categories.map((category) => ({

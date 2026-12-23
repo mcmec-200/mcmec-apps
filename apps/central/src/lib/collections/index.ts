@@ -20,6 +20,7 @@ function centralTables(apiUrl: string) {
 		documentTypes: async () =>
 			(await import("./tables/document-types")).create(apiUrl),
 		employees: async () => (await import("./tables/employees")).create(apiUrl),
+		holidays: async () => (await import("./tables/holidays")).create(apiUrl),
 		insecticides: async () =>
 			(await import("./tables/insecticides")).create(apiUrl),
 		jobPostings: async () =>
@@ -40,6 +41,8 @@ function centralTables(apiUrl: string) {
 			(await import("./tables/spray-schedule-municipalities")).create(apiUrl),
 		spraySchedules: async () =>
 			(await import("./tables/spray-schedules")).create(apiUrl),
+		staffEvents: async () =>
+			(await import("./tables/staff-events")).create(apiUrl),
 		zipCodes: async () => (await import("./tables/zip-codes")).create(apiUrl),
 	};
 }

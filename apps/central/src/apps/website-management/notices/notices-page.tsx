@@ -19,7 +19,7 @@ import {
 import { eq, useLiveQuery } from "@tanstack/react-db";
 import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { FileText, Plus, Undo2, Upload } from "lucide-react";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
+import { runLifecycle } from "@/src/lib/lifecycle";
 import {
 	NOTICE_STATUSES,
 	type NoticeStatus,
@@ -61,22 +61,20 @@ export function NoticesPage() {
 	const { notices, noticeTypes } = route.useRouteContext();
 	const navigate = useNavigate();
 	const search = route.useSearch();
-	const { data: noticeList, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice: notices })
-				.innerJoin({ notice_type: noticeTypes }, ({ notice, notice_type }) =>
-					eq(notice.notice_type_id, notice_type.id),
-				)
-				.select(({ notice, notice_type }) => ({
-					id: notice.id,
-					isArchived: notice.is_archived,
-					isPublished: notice.is_published,
-					noticeDate: notice.notice_date,
-					noticeType: notice_type?.name,
-					title: notice.title,
-				})),
-		[notices, noticeTypes],
+	const { data: noticeList, collection } = useLiveQuery((q) =>
+		q
+			.from({ notice: notices })
+			.innerJoin({ notice_type: noticeTypes }, ({ notice, notice_type }) =>
+				eq(notice.notice_type_id, notice_type.id),
+			)
+			.select(({ notice, notice_type }) => ({
+				id: notice.id,
+				isArchived: notice.is_archived,
+				isPublished: notice.is_published,
+				noticeDate: notice.notice_date,
+				noticeType: notice_type?.name,
+				title: notice.title,
+			})),
 	);
 
 	const rows: NoticeRow[] = (noticeList ?? []).map((notice) => ({

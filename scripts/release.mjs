@@ -54,30 +54,18 @@ const STATUS_FILE = "changeset-status.tmp.json";
 /**
  * Run a command, returning trimmed stdout. Throws with the child's stderr attached.
  *
- * `shell` is off by default, and that default is load-bearing. `execFileSync` with a shell
- * *joins* arguments rather than escaping them, so on Windows anything containing a space or a
- * newline is torn apart — the multi-line PR body arrives at `gh` as its first word, and a title
- * with spaces loses everything after the first. `git` and `gh` are real executables and need no
- * shell, so they get none.
+ * No shell: arguments reach the child exactly as written, so a multi-line PR body or a title with
+ * spaces needs no escaping.
  */
-function run(cmd, cmdArgs, { capture = true, shell = false } = {}) {
+function run(cmd, cmdArgs, { capture = true } = {}) {
 	return execFileSync(cmd, cmdArgs, {
 		encoding: "utf8",
 		stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
-		shell,
 	})?.trim();
 }
 
-/**
- * pnpm is the one command here that does need a shell on Windows: it is a `.cmd` shim, which
- * `spawnSync` cannot execute directly (ENOENT). Safe because every argument passed to it below
- * is a single bare token.
- */
-function pnpm(pnpmArgs, options = {}) {
-	return run("pnpm", pnpmArgs, {
-		...options,
-		shell: process.platform === "win32",
-	});
+function pnpm(pnpmArgs, options) {
+	return run("pnpm", pnpmArgs, options);
 }
 
 function git(...gitArgs) {
@@ -153,7 +141,7 @@ function readPlan() {
 		if (output.includes("no changesets were found")) {
 			fail(
 				"Some packages have changed but carry no changeset.",
-				"Run `pnpm change` to describe them, or `pnpm change --empty` if they need no release.",
+				"Run `pnpm changeset` to describe them, or `pnpm changeset --empty` if they need no release.",
 			);
 		}
 		fail("`changeset status` failed.", output.trim());

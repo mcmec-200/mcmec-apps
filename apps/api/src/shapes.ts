@@ -5,7 +5,7 @@
 // (authorization — the client can never widen it), append ELECTRIC_SECRET, and reverse-proxy
 // to Electric. Read rules mirror the old Postgres RLS SELECT policies.
 
-import type { Context } from "hono";
+import type { Context, MiddlewareHandler } from "hono";
 import { getSessionInfo, type SessionInfo } from "./session";
 
 // Server-injected shape params, or null to DENY the request.
@@ -57,6 +57,10 @@ const POLICIES: Record<string, ShapePolicy> = {
 	),
 	// staff-only
 	employees: authenticated,
+	// Every Employee sees the Commission's Holidays on the Calendar; never the public (#302).
+	holidays: authenticated,
+	// Shown to every Employee alike and never to the public (GLOSSARY.md: Staff Event).
+	staff_events: authenticated,
 	public_requests: withPermission("manage_website"),
 	notice_postings: withPermission("manage_website"),
 };
@@ -87,14 +91,73 @@ const SAFE_PARAMS = [
 //   - sanitize the request BODY instead of the query string — strip any client-supplied
 //     `table`/`where`/`columns`/`secret` and inject the policy's server-side, since the
 //     allowlist below only guards the URL,
-//   - revisit the cache headers: the `Vary: Cookie` handling below assumes cacheable GETs.
+//   - keep `shapeCacheHeaders` on the POST route too.
 // The security property itself still holds either way — Electric intersects the subset with
 // the shape's `where` regardless of how the request is framed.
 const SAFE_PARAM_PREFIX = "subset__";
 
+// How undici reports a connection that closed before any response arrived.
+const DROPPED_CONNECTION_CODES = new Set([
+	"UND_ERR_SOCKET",
+	"ECONNRESET",
+	"EPIPE",
+]);
+
+function isDroppedConnection(e: unknown): boolean {
+	const cause = e instanceof Error ? e.cause : undefined;
+	return (
+		cause instanceof Error &&
+		"code" in cause &&
+		DROPPED_CONNECTION_CODES.has(String(cause.code))
+	);
+}
+
+// Node reuses connections to Electric, and Electric can close one just as a request goes out on
+// it (#331). Reading a shape changes nothing, so a dropped connection is safe to retry, once.
+//
+// Aborts when the browser leaves, so a live request doesn't stay open at Electric (#339). That
+// stops once Electric starts answering: from there @hono/node-server cancels the body itself, and
+// would log an error for one that had been aborted.
+async function fetchElectric(
+	url: URL,
+	browserSignal: AbortSignal,
+): Promise<Response> {
+	browserSignal.throwIfAborted();
+	const controller = new AbortController();
+	const { signal } = controller;
+	const abort = () => controller.abort();
+	browserSignal.addEventListener("abort", abort);
+	try {
+		return await fetch(url, { signal });
+	} catch (e) {
+		if (!isDroppedConnection(e)) throw e;
+		return await fetch(url, { signal });
+	} finally {
+		browserSignal.removeEventListener("abort", abort);
+	}
+}
+
+// Sets the cache headers on every answer from the shape route: Electric's, the proxy's own
+// refusals, and an uncaught error, which Hono has already turned into a response by the time
+// `next()` resolves.
+//
+// Electric marks its responses cacheable (a catch-up for 60s, the initial snapshot for a week) so
+// a CDN can collapse requests. We have no CDN, and in the browser that cache is a bug: a fresh
+// page whose catch-up comes from it reaches up-to-date without a row written a moment ago, and a
+// record route 404s or an edit form opens on old values (#317).
+//
+// Vary on Cookie so caches never mix authenticated and anonymous shapes.
+export const shapeCacheHeaders: MiddlewareHandler = async (c, next) => {
+	await next();
+	c.header("cache-control", "private, no-cache");
+	c.header("vary", "cookie");
+};
+
 export async function shapeProxy(c: Context): Promise<Response> {
 	const table = c.req.param("table");
-	const policy = table ? POLICIES[table] : undefined;
+	// Own keys only: a plain lookup also finds what every object inherits, such as `constructor`.
+	const policy =
+		table && Object.hasOwn(POLICIES, table) ? POLICIES[table] : undefined;
 	if (!table || !policy) {
 		return c.json({ error: `unknown shape: ${table}` }, 404);
 	}
@@ -127,14 +190,22 @@ export async function shapeProxy(c: Context): Promise<Response> {
 		if (k.startsWith(SAFE_PARAM_PREFIX)) origin.searchParams.set(k, v);
 	}
 
-	const electricRes = await fetch(origin, { method: "GET" });
+	const browserSignal = c.req.raw.signal;
+	let electricRes: Response;
+	try {
+		electricRes = await fetchElectric(origin, browserSignal);
+	} catch (e) {
+		// Nobody is left to read this answer. 499 is nginx's status for a client that has gone.
+		if (browserSignal.aborted) return new Response(null, { status: 499 });
+		// The Electric client retries a 5xx with backoff, so the browser recovers from this.
+		console.error(`[shapes] Electric request failed for ${table}`, e);
+		return c.json({ error: "electric unavailable" }, 502);
+	}
 
-	// Stream Electric's response back. Drop encoding/length (undici already decoded the body),
-	// and Vary on Cookie so caches never mix authenticated and anonymous shapes.
+	// Stream Electric's response back. Drop encoding/length (undici already decoded the body).
 	const headers = new Headers(electricRes.headers);
 	headers.delete("content-encoding");
 	headers.delete("content-length");
-	headers.set("vary", "cookie");
 
 	return new Response(electricRes.body, {
 		status: electricRes.status,

@@ -41,7 +41,7 @@ const ROLLED_BACK_TOGETHER =
 	"Your changes were not saved either \u2014 they are still in the form.";
 
 /**
- * Attaches an error toast to a TanStack DB transaction's `isPersisted` promise.
+ * Attaches an error toast to a TanStack DB transaction, shown if it settles by failing.
  *
  * It came here when `employees` was written by two separate apps (#165); central is its only
  * caller now that those apps are folded in. The refusal it looks for is matched by name (see
@@ -63,11 +63,11 @@ const ROLLED_BACK_TOGETHER =
  * changed what a resident sees and, before this, said nothing at all.
  */
 export function toastOnError(
-	tx: { isPersisted: { promise: Promise<unknown> } },
+	tx: { when(state: "settled"): Promise<unknown> },
 	message = "Something went wrong. Changes have been rolled back.",
 	options?: { savedTogether?: boolean; success?: string },
 ) {
-	tx.isPersisted.promise.then(
+	tx.when("settled").then(
 		() => {
 			if (options?.success) toast.success(options.success);
 		},

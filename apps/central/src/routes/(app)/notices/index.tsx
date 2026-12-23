@@ -54,22 +54,20 @@ function RouteComponent() {
 	const navigate = useNavigate();
 	const search = Route.useSearch();
 	const { notices, noticeTypes } = Route.useRouteContext();
-	const { data, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice: notices })
-				.innerJoin({ notice_type: noticeTypes }, ({ notice, notice_type }) =>
-					eq(notice.notice_type_id, notice_type.id),
-				)
-				.select(({ notice, notice_type }) => ({
-					id: notice.id,
-					isArchived: notice.is_archived,
-					isPublished: notice.is_published,
-					noticeDate: notice.notice_date,
-					noticeType: notice_type?.name,
-					title: notice.title,
-				})),
-		[notices, noticeTypes],
+	const { data, collection } = useLiveQuery((q) =>
+		q
+			.from({ notice: notices })
+			.innerJoin({ notice_type: noticeTypes }, ({ notice, notice_type }) =>
+				eq(notice.notice_type_id, notice_type.id),
+			)
+			.select(({ notice, notice_type }) => ({
+				id: notice.id,
+				isArchived: notice.is_archived,
+				isPublished: notice.is_published,
+				noticeDate: notice.notice_date,
+				noticeType: notice_type?.name,
+				title: notice.title,
+			})),
 	);
 
 	// The one rule this screen exists to keep: Central shows what the public sees, and nothing

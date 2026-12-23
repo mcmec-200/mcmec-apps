@@ -16,13 +16,13 @@ import {
 import { eq, useLiveQuery } from "@tanstack/react-db";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { Plus, SprayCan } from "lucide-react";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
 import { transitionsFrom } from "@/src/apps/website-management/lib/spray-mission-transitions";
 import {
 	formatTimeRange,
 	statusBadgeVariant,
 	statusLabel,
 } from "@/src/apps/website-management/lib/spray-schedule";
+import { runLifecycle } from "@/src/lib/lifecycle";
 import { MISSION_STATUSES } from "@/src/lib/website-management-search";
 
 type MissionRow = {
@@ -48,35 +48,31 @@ export function SprayMissionsPage() {
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
 
-	const { data: schedules, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ schedule: spraySchedules })
-				.innerJoin({ insecticide: insecticides }, ({ schedule, insecticide }) =>
-					eq(schedule.insecticide_id, insecticide.id),
-				)
-				.select(({ schedule, insecticide }) => ({
-					areaDescription: schedule.area_description,
-					endTime: schedule.end_time,
-					id: schedule.id,
-					insecticideName: insecticide?.trade_name ?? "",
-					missionDate: schedule.mission_date,
-					startTime: schedule.start_time,
-					status: schedule.status,
-				})),
-		[spraySchedules, insecticides],
+	const { data: schedules, collection } = useLiveQuery((q) =>
+		q
+			.from({ schedule: spraySchedules })
+			.innerJoin({ insecticide: insecticides }, ({ schedule, insecticide }) =>
+				eq(schedule.insecticide_id, insecticide.id),
+			)
+			.select(({ schedule, insecticide }) => ({
+				areaDescription: schedule.area_description,
+				endTime: schedule.end_time,
+				id: schedule.id,
+				insecticideName: insecticide?.trade_name ?? "",
+				missionDate: schedule.mission_date,
+				startTime: schedule.start_time,
+				status: schedule.status,
+			})),
 	);
 
 	// The junction syncs like any other collection, so a municipality write shows up here without
 	// an invalidation step. Both it and `municipalities` are subscribed rather than read with a
 	// one-shot `get()`, because the loader preloads them (src/lib/collections/registry.ts).
-	const { data: links } = useLiveQuery(
-		(q) => q.from({ link: sprayScheduleMunicipalities }),
-		[sprayScheduleMunicipalities],
+	const { data: links } = useLiveQuery((q) =>
+		q.from({ link: sprayScheduleMunicipalities }),
 	);
-	const { data: municipalityRows } = useLiveQuery(
-		(q) => q.from({ municipality: municipalities }),
-		[municipalities],
+	const { data: municipalityRows } = useLiveQuery((q) =>
+		q.from({ municipality: municipalities }),
 	);
 	const municipalityName = new Map(
 		municipalityRows.map((municipality) => [

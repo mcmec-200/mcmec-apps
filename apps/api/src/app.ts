@@ -6,7 +6,7 @@ import { assetsRouter } from "./assets";
 import { auth } from "./auth";
 import { postCommands } from "./commands/dispatch";
 import { submitRequest } from "./requests";
-import { shapeProxy } from "./shapes";
+import { shapeCacheHeaders, shapeProxy } from "./shapes";
 
 export const app = new Hono();
 
@@ -44,7 +44,7 @@ app.route("/assets", assetsRouter);
 app.on(["GET", "POST"], "/api/auth/*", (c) => auth.handler(c.req.raw));
 
 // Electric shape auth-proxy (read path for the admin + public apps)
-app.get("/api/shapes/:table", shapeProxy);
+app.get("/api/shapes/:table", shapeCacheHeaders, shapeProxy);
 
 // Public intake (anonymous, Turnstile-gated). 64 KB cap — the body is parsed before the
 // honeypot/Turnstile checks, so bound it up front on this unauthenticated route.

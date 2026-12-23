@@ -25,6 +25,5 @@
       - any-glob-to-any-file:
           - "package.json"
           - "pnpm-lock.yaml"
-          - "turbo.json"
           - "biome.json"
           - "tsconfig*.json"

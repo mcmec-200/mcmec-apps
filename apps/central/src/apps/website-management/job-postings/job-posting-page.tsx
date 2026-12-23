@@ -18,8 +18,8 @@ import {
 	Upload,
 } from "lucide-react";
 import { JOB_POSTING_STATUS_DISPLAY } from "@/src/apps/website-management/lib/job-postings";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
 import { intents } from "@/src/lib/intents";
+import { runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi("/(app)/website-management/job-postings/$postingId");
 
@@ -30,13 +30,11 @@ export function JobPostingPage() {
 
 	// Live, so returning from a Publish or Close on the edit screen shows the new status rather
 	// than the one the loader captured.
-	const { data: posting } = useLiveQuery(
-		(q) =>
-			q
-				.from({ posting: jobPostings })
-				.where(({ posting }) => eq(posting.id, postingId))
-				.findOne(),
-		[jobPostings, postingId],
+	const { data: posting } = useLiveQuery((q) =>
+		q
+			.from({ posting: jobPostings })
+			.where(({ posting }) => eq(posting.id, postingId))
+			.findOne(),
 	);
 
 	if (!posting) return null;

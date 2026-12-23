@@ -1,11 +1,21 @@
 name: CI
 
+# A release PR into `main` has to pass this before it merges. A PR into `develop` does not wait for
+# it: `pnpm verify` runs the same checks before the push, and this run, after the merge, catches what
+# only a clean machine would. When you change a check here, change scripts/verify.mjs as well.
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main]
+  push:
+    branches: [develop]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "deploy/staging-release.txt"
 
 concurrency:
-  group: ci-${{ github.head_ref }}
+  # Each merge to `develop` gets its own group, so a second merge never cancels the first's result.
+  group: ci-${{ github.head_ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -15,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:
@@ -74,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:

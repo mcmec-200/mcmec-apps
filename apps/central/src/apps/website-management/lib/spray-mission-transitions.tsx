@@ -54,7 +54,7 @@ export interface MissionTransition {
 	/**
 	 * Collect a rain date before firing, as a Save-and-Delay.
 	 *
-	 * `CONTEXT.md`: "A Delayed mission carries a rain date." The button set the status and never
+	 * `GLOSSARY.md`: "A Delayed mission carries a rain date." The button set the status and never
 	 * asked for one, so the mission landed in a state the glossary calls incomplete and nothing
 	 * said so. `delaySprayMission` takes no payload by design — the domain module already spells
 	 * out the answer: `updateSprayMissionDetails` then `delaySprayMission`, one request, one

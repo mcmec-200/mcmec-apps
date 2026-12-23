@@ -1,5 +1,27 @@
 # @mcmec/ui
 
+## 1.9.0
+
+### Minor Changes
+
+- c60f39e: HR can enter the Commission's Holidays: a `holidays` table with three commands (`employees.createHoliday`, `updateHoliday`, `deleteHoliday`) under `manage_employees`, readable by every signed-in Employee. HR's Holidays screen lists one year at a time and refuses a second Holiday on a day already closed. Constraint violations caught by command handlers now return their intended 409/422 instead of a 500.
+
+### Patch Changes
+
+- 126c97a: The breadcrumb no longer ends with a separator. When the trail stopped short of the current page (as it does on the refusal shown when a User opens an App without its App Role), the last crumb was followed by a `›` with nothing after it, so the trail read "Dashboard ›". Separators now appear only between crumbs.
+- 350a105: A reset or invite link that has expired or been used says so as soon as it opens, instead of showing a password form that fails with "missing its token". It offers a link to request a new one, as does a link with no token, or one rejected when the password is submitted (#341)
+- 1a3de4c: The forgot-password form shows "Check your email" only when the request was accepted. When it was rate-limited or failed, the form says so. The reset and invite password forms blame the link only when the api rejected it, and say so when the password couldn't be saved (#335)
+- 6deed86: The sign-in form blames the email and password only when the api rejected them. A rate-limited sign-in now says there were too many attempts, and one that failed because the api couldn't be reached or returned an error says sign-in couldn't be completed (#332)
+
+  `@mcmec/auth`: `signIn` throws `UnauthenticatedError` for rejected credentials only. The other failures are the new `RateLimitedError` and `SignInIncompleteError`.
+
+- ea78558: Fixes from the Calendar's staging check. Date pickers reach five years ahead instead of stopping at December of the current year, so HR can enter next year's Holidays. The sidebar marks only the deepest matching destination as current, so an App's Dashboard no longer lights up (and announces itself as the current page) beside every screen under it. The Not Found page's image now loads from the api's assets instead of a path central never served.
+- 899498a: Upgrade TanStack Router, Start, Query, Form, Table (v9) and DB (1.0 release candidate), the Electric client, and Vite (v8). The public forms now refuse submissions sent from another site
+- Updated dependencies [c60f39e]
+- Updated dependencies [6deed86]
+  - @mcmec/lib@0.12.0
+  - @mcmec/auth@0.5.1
+
 ## 1.8.0
 
 ### Minor Changes

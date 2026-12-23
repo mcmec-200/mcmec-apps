@@ -2,7 +2,7 @@
  * `insecticides` — the three commands of #134's vocabulary (W-12…14).
  *
  * A catalogue entry, not an activity: listing an Insecticide is not a record of applying one
- * (CONTEXT.md). So there is no lifecycle and no publish — the same plain three-command shape as
+ * (GLOSSARY.md). So there is no lifecycle and no publish — the same plain three-command shape as
  * the two category tables, over seven columns instead of two.
  *
  * The fields are taken from `InsecticidesRowSchema` rather than restated, so the four URL

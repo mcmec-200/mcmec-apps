@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `pnpm stage` — rebuild the Railway **staging** environment on demand.
+ * `pnpm run stage` — rebuild the Railway **staging** environment on demand.
  *
  * ## Why this exists
  *
@@ -24,9 +24,9 @@
  * touching the file.
  *
  * Usage:
- *   pnpm stage                  # commit the marker and push `develop`
- *   pnpm stage --dry-run        # print what would happen, change nothing
- *   pnpm stage -m "why"         # add a note to the commit message and the marker
+ *   pnpm run stage                  # commit the marker and push `develop`
+ *   pnpm run stage --dry-run        # print what would happen, change nothing
+ *   pnpm run stage -m "why"         # add a note to the commit message and the marker
  */
 
 import { execFileSync } from "node:child_process";
@@ -40,7 +40,7 @@ const note = noteFlag !== -1 ? args[noteFlag + 1] : "";
 const BRANCH = "develop";
 const MARKER = "deploy/staging-release.txt";
 
-/** No shell: `git` is a real executable, and a shell would mangle multi-word args on Windows. */
+/** No shell, so a multi-word commit message needs no escaping. */
 function git(...gitArgs) {
 	return execFileSync("git", gitArgs, {
 		encoding: "utf8",

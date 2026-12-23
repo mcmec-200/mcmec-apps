@@ -47,6 +47,7 @@ it("opens only the Self Service Portal without an App Role", () => {
 describe.each(CENTRAL_APPS)("$name", (app) => {
 	const role = app.requiredPermission;
 	const holding = role ? [role] : [];
+	const others = APP_ROLES.filter((other) => other !== role);
 
 	it("sends a signed-out visitor to /login", async () => {
 		const { asked, router } = await renderAt(app.href, signedOut);
@@ -69,7 +70,6 @@ describe.each(CENTRAL_APPS)("$name", (app) => {
 
 	if (role) {
 		it("keeps the URL and refuses inside the shell for a User without its App Role", async () => {
-			const others = APP_ROLES.filter((other) => other !== role);
 			const { asked, router } = await renderAt(app.href, employeeWith(others));
 
 			expect(router.state.location.pathname).toBe(app.href);
@@ -100,6 +100,22 @@ describe.each(CENTRAL_APPS)("$name", (app) => {
 				screen.queryByRole("navigation", { name: `${app.name} sections` }),
 			).toBeNull();
 			expect(asked()).toEqual(["employees"]);
+		});
+
+		it("ends the refusal's breadcrumb on a crumb, not a separator", async () => {
+			await renderAt(app.href, employeeWith(others));
+
+			const trail = await screen.findByRole("navigation", {
+				name: "breadcrumb",
+			});
+			const steps = trail.querySelectorAll("ol > li");
+			expect(steps.length).toBeGreaterThan(0);
+			expect(steps[steps.length - 1]?.getAttribute("data-slot")).toBe(
+				"breadcrumb-item",
+			);
+			expect(
+				within(trail).getByRole("link", { name: "Dashboard" }),
+			).toBeTruthy();
 		});
 	}
 
@@ -144,11 +160,20 @@ describe("a deep link into Website Management without its App Role", () => {
  */
 describe("tables each route asks for", () => {
 	it.each([
-		["/", ["employees"]],
+		// The Portal Dashboard's Upcoming card reads the Calendar's four tables.
+		[
+			"/",
+			["employees", "holidays", "meetings", "spraySchedules", "staffEvents"],
+		],
 		["/notices", ["employees", "noticeTypes", "notices"]],
 		[`/notices/${NOTICE_ID}`, ["employees", "noticeTypes", "notices"]],
 		["/meetings", ["employees", "meetings"]],
 		[`/meetings/${MEETING_ID}`, ["employees", "meetings"]],
+		[
+			"/calendar",
+			["employees", "holidays", "meetings", "spraySchedules", "staffEvents"],
+		],
+		["/holidays", ["employees", "holidays"]],
 		// HR and Admin read only the root's `employees`: they share the shell's instance.
 		["/hr", ["employees"]],
 		["/hr/employees", ["employees"]],
@@ -243,24 +268,58 @@ describe("tables each route asks for", () => {
 		);
 
 		expect(router.state.location.pathname).toBe(path);
-		expect(router.state.statusCode).toBe(200);
-		// A path no route matches still settles on 200 in the browser, with no table asked for
-		// beyond the shell's, so the row would pass on a route that does not exist. Every match
-		// must have loaded, and none may be the not-found fallback.
+		// A path no route matches asks for no table beyond the shell's, so the row would pass on a
+		// route that does not exist. Every match must have loaded, and none may be the not-found
+		// fallback.
 		expect(
 			router.state.matches.map((match) => ({
-				globalNotFound: match.globalNotFound ?? false,
+				notFound: match._notFound ?? false,
 				routeId: match.routeId,
 				status: match.status,
 			})),
 		).toEqual(
 			router.state.matches.map((match) => ({
-				globalNotFound: false,
+				notFound: false,
 				routeId: match.routeId,
 				status: "success",
 			})),
 		);
 		expect(asked()).toEqual(tables);
+	});
+});
+
+describe("the Calendar page", () => {
+	const EMPLOYEE = employeeWith([]);
+
+	it("opens the month in ?month= as a grid, with every source's items", async () => {
+		await renderAt("/calendar?month=2026-10", EMPLOYEE);
+
+		expect(
+			await screen.findByRole("heading", { name: "October 2026" }),
+		).toBeTruthy();
+		expect(screen.getByRole("table")).toBeTruthy();
+		expect(
+			screen.getByRole("button", {
+				name: "Holiday: Columbus Day, Monday, October 12, 2026, All day",
+			}),
+		).toBeTruthy();
+		expect(
+			screen.getByRole("link", { name: "Next month, November 2026" }),
+		).toHaveProperty("href", expect.stringContaining("month=2026-11"));
+	});
+
+	it("shows the agenda for ?view=agenda, keeping the view as it steps", async () => {
+		await renderAt("/calendar?month=2026-10&view=agenda", EMPLOYEE);
+
+		expect(
+			await screen.findByRole("button", {
+				name: "Staff Event: Staff Day, Wednesday, October 21, 2026, All day",
+			}),
+		).toBeTruthy();
+		expect(screen.queryByRole("table")).toBeNull();
+		expect(
+			screen.getByRole("link", { name: "Previous month, September 2026" }),
+		).toHaveProperty("href", expect.stringContaining("view=agenda"));
 	});
 });
 
@@ -340,6 +399,31 @@ describe("Self Service Portal dashboard", () => {
 
 		expect(await screen.findByText(SWITCHER_POINTER)).toBeTruthy();
 		expect(screen.queryByText(PORTAL_ONLY)).toBeNull();
+	});
+});
+
+describe("the sidebar's current destination", () => {
+	/** The links the App's rail marks as the current page. */
+	const current = (app: string) =>
+		within(screen.getByRole("navigation", { name: `${app} sections` }))
+			.getAllByRole("link")
+			.filter((link) => link.getAttribute("aria-current") === "page")
+			.map((link) => link.textContent);
+
+	it("lights only the screen, not the App's Dashboard above it", async () => {
+		await renderAt("/hr/holidays", employeeWith(["manage_employees"]));
+
+		expect(
+			await screen.findByRole("heading", { name: "Holidays" }),
+		).toBeTruthy();
+		expect(current("HR")).toEqual(["Holidays"]);
+	});
+
+	it("lights the Dashboard on the App's root", async () => {
+		await renderAt("/hr", employeeWith(["manage_employees"]));
+
+		await screen.findByText(EMPLOYEE_NAME);
+		expect(current("HR")).toEqual(["Dashboard"]);
 	});
 });
 

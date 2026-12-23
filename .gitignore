@@ -1,6 +1,5 @@
-﻿node_modules/
+node_modules/
 .env
-.turbo/
 dist/
 # central's chunk membership, written by its build for `pnpm check-bundle`.
 .bundle/

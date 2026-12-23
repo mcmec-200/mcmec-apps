@@ -16,8 +16,8 @@ import {
 	Undo2,
 	Upload,
 } from "lucide-react";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
 import { intents } from "@/src/lib/intents";
+import { runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi("/(app)/website-management/notices/$noticeId");
 
@@ -29,12 +29,8 @@ export function NoticePage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveNotices } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice: notices })
-				.where(({ notice }) => eq(notice.id, noticeId)),
-		[notices, noticeId],
+	const { data: liveNotices } = useLiveQuery((q) =>
+		q.from({ notice: notices }).where(({ notice }) => eq(notice.id, noticeId)),
 	);
 	const notice = liveNotices[0] ?? loadedNotice;
 	const {
@@ -49,12 +45,10 @@ export function NoticePage() {
 	// A subscription, not a one-shot `noticeTypes.get()`: the loader preloads `noticeTypes`, and a
 	// preloaded collection nobody subscribes to never starts its GC clock, so it would sync for
 	// the rest of the session (src/lib/collections/registry.ts).
-	const { data: liveTypes } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice_type: noticeTypes })
-				.where(({ notice_type }) => eq(notice_type.id, notice_type_id)),
-		[noticeTypes, notice_type_id],
+	const { data: liveTypes } = useLiveQuery((q) =>
+		q
+			.from({ notice_type: noticeTypes })
+			.where(({ notice_type }) => eq(notice_type.id, notice_type_id)),
 	);
 	const type = liveTypes[0]?.name;
 

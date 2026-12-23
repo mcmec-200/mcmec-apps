@@ -1,5 +1,18 @@
 # @mcmec/schemas
 
+## 3.2.0
+
+### Minor Changes
+
+- c60f39e: HR can enter the Commission's Holidays: a `holidays` table with three commands (`employees.createHoliday`, `updateHoliday`, `deleteHoliday`) under `manage_employees`, readable by every signed-in Employee. HR's Holidays screen lists one year at a time and refuses a second Holiday on a day already closed. Constraint violations caught by command handlers now return their intended 409/422 instead of a 500.
+- 2b4da2a: HR can announce Staff Events — webinars, training dates — for every Employee: a `staff_events` table with five commands (`employees.createStaffEvent`, `updateStaffEventDetails`, `cancelStaffEvent`, `uncancelStaffEvent`, `deleteStaffEvent`) under `manage_employees`, readable by every signed-in Employee. HR's Staff Events screens offer Cancel Event / Reinstate on the list, the detail view and the edit form (as Save and… when the form has changes).
+
+### Patch Changes
+
+- Updated dependencies [c60f39e]
+- Updated dependencies [6deed86]
+  - @mcmec/lib@0.12.0
+
 ## 3.1.0
 
 ### Minor Changes

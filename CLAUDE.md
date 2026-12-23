@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MCMEC (Middlesex County Mosquito Extermination Commission) monorepo with two web apps, the `api` service and six shared packages, managed with **pnpm workspaces** and **Turborepo**.
+MCMEC (Middlesex County Mosquito Extermination Commission) monorepo with two web apps, the `api` service and six shared packages, managed with **pnpm workspaces**.
 
 ### Apps
 - **central** (`apps/central`) — the only staff SPA (Vite, port 3544). It holds four Apps behind
@@ -25,12 +25,28 @@ and shouldn't be opened directly.
 | 3444 | 3544 | central |
 | 3448 | 3548 | public |
 
-**Upstream = browse port + 100.** Every MCMEC port is one of these six plus 2020, and the
-two columns carry the same last two digits, so a URL in the address bar names the port behind
-it without a lookup.
+**Upstream = browse port + 100.** The two columns carry the same last two digits, so a URL in the
+address bar names the port behind it without a lookup.
 
-Caddy's admin endpoint is on 2020. Start it with `caddy trust` (once) then `caddy run` from
-the repo root.
+Start Caddy with `caddy run` from the repo root. The browser runs on the Windows host, not in the
+dev VM, so the host has to trust Caddy's local CA once per VM (a recreated VM makes a new CA).
+The VM's files aren't reachable from Windows, so paste the certificate across:
+
+1. After the first `caddy run`, print it in the VM:
+   `cat ~/.local/share/caddy/pki/authorities/local/root.crt`
+2. In PowerShell on the host (no admin needed), paste it between the quotes, confirm the prompt,
+   then fully restart the browser:
+
+```powershell
+@'
+<the certificate, including its BEGIN and END lines>
+'@ | Set-Content -Encoding ascii "$env:TEMP\mcmec-caddy.crt"
+certutil -user -addstore Root "$env:TEMP\mcmec-caddy.crt"
+```
+
+The closing `'@` must be at the start of its line.
+
+`caddy trust` only covers clients inside the VM.
 
 Caddy is a **separate process from `pnpm dev`** — `pnpm dev` only starts the Vite/API upstreams
 in the right-hand column. Without `caddy run` in its own terminal, the https browse ports do not
@@ -48,25 +64,12 @@ Each app's `server.hmr.clientPort` points at its https port so the HMR socket is
 as mixed content. `apps/public`'s server-side `API_URL` stays on plain http — that's Node
 calling localhost, not the browser.
 
-**Do not use these ports** — a concurrent project on this machine (`F:/simmer-mosquito`) binds
-them: **3000** (its Hono server), **3001** (Docker → ElectricSQL), **3002** (its Caddy),
-**4173** (`vite preview`), **5173–5176** (its Vite servers and their Caddy fronts), **55432**
-(Docker → Postgres), and **80** / **2019** (Caddy defaults). Two of those — 3001 and 55432 —
-come up with `docker compose up` and stay up, so they are held even when nobody is running that
-project's dev servers.
+Development happens in a Linux VM that forwards its ports to the host's `localhost`. A port the
+host already uses is not forwarded: if a browse port doesn't load, run `windevvm ports` on the
+host. Every Vite config here sets `strictPort: true`, so a collision inside the VM fails loudly
+instead of silently landing on a neighbouring port.
 
-That list is why our upstreams are in the 35xx block and not, as they were until recently, in
-3001–3007. When that project mapped Electric to host 3001 it took `central`'s port, and the
-symptom was not a bind error: Docker's relay accepts the connection, so `pnpm dev` reported
-nothing and Caddy served a bare `Not found` on `https://localhost:3444`. **The lesson is about
-adjacency, not about 3001** — pick blocks that are ours end to end rather than ports that merely
-happen to be free today.
-
-Every Vite config here sets `strictPort: true`, so a collision we *can* detect fails loudly
-instead of silently landing on a neighbouring port (Windows will happily let two processes both
-"listen" on the same port, which makes the origin ambiguous rather than erroring). Our Caddy
-sets `admin localhost:2020` and `auto_https disable_redirects` for the same reason — the
-defaults would take 2019 and 80.
+The local backend listens on **3530** (Electric) and **3532** (Postgres).
 
 ### Packages
 - **ui** (`packages/ui`) — Shared component library (Radix UI + Tailwind CSS v4 + shadcn pattern)
@@ -82,6 +85,10 @@ defaults would take 2019 and 80.
 # Install dependencies
 pnpm install
 
+# Set up the local backend: starts Postgres and Electric (compose.yaml), writes missing .env
+# files, applies migrations and seeds an account per role. Needs Docker; safe to re-run
+pnpm dev:setup
+
 # Run all dev servers (Vite/API upstreams only — run `caddy run` separately
 # in another terminal for the https browse ports; see "Dev ports" above)
 pnpm dev
@@ -94,7 +101,7 @@ pnpm --filter public dev
 pnpm build
 
 # Build a single app
-pnpm turbo run build --filter=central
+pnpm --filter central build
 
 # Type checking
 pnpm check-types
@@ -111,6 +118,12 @@ pnpm --filter @mcmec/schemas test:run     # single run
 pnpm --filter api test:run                # any of the five, same scripts —
                                           # api needs a Postgres, see apps/api/README.md
 
+# Everything CI checks, in parallel. The pre-push hook runs this
+pnpm verify
+
+# Browser tests against production builds (Playwright; not part of verify or CI). See e2e/README.md
+pnpm e2e
+
 # Changesets (versioning)
 pnpm changeset
 pnpm version-pkgs
@@ -125,7 +138,7 @@ pnpm version-pkgs
 - **Tailwind CSS v4** with `@tailwindcss/vite` plugin
 - **Radix UI** primitives for accessible components
 - **Biome** for linting and formatting (no ESLint/Prettier)
-- **Vite 7** for bundling; **Nitro** for SSR server in public app
+- **Vite 8** for bundling; **Nitro** for SSR server in public app
 - **Vitest** for unit tests
 - **Zod v4** for schema validation
 
@@ -149,8 +162,8 @@ pnpm version-pkgs
 
 - **Biome** is the sole linter/formatter — configured at repo root `biome.json`
 - Lint from the repo root with `pnpm lint` — the same command CI runs. Biome walks the whole
-  workspace in one pass, so there is deliberately no per-package `lint` script and no turbo
-  `lint` task; a second path would only be a way for the two to disagree
+  workspace in one pass, so there is deliberately no per-package `lint`
+  script; a second path would only be a way for the two to disagree
 - `pnpm lint:fix` (`biome check --write .`) is the root fix-up pass — it also applies formatting
   and the assist actions (import organization, attribute sorting) that `biome lint` only reads
   past. The pre-commit hook runs the same command over staged files
@@ -185,10 +198,10 @@ All changes go through branches and pull requests — never commit directly to `
 ### Feature → develop → main flow
 1. **Create a feature branch** from `develop`
 2. **Make changes and commit** — pre-commit hooks auto-run Biome lint/format on staged files
-3. **Add a changeset** if the PR affects app behavior: `pnpm change` — skip for CI/config-only changes
-4. **Push and open a PR to `develop`** — the PR template pre-fills a checklist; auto-labeler tags the PR by affected area
-5. **CI runs automatically** — lint, type-check, build, and tests must all pass
-6. **Review, resolve conversations, and squash merge** into `develop`
+3. **Add a changeset** if the PR affects app behavior: `pnpm changeset` — skip for CI/config-only changes
+4. **Push and open a PR to `develop`** — the pre-push hook runs `pnpm verify` first (about a minute; docs-only pushes skip it); the PR template pre-fills a checklist; auto-labeler tags the PR by affected area
+5. **Review, resolve conversations, and squash merge** into `develop` — no need to wait for CI
+6. **CI runs on `develop` after the merge** — if it fails, fix it before merging anything else
 7. **When ready to release**, run `pnpm release` on `develop` — see below
 8. **Railway deploys production** on merge to `main` — see Deployment below
 
@@ -216,9 +229,11 @@ bypass; without it, PR the version commit into `develop` first, then re-run.
 
 Railway's **staging** environment does *not* rebuild on every merge to `develop`. Each
 `railway.json` has an `environments.staging` block watching one file, `deploy/staging-release.txt`,
-so pushes to `develop` build nothing. When you are ready to browser-test, run `pnpm stage` on a
+so pushes to `develop` build nothing. When you are ready to browser-test, run `pnpm run stage` on a
 clean, up-to-date `develop` — it stamps that file, commits and pushes, and all three staging
-services rebuild from the latest `develop`. `pnpm stage --dry-run` prints the plan.
+services rebuild from the latest `develop`. `pnpm run stage --dry-run` prints the plan.
+
+The `run` is needed: pnpm 12 has a built-in `pnpm stage` of its own.
 
 Production is unaffected: `main` still deploys on every merge. See `docs/railway-deployment.md`.
 
@@ -231,14 +246,18 @@ gates, which shapes load, and sign-out.
 - `api`'s Railway start command is `pnpm --filter api db:migrate && pnpm --filter api start`, so **migrations auto-apply on deploy** — to `develop`'s staging database, and to production when merged to `main`
 - Always apply and test a migration against staging before promoting to `main`
 
-### CI checks on every PR
+### CI checks
+
+`pnpm verify` runs these locally before a push. GitHub runs them on every PR into `main`, where they
+block the merge, and on `develop` after each merge, where they report. Keep `scripts/verify.mjs` and
+`.github/workflows/ci.yml` in step.
+
 - **Lint, Types & Build** — `pnpm lint`, `pnpm check-pkgs`, `pnpm check-types`, `pnpm build`, then
   `pnpm check-bundle` — the same root scripts you run locally, so a deleted or broken root script
   fails CI instead of drifting silently
 - **Tests** — `test:run` in `@mcmec/auth`, `@mcmec/lib`, `@mcmec/schemas`, `api` (against a
   Postgres service container) and `central`
 - **Changeset check** — blocking in both directions; see Releasing
-- CI runs on PRs to both `develop` and `main`
 
 ### Branch protection
 **`main`** (strict):
@@ -249,7 +268,7 @@ gates, which shapes load, and sign-out.
 
 **`develop`** (relaxed):
 - PRs required — no direct pushes
-- CI status checks must pass before merge
+- CI is not required before a merge; it runs after one
 - Force pushes allowed
 - Branches do not need to be up to date
 
@@ -257,13 +276,14 @@ gates, which shapes load, and sign-out.
 
 Every app deploys to **Railway**, one service per app plus `Postgres` and `electric`, in a
 `production` environment (← `main`) and a `staging` environment (← `develop`, rebuilt only by
-`pnpm stage`). Each app's build and start commands live in `apps/<app>/railway.json`; the
+`pnpm run stage`). Each app's build and start commands live in `apps/<app>/railway.json`; the
 repo-root `railway.json` belongs to `api`.
 
-- `central`: static SPA in `dist/`, served by `sirv --single` (the SPA fallback), on Serverless
-  (sleeps when idle)
-- `public`: SSR (Nitro), started from `.output/server/index.mjs`, always-on. Its CSP and
-  `X-Robots-Tag` headers are set in `apps/public/server/plugins/`
+- `central`: static SPA in `dist/`, served by `apps/central/server/serve.mjs` (`sirv` with the SPA
+  fallback and cache headers), on Serverless (sleeps when idle)
+- `public`: SSR (Nitro), started from `.output/server/index.mjs`, always-on in
+  production and on Serverless in staging. Its CSP and `X-Robots-Tag` headers are set in
+  `apps/public/server/plugins/`
 - `public`'s canonical host is `www.middlesexmosquito.org` (`SITE_URL` in
   `apps/public/src/lib/site.ts`); the bare apex is a registrar forward, not a Railway domain
 - Staging and production each run `api`, `central` and `public`. The old `hr`, `admin` and
@@ -300,7 +320,7 @@ The five canonical triage roles, each label string equal to its name (`needs-tri
 
 ### Domain docs
 
-Single-context — one root `CONTEXT.md` plus `docs/adr/`, created lazily. See `docs/agents/domain.md`.
+Single-context — one root `GLOSSARY.md` plus `docs/adr/`, created lazily. See `docs/agents/domain.md`.
 
 <!-- intent-skills:start -->
 ## TanStack DB Skill Mappings

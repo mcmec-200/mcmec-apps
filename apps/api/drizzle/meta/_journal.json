@@ -50,6 +50,34 @@
 			"when": 1791901329700,
 			"tag": "0006_backfill_zenivex_fact_sheet",
 			"breakpoints": true
+		},
+		{
+			"idx": 7,
+			"version": "7",
+			"when": 1791926127570,
+			"tag": "0007_holidays",
+			"breakpoints": true
+		},
+		{
+			"idx": 8,
+			"version": "7",
+			"when": 1791926129115,
+			"tag": "0008_holidays_updated_at",
+			"breakpoints": true
+		},
+		{
+			"idx": 9,
+			"version": "7",
+			"when": 1791926993877,
+			"tag": "0009_staff_events",
+			"breakpoints": true
+		},
+		{
+			"idx": 10,
+			"version": "7",
+			"when": 1791926995296,
+			"tag": "0010_staff_events_updated_at",
+			"breakpoints": true
 		}
 	]
 }

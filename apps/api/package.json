@@ -24,17 +24,18 @@
 	"keywords": [],
 	"license": "ISC",
 	"name": "api",
-	"packageManager": "pnpm@10.19.0",
+	"packageManager": "pnpm@12.30.1",
 	"scripts": {
 		"check-types": "tsc --noEmit",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:push": "drizzle-kit push",
 		"dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+		"dev:setup": "tsx src/dev/setup.ts",
 		"start": "tsx src/index.ts",
 		"test": "vitest",
 		"test:run": "vitest run"
 	},
 	"type": "module",
-	"version": "1.1.0"
+	"version": "1.2.0"
 }

@@ -10,7 +10,6 @@ import { toastOnError } from "@mcmec/ui/lib/toast-on-error";
 import { eq, useLiveQuery } from "@tanstack/react-db";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, RotateCcw } from "lucide-react";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
 import {
 	displayStatus,
 	humanizeDetailKey,
@@ -19,6 +18,7 @@ import {
 	requestTypeLabel,
 } from "@/src/apps/website-management/lib/public-requests";
 import { intents } from "@/src/lib/intents";
+import { runLifecycle } from "@/src/lib/lifecycle";
 
 const route = getRouteApi(
 	"/(app)/website-management/public-requests/$requestId",
@@ -86,22 +86,18 @@ export function PublicRequestPage() {
 	const { publicRequests, zipCodes } = route.useRouteContext();
 	const { requestId } = route.useParams();
 
-	const { data: request } = useLiveQuery(
-		(q) =>
-			q
-				.from({ r: publicRequests })
-				.where(({ r }) => eq(r.id, requestId))
-				.findOne(),
-		[publicRequests, requestId],
+	const { data: request } = useLiveQuery((q) =>
+		q
+			.from({ r: publicRequests })
+			.where(({ r }) => eq(r.id, requestId))
+			.findOne(),
 	);
 
-	const { data: zipCode } = useLiveQuery(
-		(q) =>
-			q
-				.from({ zc: zipCodes })
-				.where(({ zc }) => eq(zc.id, request?.zip_code_id ?? ""))
-				.findOne(),
-		[zipCodes, request?.zip_code_id],
+	const { data: zipCode } = useLiveQuery((q) =>
+		q
+			.from({ zc: zipCodes })
+			.where(({ zc }) => eq(zc.id, request?.zip_code_id ?? ""))
+			.findOne(),
 	);
 
 	if (!request) {
@@ -111,7 +107,7 @@ export function PublicRequestPage() {
 	const status = request.status as RequestStatus;
 
 	// One button per legal transition, not a dropdown of states (ADR 0001). The dropdown this
-	// replaces offered `in_progress` as a third equal choice, which `CONTEXT.md` rejects — a
+	// replaces offered `in_progress` as a third equal choice, which `GLOSSARY.md` rejects — a
 	// request is either New or Resolved. So no command mints it, and the only thing that can be
 	// done to a request that already holds it is resolve it.
 	//

@@ -1,5 +1,22 @@
 # public
 
+## 2.1.5
+
+### Patch Changes
+
+- 899498a: Upgrade TanStack Router, Start, Query, Form, Table (v9) and DB (1.0 release candidate), the Electric client, and Vite (v8). The public forms now refuse submissions sent from another site
+- Updated dependencies [126c97a]
+- Updated dependencies [350a105]
+- Updated dependencies [c60f39e]
+- Updated dependencies [2b4da2a]
+- Updated dependencies [1a3de4c]
+- Updated dependencies [6deed86]
+- Updated dependencies [ea78558]
+- Updated dependencies [899498a]
+  - @mcmec/ui@1.9.0
+  - @mcmec/schemas@3.2.0
+  - @mcmec/lib@0.12.0
+
 ## 2.1.4
 
 ### Patch Changes

@@ -21,7 +21,7 @@
 	"license": "ISC",
 	"main": "index.js",
 	"name": "@mcmec/lib",
-	"packageManager": "pnpm@10.19.0",
+	"packageManager": "pnpm@12.30.1",
 	"peerDependencies": {
 		"react": "^19.0.0"
 	},
@@ -31,5 +31,5 @@
 		"test:run": "vitest run"
 	},
 	"type": "module",
-	"version": "0.11.0"
+	"version": "0.12.0"
 }

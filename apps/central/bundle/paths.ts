@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-/** Where a central build records its chunk membership. Git-ignored; a turbo build output. */
+/** Where a central build records its chunk membership. Git-ignored. */
 export const MEMBERSHIP_FILE = fileURLToPath(
 	new URL("../.bundle/membership.json", import.meta.url),
 );

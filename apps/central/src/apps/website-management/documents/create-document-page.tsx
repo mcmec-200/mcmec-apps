@@ -13,16 +13,14 @@ const route = getRouteApi("/(app)/website-management/documents/create");
 export function CreateDocumentPage() {
 	const { documents, documentTypes } = route.useRouteContext();
 	const navigate = route.useNavigate();
-	const { data: categories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.orderBy(({ document_type }) => document_type.name)
-				.select(({ document_type }) => ({
-					id: document_type.id,
-					name: document_type.name,
-				})),
-		[documentTypes],
+	const { data: categories } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.orderBy(({ document_type }) => document_type.name)
+			.select(({ document_type }) => ({
+				id: document_type.id,
+				name: document_type.name,
+			})),
 	);
 
 	const items = categories.map((category) => ({

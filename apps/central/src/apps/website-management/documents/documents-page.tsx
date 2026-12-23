@@ -7,7 +7,7 @@ import { Button } from "@mcmec/ui/components/button";
 import { eq, useLiveQuery } from "@tanstack/react-db";
 import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { FileArchive, Plus, Undo2, Upload } from "lucide-react";
-import { runLifecycle } from "@/src/apps/website-management/lib/lifecycle";
+import { runLifecycle } from "@/src/lib/lifecycle";
 
 type DocumentRow = {
 	id: string;
@@ -23,23 +23,21 @@ export function DocumentsPage() {
 	const { documents, documentTypes } = route.useRouteContext();
 	const navigate = useNavigate();
 	const search = route.useSearch();
-	const { data: documentList, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document: documents })
-				.innerJoin(
-					{ document_type: documentTypes },
-					({ document, document_type }) =>
-						eq(document.document_type_id, document_type.id),
-				)
-				.select(({ document, document_type }) => ({
-					documentType: document_type?.name,
-					fiscalYear: document.fiscal_year,
-					id: document.id,
-					isPublished: document.is_published,
-					url: document.url,
-				})),
-		[documents, documentTypes],
+	const { data: documentList, collection } = useLiveQuery((q) =>
+		q
+			.from({ document: documents })
+			.innerJoin(
+				{ document_type: documentTypes },
+				({ document, document_type }) =>
+					eq(document.document_type_id, document_type.id),
+			)
+			.select(({ document, document_type }) => ({
+				documentType: document_type?.name,
+				fiscalYear: document.fiscal_year,
+				id: document.id,
+				isPublished: document.is_published,
+				url: document.url,
+			})),
 	);
 
 	const rows: DocumentRow[] = (documentList ?? []).map((doc) => ({

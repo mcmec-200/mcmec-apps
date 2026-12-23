@@ -9,81 +9,93 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as appRouteRouteImport } from './routes/(app)/route'
+import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as appIndexRouteImport } from './routes/(app)/index'
-import { Route as AuthSetPasswordRouteImport } from './routes/_auth/set-password'
-import { Route as AuthResetPasswordRouteImport } from './routes/_auth/reset-password'
-import { Route as AuthLoginRouteImport } from './routes/_auth/login'
-import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
-import { Route as appWebsiteManagementRouteRouteImport } from './routes/(app)/website-management/route'
-import { Route as appNoticesRouteRouteImport } from './routes/(app)/notices/route'
-import { Route as appMeetingsRouteRouteImport } from './routes/(app)/meetings/route'
-import { Route as appHrRouteRouteImport } from './routes/(app)/hr/route'
 import { Route as appAdminRouteRouteImport } from './routes/(app)/admin/route'
-import { Route as appWebsiteManagementIndexRouteImport } from './routes/(app)/website-management/index'
-import { Route as appNoticesIndexRouteImport } from './routes/(app)/notices/index'
-import { Route as appMeetingsIndexRouteImport } from './routes/(app)/meetings/index'
-import { Route as appHrIndexRouteImport } from './routes/(app)/hr/index'
+import { Route as appCalendarRouteImport } from './routes/(app)/calendar'
+import { Route as appHolidaysRouteImport } from './routes/(app)/holidays'
+import { Route as appHrRouteRouteImport } from './routes/(app)/hr/route'
+import { Route as appMeetingsRouteRouteImport } from './routes/(app)/meetings/route'
+import { Route as appNoticesRouteRouteImport } from './routes/(app)/notices/route'
+import { Route as appWebsiteManagementRouteRouteImport } from './routes/(app)/website-management/route'
+import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
+import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as AuthResetPasswordRouteImport } from './routes/_auth/reset-password'
+import { Route as AuthSetPasswordRouteImport } from './routes/_auth/set-password'
 import { Route as appAdminIndexRouteImport } from './routes/(app)/admin/index'
-import { Route as appNoticesNoticeIdRouteImport } from './routes/(app)/notices/$noticeId'
-import { Route as appMeetingsMeetingIdRouteImport } from './routes/(app)/meetings/$meetingId'
-import { Route as appWebsiteManagementSprayMissionsRouteRouteImport } from './routes/(app)/website-management/spray-missions/route'
-import { Route as appWebsiteManagementPublicRequestsRouteRouteImport } from './routes/(app)/website-management/public-requests/route'
-import { Route as appWebsiteManagementNoticesRouteRouteImport } from './routes/(app)/website-management/notices/route'
-import { Route as appWebsiteManagementNoticeCategoriesRouteRouteImport } from './routes/(app)/website-management/notice-categories/route'
-import { Route as appWebsiteManagementMeetingsRouteRouteImport } from './routes/(app)/website-management/meetings/route'
-import { Route as appWebsiteManagementJobPostingsRouteRouteImport } from './routes/(app)/website-management/job-postings/route'
-import { Route as appWebsiteManagementInsecticidesRouteRouteImport } from './routes/(app)/website-management/insecticides/route'
-import { Route as appWebsiteManagementDocumentsRouteRouteImport } from './routes/(app)/website-management/documents/route'
-import { Route as appWebsiteManagementDocumentCategoriesRouteRouteImport } from './routes/(app)/website-management/document-categories/route'
+import { Route as appHrIndexRouteImport } from './routes/(app)/hr/index'
 import { Route as appHrEmployeesRouteRouteImport } from './routes/(app)/hr/employees/route'
-import { Route as appWebsiteManagementWeeklyActivityIndexRouteImport } from './routes/(app)/website-management/weekly-activity/index'
-import { Route as appWebsiteManagementSprayMissionsIndexRouteImport } from './routes/(app)/website-management/spray-missions/index'
-import { Route as appWebsiteManagementPublicRequestsIndexRouteImport } from './routes/(app)/website-management/public-requests/index'
-import { Route as appWebsiteManagementNoticesIndexRouteImport } from './routes/(app)/website-management/notices/index'
-import { Route as appWebsiteManagementNoticeCategoriesIndexRouteImport } from './routes/(app)/website-management/notice-categories/index'
-import { Route as appWebsiteManagementMeetingsIndexRouteImport } from './routes/(app)/website-management/meetings/index'
-import { Route as appWebsiteManagementJobPostingsIndexRouteImport } from './routes/(app)/website-management/job-postings/index'
-import { Route as appWebsiteManagementInsecticidesIndexRouteImport } from './routes/(app)/website-management/insecticides/index'
-import { Route as appWebsiteManagementDocumentsIndexRouteImport } from './routes/(app)/website-management/documents/index'
-import { Route as appWebsiteManagementDocumentCategoriesIndexRouteImport } from './routes/(app)/website-management/document-categories/index'
-import { Route as appHrEmployeesIndexRouteImport } from './routes/(app)/hr/employees/index'
+import { Route as appHrHolidaysRouteRouteImport } from './routes/(app)/hr/holidays/route'
+import { Route as appHrStaffEventsRouteRouteImport } from './routes/(app)/hr/staff-events/route'
+import { Route as appMeetingsIndexRouteImport } from './routes/(app)/meetings/index'
+import { Route as appMeetingsMeetingIdRouteImport } from './routes/(app)/meetings/$meetingId'
+import { Route as appNoticesIndexRouteImport } from './routes/(app)/notices/index'
+import { Route as appNoticesNoticeIdRouteImport } from './routes/(app)/notices/$noticeId'
+import { Route as appWebsiteManagementIndexRouteImport } from './routes/(app)/website-management/index'
+import { Route as appWebsiteManagementDocumentCategoriesRouteRouteImport } from './routes/(app)/website-management/document-categories/route'
+import { Route as appWebsiteManagementDocumentsRouteRouteImport } from './routes/(app)/website-management/documents/route'
+import { Route as appWebsiteManagementInsecticidesRouteRouteImport } from './routes/(app)/website-management/insecticides/route'
+import { Route as appWebsiteManagementJobPostingsRouteRouteImport } from './routes/(app)/website-management/job-postings/route'
+import { Route as appWebsiteManagementMeetingsRouteRouteImport } from './routes/(app)/website-management/meetings/route'
+import { Route as appWebsiteManagementNoticeCategoriesRouteRouteImport } from './routes/(app)/website-management/notice-categories/route'
+import { Route as appWebsiteManagementNoticesRouteRouteImport } from './routes/(app)/website-management/notices/route'
+import { Route as appWebsiteManagementPublicRequestsRouteRouteImport } from './routes/(app)/website-management/public-requests/route'
+import { Route as appWebsiteManagementSprayMissionsRouteRouteImport } from './routes/(app)/website-management/spray-missions/route'
 import { Route as appAdminUsersIndexRouteImport } from './routes/(app)/admin/users/index'
-import { Route as appWebsiteManagementSprayMissionsCreateRouteImport } from './routes/(app)/website-management/spray-missions/create'
-import { Route as appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport } from './routes/(app)/website-management/spray-missions/$sprayScheduleId'
-import { Route as appWebsiteManagementPublicRequestsRequestIdRouteImport } from './routes/(app)/website-management/public-requests/$requestId'
-import { Route as appWebsiteManagementNoticesCreateRouteImport } from './routes/(app)/website-management/notices/create'
-import { Route as appWebsiteManagementNoticesNoticeIdRouteImport } from './routes/(app)/website-management/notices/$noticeId'
-import { Route as appWebsiteManagementNoticeCategoriesCreateRouteImport } from './routes/(app)/website-management/notice-categories/create'
-import { Route as appWebsiteManagementNoticeCategoriesCategoryIdRouteImport } from './routes/(app)/website-management/notice-categories/$categoryId'
-import { Route as appWebsiteManagementMeetingsCreateRouteImport } from './routes/(app)/website-management/meetings/create'
-import { Route as appWebsiteManagementMeetingsMeetingIdRouteImport } from './routes/(app)/website-management/meetings/$meetingId'
-import { Route as appWebsiteManagementJobPostingsCreateRouteImport } from './routes/(app)/website-management/job-postings/create'
-import { Route as appWebsiteManagementJobPostingsPostingIdRouteImport } from './routes/(app)/website-management/job-postings/$postingId'
-import { Route as appWebsiteManagementInsecticidesCreateRouteImport } from './routes/(app)/website-management/insecticides/create'
-import { Route as appWebsiteManagementInsecticidesInsecticideIdRouteImport } from './routes/(app)/website-management/insecticides/$insecticideId'
-import { Route as appWebsiteManagementDocumentsCreateRouteImport } from './routes/(app)/website-management/documents/create'
-import { Route as appWebsiteManagementDocumentsDocumentIdRouteImport } from './routes/(app)/website-management/documents/$documentId'
-import { Route as appWebsiteManagementDocumentCategoriesCreateRouteImport } from './routes/(app)/website-management/document-categories/create'
-import { Route as appWebsiteManagementDocumentCategoriesCategoryIdRouteImport } from './routes/(app)/website-management/document-categories/$categoryId'
+import { Route as appHrEmployeesIndexRouteImport } from './routes/(app)/hr/employees/index'
 import { Route as appHrEmployeesEmployeeIdRouteImport } from './routes/(app)/hr/employees/$employeeId'
-import { Route as appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport } from './routes/(app)/website-management/spray-missions/$sprayScheduleId_.edit'
-import { Route as appWebsiteManagementNoticesNoticeIdEditRouteImport } from './routes/(app)/website-management/notices/$noticeId_.edit'
-import { Route as appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport } from './routes/(app)/website-management/notice-categories/$categoryId_.edit'
-import { Route as appWebsiteManagementMeetingsMeetingIdEditRouteImport } from './routes/(app)/website-management/meetings/$meetingId_.edit'
-import { Route as appWebsiteManagementJobPostingsPostingIdEditRouteImport } from './routes/(app)/website-management/job-postings/$postingId_.edit'
-import { Route as appWebsiteManagementInsecticidesInsecticideIdEditRouteImport } from './routes/(app)/website-management/insecticides/$insecticideId_.edit'
-import { Route as appWebsiteManagementDocumentsDocumentIdEditRouteImport } from './routes/(app)/website-management/documents/$documentId_.edit'
-import { Route as appWebsiteManagementDocumentCategoriesCategoryIdEditRouteImport } from './routes/(app)/website-management/document-categories/$categoryId_.edit'
+import { Route as appHrHolidaysIndexRouteImport } from './routes/(app)/hr/holidays/index'
+import { Route as appHrHolidaysHolidayIdRouteImport } from './routes/(app)/hr/holidays/$holidayId'
+import { Route as appHrHolidaysCreateRouteImport } from './routes/(app)/hr/holidays/create'
+import { Route as appHrStaffEventsIndexRouteImport } from './routes/(app)/hr/staff-events/index'
+import { Route as appHrStaffEventsStaffEventIdRouteImport } from './routes/(app)/hr/staff-events/$staffEventId'
+import { Route as appHrStaffEventsCreateRouteImport } from './routes/(app)/hr/staff-events/create'
+import { Route as appWebsiteManagementDocumentCategoriesIndexRouteImport } from './routes/(app)/website-management/document-categories/index'
+import { Route as appWebsiteManagementDocumentCategoriesCategoryIdRouteImport } from './routes/(app)/website-management/document-categories/$categoryId'
+import { Route as appWebsiteManagementDocumentCategoriesCreateRouteImport } from './routes/(app)/website-management/document-categories/create'
+import { Route as appWebsiteManagementDocumentsIndexRouteImport } from './routes/(app)/website-management/documents/index'
+import { Route as appWebsiteManagementDocumentsDocumentIdRouteImport } from './routes/(app)/website-management/documents/$documentId'
+import { Route as appWebsiteManagementDocumentsCreateRouteImport } from './routes/(app)/website-management/documents/create'
+import { Route as appWebsiteManagementInsecticidesIndexRouteImport } from './routes/(app)/website-management/insecticides/index'
+import { Route as appWebsiteManagementInsecticidesInsecticideIdRouteImport } from './routes/(app)/website-management/insecticides/$insecticideId'
+import { Route as appWebsiteManagementInsecticidesCreateRouteImport } from './routes/(app)/website-management/insecticides/create'
+import { Route as appWebsiteManagementJobPostingsIndexRouteImport } from './routes/(app)/website-management/job-postings/index'
+import { Route as appWebsiteManagementJobPostingsPostingIdRouteImport } from './routes/(app)/website-management/job-postings/$postingId'
+import { Route as appWebsiteManagementJobPostingsCreateRouteImport } from './routes/(app)/website-management/job-postings/create'
+import { Route as appWebsiteManagementMeetingsIndexRouteImport } from './routes/(app)/website-management/meetings/index'
+import { Route as appWebsiteManagementMeetingsMeetingIdRouteImport } from './routes/(app)/website-management/meetings/$meetingId'
+import { Route as appWebsiteManagementMeetingsCreateRouteImport } from './routes/(app)/website-management/meetings/create'
+import { Route as appWebsiteManagementNoticeCategoriesIndexRouteImport } from './routes/(app)/website-management/notice-categories/index'
+import { Route as appWebsiteManagementNoticeCategoriesCategoryIdRouteImport } from './routes/(app)/website-management/notice-categories/$categoryId'
+import { Route as appWebsiteManagementNoticeCategoriesCreateRouteImport } from './routes/(app)/website-management/notice-categories/create'
+import { Route as appWebsiteManagementNoticesIndexRouteImport } from './routes/(app)/website-management/notices/index'
+import { Route as appWebsiteManagementNoticesNoticeIdRouteImport } from './routes/(app)/website-management/notices/$noticeId'
+import { Route as appWebsiteManagementNoticesCreateRouteImport } from './routes/(app)/website-management/notices/create'
+import { Route as appWebsiteManagementPublicRequestsIndexRouteImport } from './routes/(app)/website-management/public-requests/index'
+import { Route as appWebsiteManagementPublicRequestsRequestIdRouteImport } from './routes/(app)/website-management/public-requests/$requestId'
+import { Route as appWebsiteManagementSprayMissionsIndexRouteImport } from './routes/(app)/website-management/spray-missions/index'
+import { Route as appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport } from './routes/(app)/website-management/spray-missions/$sprayScheduleId'
+import { Route as appWebsiteManagementSprayMissionsCreateRouteImport } from './routes/(app)/website-management/spray-missions/create'
+import { Route as appWebsiteManagementWeeklyActivityIndexRouteImport } from './routes/(app)/website-management/weekly-activity/index'
 import { Route as appHrEmployeesEmployeeIdEditRouteImport } from './routes/(app)/hr/employees/$employeeId_.edit'
+import { Route as appHrHolidaysHolidayIdEditRouteImport } from './routes/(app)/hr/holidays/$holidayId_.edit'
+import { Route as appHrStaffEventsStaffEventIdEditRouteImport } from './routes/(app)/hr/staff-events/$staffEventId_.edit'
+import { Route as appWebsiteManagementDocumentCategoriesCategoryIdEditRouteImport } from './routes/(app)/website-management/document-categories/$categoryId_.edit'
+import { Route as appWebsiteManagementDocumentsDocumentIdEditRouteImport } from './routes/(app)/website-management/documents/$documentId_.edit'
+import { Route as appWebsiteManagementInsecticidesInsecticideIdEditRouteImport } from './routes/(app)/website-management/insecticides/$insecticideId_.edit'
+import { Route as appWebsiteManagementJobPostingsPostingIdEditRouteImport } from './routes/(app)/website-management/job-postings/$postingId_.edit'
+import { Route as appWebsiteManagementMeetingsMeetingIdEditRouteImport } from './routes/(app)/website-management/meetings/$meetingId_.edit'
+import { Route as appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport } from './routes/(app)/website-management/notice-categories/$categoryId_.edit'
+import { Route as appWebsiteManagementNoticesNoticeIdEditRouteImport } from './routes/(app)/website-management/notices/$noticeId_.edit'
+import { Route as appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport } from './routes/(app)/website-management/spray-missions/$sprayScheduleId_.edit'
 
-const AuthRoute = AuthRouteImport.update({
-  id: '/_auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const appRouteRoute = appRouteRouteImport.update({
   id: '/(app)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const appIndexRoute = appIndexRouteImport.update({
@@ -91,40 +103,19 @@ const appIndexRoute = appIndexRouteImport.update({
   path: '/',
   getParentRoute: () => appRouteRoute,
 } as any)
-const AuthSetPasswordRoute = AuthSetPasswordRouteImport.update({
-  id: '/set-password',
-  path: '/set-password',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => AuthRoute,
-} as any)
-const appWebsiteManagementRouteRoute =
-  appWebsiteManagementRouteRouteImport.update({
-    id: '/website-management',
-    path: '/website-management',
-    getParentRoute: () => appRouteRoute,
-  } as any)
-const appNoticesRouteRoute = appNoticesRouteRouteImport.update({
-  id: '/notices',
-  path: '/notices',
+const appAdminRouteRoute = appAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => appRouteRoute,
 } as any)
-const appMeetingsRouteRoute = appMeetingsRouteRouteImport.update({
-  id: '/meetings',
-  path: '/meetings',
+const appCalendarRoute = appCalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appHolidaysRoute = appHolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
   getParentRoute: () => appRouteRoute,
 } as any)
 const appHrRouteRoute = appHrRouteRouteImport.update({
@@ -132,93 +123,91 @@ const appHrRouteRoute = appHrRouteRouteImport.update({
   path: '/hr',
   getParentRoute: () => appRouteRoute,
 } as any)
-const appAdminRouteRoute = appAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const appMeetingsRouteRoute = appMeetingsRouteRouteImport.update({
+  id: '/meetings',
+  path: '/meetings',
   getParentRoute: () => appRouteRoute,
 } as any)
-const appWebsiteManagementIndexRoute =
-  appWebsiteManagementIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
+const appNoticesRouteRoute = appNoticesRouteRouteImport.update({
+  id: '/notices',
+  path: '/notices',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appWebsiteManagementRouteRoute =
+  appWebsiteManagementRouteRouteImport.update({
+    id: '/website-management',
+    path: '/website-management',
+    getParentRoute: () => appRouteRoute,
   } as any)
-const appNoticesIndexRoute = appNoticesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => appNoticesRouteRoute,
+const AuthForgotPasswordRoute = AuthForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => AuthRoute,
 } as any)
-const appMeetingsIndexRoute = appMeetingsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => appMeetingsRouteRoute,
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AuthRoute,
 } as any)
-const appHrIndexRoute = appHrIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => appHrRouteRoute,
+const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthSetPasswordRoute = AuthSetPasswordRouteImport.update({
+  id: '/set-password',
+  path: '/set-password',
+  getParentRoute: () => AuthRoute,
 } as any)
 const appAdminIndexRoute = appAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => appAdminRouteRoute,
 } as any)
-const appNoticesNoticeIdRoute = appNoticesNoticeIdRouteImport.update({
-  id: '/$noticeId',
-  path: '/$noticeId',
-  getParentRoute: () => appNoticesRouteRoute,
+const appHrIndexRoute = appHrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appHrRouteRoute,
+} as any)
+const appHrEmployeesRouteRoute = appHrEmployeesRouteRouteImport.update({
+  id: '/employees',
+  path: '/employees',
+  getParentRoute: () => appHrRouteRoute,
+} as any)
+const appHrHolidaysRouteRoute = appHrHolidaysRouteRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => appHrRouteRoute,
+} as any)
+const appHrStaffEventsRouteRoute = appHrStaffEventsRouteRouteImport.update({
+  id: '/staff-events',
+  path: '/staff-events',
+  getParentRoute: () => appHrRouteRoute,
+} as any)
+const appMeetingsIndexRoute = appMeetingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appMeetingsRouteRoute,
 } as any)
 const appMeetingsMeetingIdRoute = appMeetingsMeetingIdRouteImport.update({
   id: '/$meetingId',
   path: '/$meetingId',
   getParentRoute: () => appMeetingsRouteRoute,
 } as any)
-const appWebsiteManagementSprayMissionsRouteRoute =
-  appWebsiteManagementSprayMissionsRouteRouteImport.update({
-    id: '/spray-missions',
-    path: '/spray-missions',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementPublicRequestsRouteRoute =
-  appWebsiteManagementPublicRequestsRouteRouteImport.update({
-    id: '/public-requests',
-    path: '/public-requests',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementNoticesRouteRoute =
-  appWebsiteManagementNoticesRouteRouteImport.update({
-    id: '/notices',
-    path: '/notices',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementNoticeCategoriesRouteRoute =
-  appWebsiteManagementNoticeCategoriesRouteRouteImport.update({
-    id: '/notice-categories',
-    path: '/notice-categories',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementMeetingsRouteRoute =
-  appWebsiteManagementMeetingsRouteRouteImport.update({
-    id: '/meetings',
-    path: '/meetings',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementJobPostingsRouteRoute =
-  appWebsiteManagementJobPostingsRouteRouteImport.update({
-    id: '/job-postings',
-    path: '/job-postings',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementInsecticidesRouteRoute =
-  appWebsiteManagementInsecticidesRouteRouteImport.update({
-    id: '/insecticides',
-    path: '/insecticides',
-    getParentRoute: () => appWebsiteManagementRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentsRouteRoute =
-  appWebsiteManagementDocumentsRouteRouteImport.update({
-    id: '/documents',
-    path: '/documents',
+const appNoticesIndexRoute = appNoticesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appNoticesRouteRoute,
+} as any)
+const appNoticesNoticeIdRoute = appNoticesNoticeIdRouteImport.update({
+  id: '/$noticeId',
+  path: '/$noticeId',
+  getParentRoute: () => appNoticesRouteRoute,
+} as any)
+const appWebsiteManagementIndexRoute =
+  appWebsiteManagementIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
 const appWebsiteManagementDocumentCategoriesRouteRoute =
@@ -227,175 +216,105 @@ const appWebsiteManagementDocumentCategoriesRouteRoute =
     path: '/document-categories',
     getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appHrEmployeesRouteRoute = appHrEmployeesRouteRouteImport.update({
-  id: '/employees',
-  path: '/employees',
-  getParentRoute: () => appHrRouteRoute,
-} as any)
-const appWebsiteManagementWeeklyActivityIndexRoute =
-  appWebsiteManagementWeeklyActivityIndexRouteImport.update({
-    id: '/weekly-activity/',
-    path: '/weekly-activity/',
+const appWebsiteManagementDocumentsRouteRoute =
+  appWebsiteManagementDocumentsRouteRouteImport.update({
+    id: '/documents',
+    path: '/documents',
     getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementSprayMissionsIndexRoute =
-  appWebsiteManagementSprayMissionsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+const appWebsiteManagementInsecticidesRouteRoute =
+  appWebsiteManagementInsecticidesRouteRouteImport.update({
+    id: '/insecticides',
+    path: '/insecticides',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementPublicRequestsIndexRoute =
-  appWebsiteManagementPublicRequestsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementPublicRequestsRouteRoute,
+const appWebsiteManagementJobPostingsRouteRoute =
+  appWebsiteManagementJobPostingsRouteRouteImport.update({
+    id: '/job-postings',
+    path: '/job-postings',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementNoticesIndexRoute =
-  appWebsiteManagementNoticesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
+const appWebsiteManagementMeetingsRouteRoute =
+  appWebsiteManagementMeetingsRouteRouteImport.update({
+    id: '/meetings',
+    path: '/meetings',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementNoticeCategoriesIndexRoute =
-  appWebsiteManagementNoticeCategoriesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
+const appWebsiteManagementNoticeCategoriesRouteRoute =
+  appWebsiteManagementNoticeCategoriesRouteRouteImport.update({
+    id: '/notice-categories',
+    path: '/notice-categories',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementMeetingsIndexRoute =
-  appWebsiteManagementMeetingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
+const appWebsiteManagementNoticesRouteRoute =
+  appWebsiteManagementNoticesRouteRouteImport.update({
+    id: '/notices',
+    path: '/notices',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementJobPostingsIndexRoute =
-  appWebsiteManagementJobPostingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
+const appWebsiteManagementPublicRequestsRouteRoute =
+  appWebsiteManagementPublicRequestsRouteRouteImport.update({
+    id: '/public-requests',
+    path: '/public-requests',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementInsecticidesIndexRoute =
-  appWebsiteManagementInsecticidesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
+const appWebsiteManagementSprayMissionsRouteRoute =
+  appWebsiteManagementSprayMissionsRouteRouteImport.update({
+    id: '/spray-missions',
+    path: '/spray-missions',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
-const appWebsiteManagementDocumentsIndexRoute =
-  appWebsiteManagementDocumentsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentCategoriesIndexRoute =
-  appWebsiteManagementDocumentCategoriesIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
-  } as any)
-const appHrEmployeesIndexRoute = appHrEmployeesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => appHrEmployeesRouteRoute,
-} as any)
 const appAdminUsersIndexRoute = appAdminUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
   getParentRoute: () => appAdminRouteRoute,
 } as any)
-const appWebsiteManagementSprayMissionsCreateRoute =
-  appWebsiteManagementSprayMissionsCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+const appHrEmployeesIndexRoute = appHrEmployeesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appHrEmployeesRouteRoute,
+} as any)
+const appHrEmployeesEmployeeIdRoute =
+  appHrEmployeesEmployeeIdRouteImport.update({
+    id: '/$employeeId',
+    path: '/$employeeId',
+    getParentRoute: () => appHrEmployeesRouteRoute,
   } as any)
-const appWebsiteManagementSprayMissionsSprayScheduleIdRoute =
-  appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport.update({
-    id: '/$sprayScheduleId',
-    path: '/$sprayScheduleId',
-    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+const appHrHolidaysIndexRoute = appHrHolidaysIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appHrHolidaysRouteRoute,
+} as any)
+const appHrHolidaysHolidayIdRoute = appHrHolidaysHolidayIdRouteImport.update({
+  id: '/$holidayId',
+  path: '/$holidayId',
+  getParentRoute: () => appHrHolidaysRouteRoute,
+} as any)
+const appHrHolidaysCreateRoute = appHrHolidaysCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => appHrHolidaysRouteRoute,
+} as any)
+const appHrStaffEventsIndexRoute = appHrStaffEventsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appHrStaffEventsRouteRoute,
+} as any)
+const appHrStaffEventsStaffEventIdRoute =
+  appHrStaffEventsStaffEventIdRouteImport.update({
+    id: '/$staffEventId',
+    path: '/$staffEventId',
+    getParentRoute: () => appHrStaffEventsRouteRoute,
   } as any)
-const appWebsiteManagementPublicRequestsRequestIdRoute =
-  appWebsiteManagementPublicRequestsRequestIdRouteImport.update({
-    id: '/$requestId',
-    path: '/$requestId',
-    getParentRoute: () => appWebsiteManagementPublicRequestsRouteRoute,
-  } as any)
-const appWebsiteManagementNoticesCreateRoute =
-  appWebsiteManagementNoticesCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
-  } as any)
-const appWebsiteManagementNoticesNoticeIdRoute =
-  appWebsiteManagementNoticesNoticeIdRouteImport.update({
-    id: '/$noticeId',
-    path: '/$noticeId',
-    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
-  } as any)
-const appWebsiteManagementNoticeCategoriesCreateRoute =
-  appWebsiteManagementNoticeCategoriesCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
-  } as any)
-const appWebsiteManagementNoticeCategoriesCategoryIdRoute =
-  appWebsiteManagementNoticeCategoriesCategoryIdRouteImport.update({
-    id: '/$categoryId',
-    path: '/$categoryId',
-    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
-  } as any)
-const appWebsiteManagementMeetingsCreateRoute =
-  appWebsiteManagementMeetingsCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
-  } as any)
-const appWebsiteManagementMeetingsMeetingIdRoute =
-  appWebsiteManagementMeetingsMeetingIdRouteImport.update({
-    id: '/$meetingId',
-    path: '/$meetingId',
-    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
-  } as any)
-const appWebsiteManagementJobPostingsCreateRoute =
-  appWebsiteManagementJobPostingsCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
-  } as any)
-const appWebsiteManagementJobPostingsPostingIdRoute =
-  appWebsiteManagementJobPostingsPostingIdRouteImport.update({
-    id: '/$postingId',
-    path: '/$postingId',
-    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
-  } as any)
-const appWebsiteManagementInsecticidesCreateRoute =
-  appWebsiteManagementInsecticidesCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
-  } as any)
-const appWebsiteManagementInsecticidesInsecticideIdRoute =
-  appWebsiteManagementInsecticidesInsecticideIdRouteImport.update({
-    id: '/$insecticideId',
-    path: '/$insecticideId',
-    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentsCreateRoute =
-  appWebsiteManagementDocumentsCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
-    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentsDocumentIdRoute =
-  appWebsiteManagementDocumentsDocumentIdRouteImport.update({
-    id: '/$documentId',
-    path: '/$documentId',
-    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentCategoriesCreateRoute =
-  appWebsiteManagementDocumentCategoriesCreateRouteImport.update({
-    id: '/create',
-    path: '/create',
+const appHrStaffEventsCreateRoute = appHrStaffEventsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => appHrStaffEventsRouteRoute,
+} as any)
+const appWebsiteManagementDocumentCategoriesIndexRoute =
+  appWebsiteManagementDocumentCategoriesIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
   } as any)
 const appWebsiteManagementDocumentCategoriesCategoryIdRoute =
@@ -404,59 +323,155 @@ const appWebsiteManagementDocumentCategoriesCategoryIdRoute =
     path: '/$categoryId',
     getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
   } as any)
-const appHrEmployeesEmployeeIdRoute =
-  appHrEmployeesEmployeeIdRouteImport.update({
-    id: '/$employeeId',
-    path: '/$employeeId',
-    getParentRoute: () => appHrEmployeesRouteRoute,
+const appWebsiteManagementDocumentCategoriesCreateRoute =
+  appWebsiteManagementDocumentCategoriesCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
   } as any)
-const appWebsiteManagementSprayMissionsSprayScheduleIdEditRoute =
-  appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport.update({
-    id: '/$sprayScheduleId_/edit',
-    path: '/$sprayScheduleId/edit',
-    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
-  } as any)
-const appWebsiteManagementNoticesNoticeIdEditRoute =
-  appWebsiteManagementNoticesNoticeIdEditRouteImport.update({
-    id: '/$noticeId_/edit',
-    path: '/$noticeId/edit',
-    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
-  } as any)
-const appWebsiteManagementNoticeCategoriesCategoryIdEditRoute =
-  appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport.update({
-    id: '/$categoryId_/edit',
-    path: '/$categoryId/edit',
-    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
-  } as any)
-const appWebsiteManagementMeetingsMeetingIdEditRoute =
-  appWebsiteManagementMeetingsMeetingIdEditRouteImport.update({
-    id: '/$meetingId_/edit',
-    path: '/$meetingId/edit',
-    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
-  } as any)
-const appWebsiteManagementJobPostingsPostingIdEditRoute =
-  appWebsiteManagementJobPostingsPostingIdEditRouteImport.update({
-    id: '/$postingId_/edit',
-    path: '/$postingId/edit',
-    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
-  } as any)
-const appWebsiteManagementInsecticidesInsecticideIdEditRoute =
-  appWebsiteManagementInsecticidesInsecticideIdEditRouteImport.update({
-    id: '/$insecticideId_/edit',
-    path: '/$insecticideId/edit',
-    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
-  } as any)
-const appWebsiteManagementDocumentsDocumentIdEditRoute =
-  appWebsiteManagementDocumentsDocumentIdEditRouteImport.update({
-    id: '/$documentId_/edit',
-    path: '/$documentId/edit',
+const appWebsiteManagementDocumentsIndexRoute =
+  appWebsiteManagementDocumentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
   } as any)
-const appWebsiteManagementDocumentCategoriesCategoryIdEditRoute =
-  appWebsiteManagementDocumentCategoriesCategoryIdEditRouteImport.update({
-    id: '/$categoryId_/edit',
-    path: '/$categoryId/edit',
-    getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
+const appWebsiteManagementDocumentsDocumentIdRoute =
+  appWebsiteManagementDocumentsDocumentIdRouteImport.update({
+    id: '/$documentId',
+    path: '/$documentId',
+    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
+  } as any)
+const appWebsiteManagementDocumentsCreateRoute =
+  appWebsiteManagementDocumentsCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
+  } as any)
+const appWebsiteManagementInsecticidesIndexRoute =
+  appWebsiteManagementInsecticidesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
+  } as any)
+const appWebsiteManagementInsecticidesInsecticideIdRoute =
+  appWebsiteManagementInsecticidesInsecticideIdRouteImport.update({
+    id: '/$insecticideId',
+    path: '/$insecticideId',
+    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
+  } as any)
+const appWebsiteManagementInsecticidesCreateRoute =
+  appWebsiteManagementInsecticidesCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
+  } as any)
+const appWebsiteManagementJobPostingsIndexRoute =
+  appWebsiteManagementJobPostingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
+  } as any)
+const appWebsiteManagementJobPostingsPostingIdRoute =
+  appWebsiteManagementJobPostingsPostingIdRouteImport.update({
+    id: '/$postingId',
+    path: '/$postingId',
+    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
+  } as any)
+const appWebsiteManagementJobPostingsCreateRoute =
+  appWebsiteManagementJobPostingsCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
+  } as any)
+const appWebsiteManagementMeetingsIndexRoute =
+  appWebsiteManagementMeetingsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
+  } as any)
+const appWebsiteManagementMeetingsMeetingIdRoute =
+  appWebsiteManagementMeetingsMeetingIdRouteImport.update({
+    id: '/$meetingId',
+    path: '/$meetingId',
+    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
+  } as any)
+const appWebsiteManagementMeetingsCreateRoute =
+  appWebsiteManagementMeetingsCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
+  } as any)
+const appWebsiteManagementNoticeCategoriesIndexRoute =
+  appWebsiteManagementNoticeCategoriesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticeCategoriesCategoryIdRoute =
+  appWebsiteManagementNoticeCategoriesCategoryIdRouteImport.update({
+    id: '/$categoryId',
+    path: '/$categoryId',
+    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticeCategoriesCreateRoute =
+  appWebsiteManagementNoticeCategoriesCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticesIndexRoute =
+  appWebsiteManagementNoticesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticesNoticeIdRoute =
+  appWebsiteManagementNoticesNoticeIdRouteImport.update({
+    id: '/$noticeId',
+    path: '/$noticeId',
+    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticesCreateRoute =
+  appWebsiteManagementNoticesCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
+  } as any)
+const appWebsiteManagementPublicRequestsIndexRoute =
+  appWebsiteManagementPublicRequestsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementPublicRequestsRouteRoute,
+  } as any)
+const appWebsiteManagementPublicRequestsRequestIdRoute =
+  appWebsiteManagementPublicRequestsRequestIdRouteImport.update({
+    id: '/$requestId',
+    path: '/$requestId',
+    getParentRoute: () => appWebsiteManagementPublicRequestsRouteRoute,
+  } as any)
+const appWebsiteManagementSprayMissionsIndexRoute =
+  appWebsiteManagementSprayMissionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+  } as any)
+const appWebsiteManagementSprayMissionsSprayScheduleIdRoute =
+  appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport.update({
+    id: '/$sprayScheduleId',
+    path: '/$sprayScheduleId',
+    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+  } as any)
+const appWebsiteManagementSprayMissionsCreateRoute =
+  appWebsiteManagementSprayMissionsCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+  } as any)
+const appWebsiteManagementWeeklyActivityIndexRoute =
+  appWebsiteManagementWeeklyActivityIndexRouteImport.update({
+    id: '/weekly-activity/',
+    path: '/weekly-activity/',
+    getParentRoute: () => appWebsiteManagementRouteRoute,
   } as any)
 const appHrEmployeesEmployeeIdEditRoute =
   appHrEmployeesEmployeeIdEditRouteImport.update({
@@ -464,19 +479,83 @@ const appHrEmployeesEmployeeIdEditRoute =
     path: '/$employeeId/edit',
     getParentRoute: () => appHrEmployeesRouteRoute,
   } as any)
+const appHrHolidaysHolidayIdEditRoute =
+  appHrHolidaysHolidayIdEditRouteImport.update({
+    id: '/$holidayId_/edit',
+    path: '/$holidayId/edit',
+    getParentRoute: () => appHrHolidaysRouteRoute,
+  } as any)
+const appHrStaffEventsStaffEventIdEditRoute =
+  appHrStaffEventsStaffEventIdEditRouteImport.update({
+    id: '/$staffEventId_/edit',
+    path: '/$staffEventId/edit',
+    getParentRoute: () => appHrStaffEventsRouteRoute,
+  } as any)
+const appWebsiteManagementDocumentCategoriesCategoryIdEditRoute =
+  appWebsiteManagementDocumentCategoriesCategoryIdEditRouteImport.update({
+    id: '/$categoryId_/edit',
+    path: '/$categoryId/edit',
+    getParentRoute: () => appWebsiteManagementDocumentCategoriesRouteRoute,
+  } as any)
+const appWebsiteManagementDocumentsDocumentIdEditRoute =
+  appWebsiteManagementDocumentsDocumentIdEditRouteImport.update({
+    id: '/$documentId_/edit',
+    path: '/$documentId/edit',
+    getParentRoute: () => appWebsiteManagementDocumentsRouteRoute,
+  } as any)
+const appWebsiteManagementInsecticidesInsecticideIdEditRoute =
+  appWebsiteManagementInsecticidesInsecticideIdEditRouteImport.update({
+    id: '/$insecticideId_/edit',
+    path: '/$insecticideId/edit',
+    getParentRoute: () => appWebsiteManagementInsecticidesRouteRoute,
+  } as any)
+const appWebsiteManagementJobPostingsPostingIdEditRoute =
+  appWebsiteManagementJobPostingsPostingIdEditRouteImport.update({
+    id: '/$postingId_/edit',
+    path: '/$postingId/edit',
+    getParentRoute: () => appWebsiteManagementJobPostingsRouteRoute,
+  } as any)
+const appWebsiteManagementMeetingsMeetingIdEditRoute =
+  appWebsiteManagementMeetingsMeetingIdEditRouteImport.update({
+    id: '/$meetingId_/edit',
+    path: '/$meetingId/edit',
+    getParentRoute: () => appWebsiteManagementMeetingsRouteRoute,
+  } as any)
+const appWebsiteManagementNoticeCategoriesCategoryIdEditRoute =
+  appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport.update({
+    id: '/$categoryId_/edit',
+    path: '/$categoryId/edit',
+    getParentRoute: () => appWebsiteManagementNoticeCategoriesRouteRoute,
+  } as any)
+const appWebsiteManagementNoticesNoticeIdEditRoute =
+  appWebsiteManagementNoticesNoticeIdEditRouteImport.update({
+    id: '/$noticeId_/edit',
+    path: '/$noticeId/edit',
+    getParentRoute: () => appWebsiteManagementNoticesRouteRoute,
+  } as any)
+const appWebsiteManagementSprayMissionsSprayScheduleIdEditRoute =
+  appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport.update({
+    id: '/$sprayScheduleId_/edit',
+    path: '/$sprayScheduleId/edit',
+    getParentRoute: () => appWebsiteManagementSprayMissionsRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof appIndexRoute
   '/admin': typeof appAdminRouteRouteWithChildren
   '/hr': typeof appHrRouteRouteWithChildren
   '/meetings': typeof appMeetingsRouteRouteWithChildren
   '/notices': typeof appNoticesRouteRouteWithChildren
   '/website-management': typeof appWebsiteManagementRouteRouteWithChildren
+  '/calendar': typeof appCalendarRoute
+  '/holidays': typeof appHolidaysRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/reset-password': typeof AuthResetPasswordRoute
   '/set-password': typeof AuthSetPasswordRoute
-  '/': typeof appIndexRoute
   '/hr/employees': typeof appHrEmployeesRouteRouteWithChildren
+  '/hr/holidays': typeof appHrHolidaysRouteRouteWithChildren
+  '/hr/staff-events': typeof appHrStaffEventsRouteRouteWithChildren
   '/website-management/document-categories': typeof appWebsiteManagementDocumentCategoriesRouteRouteWithChildren
   '/website-management/documents': typeof appWebsiteManagementDocumentsRouteRouteWithChildren
   '/website-management/insecticides': typeof appWebsiteManagementInsecticidesRouteRouteWithChildren
@@ -494,6 +573,10 @@ export interface FileRoutesByFullPath {
   '/notices/': typeof appNoticesIndexRoute
   '/website-management/': typeof appWebsiteManagementIndexRoute
   '/hr/employees/$employeeId': typeof appHrEmployeesEmployeeIdRoute
+  '/hr/holidays/$holidayId': typeof appHrHolidaysHolidayIdRoute
+  '/hr/holidays/create': typeof appHrHolidaysCreateRoute
+  '/hr/staff-events/$staffEventId': typeof appHrStaffEventsStaffEventIdRoute
+  '/hr/staff-events/create': typeof appHrStaffEventsCreateRoute
   '/website-management/document-categories/$categoryId': typeof appWebsiteManagementDocumentCategoriesCategoryIdRoute
   '/website-management/document-categories/create': typeof appWebsiteManagementDocumentCategoriesCreateRoute
   '/website-management/documents/$documentId': typeof appWebsiteManagementDocumentsDocumentIdRoute
@@ -511,8 +594,10 @@ export interface FileRoutesByFullPath {
   '/website-management/public-requests/$requestId': typeof appWebsiteManagementPublicRequestsRequestIdRoute
   '/website-management/spray-missions/$sprayScheduleId': typeof appWebsiteManagementSprayMissionsSprayScheduleIdRoute
   '/website-management/spray-missions/create': typeof appWebsiteManagementSprayMissionsCreateRoute
-  '/admin/users': typeof appAdminUsersIndexRoute
+  '/admin/users/': typeof appAdminUsersIndexRoute
   '/hr/employees/': typeof appHrEmployeesIndexRoute
+  '/hr/holidays/': typeof appHrHolidaysIndexRoute
+  '/hr/staff-events/': typeof appHrStaffEventsIndexRoute
   '/website-management/document-categories/': typeof appWebsiteManagementDocumentCategoriesIndexRoute
   '/website-management/documents/': typeof appWebsiteManagementDocumentsIndexRoute
   '/website-management/insecticides/': typeof appWebsiteManagementInsecticidesIndexRoute
@@ -522,8 +607,10 @@ export interface FileRoutesByFullPath {
   '/website-management/notices/': typeof appWebsiteManagementNoticesIndexRoute
   '/website-management/public-requests/': typeof appWebsiteManagementPublicRequestsIndexRoute
   '/website-management/spray-missions/': typeof appWebsiteManagementSprayMissionsIndexRoute
-  '/website-management/weekly-activity': typeof appWebsiteManagementWeeklyActivityIndexRoute
+  '/website-management/weekly-activity/': typeof appWebsiteManagementWeeklyActivityIndexRoute
   '/hr/employees/$employeeId/edit': typeof appHrEmployeesEmployeeIdEditRoute
+  '/hr/holidays/$holidayId/edit': typeof appHrHolidaysHolidayIdEditRoute
+  '/hr/staff-events/$staffEventId/edit': typeof appHrStaffEventsStaffEventIdEditRoute
   '/website-management/document-categories/$categoryId/edit': typeof appWebsiteManagementDocumentCategoriesCategoryIdEditRoute
   '/website-management/documents/$documentId/edit': typeof appWebsiteManagementDocumentsDocumentIdEditRoute
   '/website-management/insecticides/$insecticideId/edit': typeof appWebsiteManagementInsecticidesInsecticideIdEditRoute
@@ -534,11 +621,13 @@ export interface FileRoutesByFullPath {
   '/website-management/spray-missions/$sprayScheduleId/edit': typeof appWebsiteManagementSprayMissionsSprayScheduleIdEditRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof appIndexRoute
+  '/calendar': typeof appCalendarRoute
+  '/holidays': typeof appHolidaysRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
   '/login': typeof AuthLoginRoute
   '/reset-password': typeof AuthResetPasswordRoute
   '/set-password': typeof AuthSetPasswordRoute
-  '/': typeof appIndexRoute
   '/meetings/$meetingId': typeof appMeetingsMeetingIdRoute
   '/notices/$noticeId': typeof appNoticesNoticeIdRoute
   '/admin': typeof appAdminIndexRoute
@@ -547,6 +636,10 @@ export interface FileRoutesByTo {
   '/notices': typeof appNoticesIndexRoute
   '/website-management': typeof appWebsiteManagementIndexRoute
   '/hr/employees/$employeeId': typeof appHrEmployeesEmployeeIdRoute
+  '/hr/holidays/$holidayId': typeof appHrHolidaysHolidayIdRoute
+  '/hr/holidays/create': typeof appHrHolidaysCreateRoute
+  '/hr/staff-events/$staffEventId': typeof appHrStaffEventsStaffEventIdRoute
+  '/hr/staff-events/create': typeof appHrStaffEventsCreateRoute
   '/website-management/document-categories/$categoryId': typeof appWebsiteManagementDocumentCategoriesCategoryIdRoute
   '/website-management/document-categories/create': typeof appWebsiteManagementDocumentCategoriesCreateRoute
   '/website-management/documents/$documentId': typeof appWebsiteManagementDocumentsDocumentIdRoute
@@ -566,6 +659,8 @@ export interface FileRoutesByTo {
   '/website-management/spray-missions/create': typeof appWebsiteManagementSprayMissionsCreateRoute
   '/admin/users': typeof appAdminUsersIndexRoute
   '/hr/employees': typeof appHrEmployeesIndexRoute
+  '/hr/holidays': typeof appHrHolidaysIndexRoute
+  '/hr/staff-events': typeof appHrStaffEventsIndexRoute
   '/website-management/document-categories': typeof appWebsiteManagementDocumentCategoriesIndexRoute
   '/website-management/documents': typeof appWebsiteManagementDocumentsIndexRoute
   '/website-management/insecticides': typeof appWebsiteManagementInsecticidesIndexRoute
@@ -577,6 +672,8 @@ export interface FileRoutesByTo {
   '/website-management/spray-missions': typeof appWebsiteManagementSprayMissionsIndexRoute
   '/website-management/weekly-activity': typeof appWebsiteManagementWeeklyActivityIndexRoute
   '/hr/employees/$employeeId/edit': typeof appHrEmployeesEmployeeIdEditRoute
+  '/hr/holidays/$holidayId/edit': typeof appHrHolidaysHolidayIdEditRoute
+  '/hr/staff-events/$staffEventId/edit': typeof appHrStaffEventsStaffEventIdEditRoute
   '/website-management/document-categories/$categoryId/edit': typeof appWebsiteManagementDocumentCategoriesCategoryIdEditRoute
   '/website-management/documents/$documentId/edit': typeof appWebsiteManagementDocumentsDocumentIdEditRoute
   '/website-management/insecticides/$insecticideId/edit': typeof appWebsiteManagementInsecticidesInsecticideIdEditRoute
@@ -595,12 +692,16 @@ export interface FileRoutesById {
   '/(app)/meetings': typeof appMeetingsRouteRouteWithChildren
   '/(app)/notices': typeof appNoticesRouteRouteWithChildren
   '/(app)/website-management': typeof appWebsiteManagementRouteRouteWithChildren
+  '/(app)/calendar': typeof appCalendarRoute
+  '/(app)/holidays': typeof appHolidaysRoute
   '/_auth/forgot-password': typeof AuthForgotPasswordRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/reset-password': typeof AuthResetPasswordRoute
   '/_auth/set-password': typeof AuthSetPasswordRoute
   '/(app)/': typeof appIndexRoute
   '/(app)/hr/employees': typeof appHrEmployeesRouteRouteWithChildren
+  '/(app)/hr/holidays': typeof appHrHolidaysRouteRouteWithChildren
+  '/(app)/hr/staff-events': typeof appHrStaffEventsRouteRouteWithChildren
   '/(app)/website-management/document-categories': typeof appWebsiteManagementDocumentCategoriesRouteRouteWithChildren
   '/(app)/website-management/documents': typeof appWebsiteManagementDocumentsRouteRouteWithChildren
   '/(app)/website-management/insecticides': typeof appWebsiteManagementInsecticidesRouteRouteWithChildren
@@ -618,6 +719,10 @@ export interface FileRoutesById {
   '/(app)/notices/': typeof appNoticesIndexRoute
   '/(app)/website-management/': typeof appWebsiteManagementIndexRoute
   '/(app)/hr/employees/$employeeId': typeof appHrEmployeesEmployeeIdRoute
+  '/(app)/hr/holidays/$holidayId': typeof appHrHolidaysHolidayIdRoute
+  '/(app)/hr/holidays/create': typeof appHrHolidaysCreateRoute
+  '/(app)/hr/staff-events/$staffEventId': typeof appHrStaffEventsStaffEventIdRoute
+  '/(app)/hr/staff-events/create': typeof appHrStaffEventsCreateRoute
   '/(app)/website-management/document-categories/$categoryId': typeof appWebsiteManagementDocumentCategoriesCategoryIdRoute
   '/(app)/website-management/document-categories/create': typeof appWebsiteManagementDocumentCategoriesCreateRoute
   '/(app)/website-management/documents/$documentId': typeof appWebsiteManagementDocumentsDocumentIdRoute
@@ -637,6 +742,8 @@ export interface FileRoutesById {
   '/(app)/website-management/spray-missions/create': typeof appWebsiteManagementSprayMissionsCreateRoute
   '/(app)/admin/users/': typeof appAdminUsersIndexRoute
   '/(app)/hr/employees/': typeof appHrEmployeesIndexRoute
+  '/(app)/hr/holidays/': typeof appHrHolidaysIndexRoute
+  '/(app)/hr/staff-events/': typeof appHrStaffEventsIndexRoute
   '/(app)/website-management/document-categories/': typeof appWebsiteManagementDocumentCategoriesIndexRoute
   '/(app)/website-management/documents/': typeof appWebsiteManagementDocumentsIndexRoute
   '/(app)/website-management/insecticides/': typeof appWebsiteManagementInsecticidesIndexRoute
@@ -648,6 +755,8 @@ export interface FileRoutesById {
   '/(app)/website-management/spray-missions/': typeof appWebsiteManagementSprayMissionsIndexRoute
   '/(app)/website-management/weekly-activity/': typeof appWebsiteManagementWeeklyActivityIndexRoute
   '/(app)/hr/employees/$employeeId_/edit': typeof appHrEmployeesEmployeeIdEditRoute
+  '/(app)/hr/holidays/$holidayId_/edit': typeof appHrHolidaysHolidayIdEditRoute
+  '/(app)/hr/staff-events/$staffEventId_/edit': typeof appHrStaffEventsStaffEventIdEditRoute
   '/(app)/website-management/document-categories/$categoryId_/edit': typeof appWebsiteManagementDocumentCategoriesCategoryIdEditRoute
   '/(app)/website-management/documents/$documentId_/edit': typeof appWebsiteManagementDocumentsDocumentIdEditRoute
   '/(app)/website-management/insecticides/$insecticideId_/edit': typeof appWebsiteManagementInsecticidesInsecticideIdEditRoute
@@ -660,17 +769,21 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/admin'
     | '/hr'
     | '/meetings'
     | '/notices'
     | '/website-management'
+    | '/calendar'
+    | '/holidays'
     | '/forgot-password'
     | '/login'
     | '/reset-password'
     | '/set-password'
-    | '/'
     | '/hr/employees'
+    | '/hr/holidays'
+    | '/hr/staff-events'
     | '/website-management/document-categories'
     | '/website-management/documents'
     | '/website-management/insecticides'
@@ -688,6 +801,10 @@ export interface FileRouteTypes {
     | '/notices/'
     | '/website-management/'
     | '/hr/employees/$employeeId'
+    | '/hr/holidays/$holidayId'
+    | '/hr/holidays/create'
+    | '/hr/staff-events/$staffEventId'
+    | '/hr/staff-events/create'
     | '/website-management/document-categories/$categoryId'
     | '/website-management/document-categories/create'
     | '/website-management/documents/$documentId'
@@ -705,8 +822,10 @@ export interface FileRouteTypes {
     | '/website-management/public-requests/$requestId'
     | '/website-management/spray-missions/$sprayScheduleId'
     | '/website-management/spray-missions/create'
-    | '/admin/users'
+    | '/admin/users/'
     | '/hr/employees/'
+    | '/hr/holidays/'
+    | '/hr/staff-events/'
     | '/website-management/document-categories/'
     | '/website-management/documents/'
     | '/website-management/insecticides/'
@@ -716,8 +835,10 @@ export interface FileRouteTypes {
     | '/website-management/notices/'
     | '/website-management/public-requests/'
     | '/website-management/spray-missions/'
-    | '/website-management/weekly-activity'
+    | '/website-management/weekly-activity/'
     | '/hr/employees/$employeeId/edit'
+    | '/hr/holidays/$holidayId/edit'
+    | '/hr/staff-events/$staffEventId/edit'
     | '/website-management/document-categories/$categoryId/edit'
     | '/website-management/documents/$documentId/edit'
     | '/website-management/insecticides/$insecticideId/edit'
@@ -728,11 +849,13 @@ export interface FileRouteTypes {
     | '/website-management/spray-missions/$sprayScheduleId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/calendar'
+    | '/holidays'
     | '/forgot-password'
     | '/login'
     | '/reset-password'
     | '/set-password'
-    | '/'
     | '/meetings/$meetingId'
     | '/notices/$noticeId'
     | '/admin'
@@ -741,6 +864,10 @@ export interface FileRouteTypes {
     | '/notices'
     | '/website-management'
     | '/hr/employees/$employeeId'
+    | '/hr/holidays/$holidayId'
+    | '/hr/holidays/create'
+    | '/hr/staff-events/$staffEventId'
+    | '/hr/staff-events/create'
     | '/website-management/document-categories/$categoryId'
     | '/website-management/document-categories/create'
     | '/website-management/documents/$documentId'
@@ -760,6 +887,8 @@ export interface FileRouteTypes {
     | '/website-management/spray-missions/create'
     | '/admin/users'
     | '/hr/employees'
+    | '/hr/holidays'
+    | '/hr/staff-events'
     | '/website-management/document-categories'
     | '/website-management/documents'
     | '/website-management/insecticides'
@@ -771,6 +900,8 @@ export interface FileRouteTypes {
     | '/website-management/spray-missions'
     | '/website-management/weekly-activity'
     | '/hr/employees/$employeeId/edit'
+    | '/hr/holidays/$holidayId/edit'
+    | '/hr/staff-events/$staffEventId/edit'
     | '/website-management/document-categories/$categoryId/edit'
     | '/website-management/documents/$documentId/edit'
     | '/website-management/insecticides/$insecticideId/edit'
@@ -788,12 +919,16 @@ export interface FileRouteTypes {
     | '/(app)/meetings'
     | '/(app)/notices'
     | '/(app)/website-management'
+    | '/(app)/calendar'
+    | '/(app)/holidays'
     | '/_auth/forgot-password'
     | '/_auth/login'
     | '/_auth/reset-password'
     | '/_auth/set-password'
     | '/(app)/'
     | '/(app)/hr/employees'
+    | '/(app)/hr/holidays'
+    | '/(app)/hr/staff-events'
     | '/(app)/website-management/document-categories'
     | '/(app)/website-management/documents'
     | '/(app)/website-management/insecticides'
@@ -811,6 +946,10 @@ export interface FileRouteTypes {
     | '/(app)/notices/'
     | '/(app)/website-management/'
     | '/(app)/hr/employees/$employeeId'
+    | '/(app)/hr/holidays/$holidayId'
+    | '/(app)/hr/holidays/create'
+    | '/(app)/hr/staff-events/$staffEventId'
+    | '/(app)/hr/staff-events/create'
     | '/(app)/website-management/document-categories/$categoryId'
     | '/(app)/website-management/document-categories/create'
     | '/(app)/website-management/documents/$documentId'
@@ -830,6 +969,8 @@ export interface FileRouteTypes {
     | '/(app)/website-management/spray-missions/create'
     | '/(app)/admin/users/'
     | '/(app)/hr/employees/'
+    | '/(app)/hr/holidays/'
+    | '/(app)/hr/staff-events/'
     | '/(app)/website-management/document-categories/'
     | '/(app)/website-management/documents/'
     | '/(app)/website-management/insecticides/'
@@ -841,6 +982,8 @@ export interface FileRouteTypes {
     | '/(app)/website-management/spray-missions/'
     | '/(app)/website-management/weekly-activity/'
     | '/(app)/hr/employees/$employeeId_/edit'
+    | '/(app)/hr/holidays/$holidayId_/edit'
+    | '/(app)/hr/staff-events/$staffEventId_/edit'
     | '/(app)/website-management/document-categories/$categoryId_/edit'
     | '/(app)/website-management/documents/$documentId_/edit'
     | '/(app)/website-management/insecticides/$insecticideId_/edit'
@@ -858,18 +1001,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/(app)': {
       id: '/(app)'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof appRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(app)/': {
@@ -879,53 +1022,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appIndexRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/_auth/set-password': {
-      id: '/_auth/set-password'
-      path: '/set-password'
-      fullPath: '/set-password'
-      preLoaderRoute: typeof AuthSetPasswordRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/reset-password': {
-      id: '/_auth/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof AuthResetPasswordRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/login': {
-      id: '/_auth/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/forgot-password': {
-      id: '/_auth/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof AuthForgotPasswordRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/(app)/website-management': {
-      id: '/(app)/website-management'
-      path: '/website-management'
-      fullPath: '/website-management'
-      preLoaderRoute: typeof appWebsiteManagementRouteRouteImport
+    '/(app)/admin': {
+      id: '/(app)/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof appAdminRouteRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/(app)/notices': {
-      id: '/(app)/notices'
-      path: '/notices'
-      fullPath: '/notices'
-      preLoaderRoute: typeof appNoticesRouteRouteImport
+    '/(app)/calendar': {
+      id: '/(app)/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof appCalendarRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/(app)/meetings': {
-      id: '/(app)/meetings'
-      path: '/meetings'
-      fullPath: '/meetings'
-      preLoaderRoute: typeof appMeetingsRouteRouteImport
+    '/(app)/holidays': {
+      id: '/(app)/holidays'
+      path: '/holidays'
+      fullPath: '/holidays'
+      preLoaderRoute: typeof appHolidaysRouteImport
       parentRoute: typeof appRouteRoute
     }
     '/(app)/hr': {
@@ -935,40 +1050,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appHrRouteRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/(app)/admin': {
-      id: '/(app)/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof appAdminRouteRouteImport
+    '/(app)/meetings': {
+      id: '/(app)/meetings'
+      path: '/meetings'
+      fullPath: '/meetings'
+      preLoaderRoute: typeof appMeetingsRouteRouteImport
       parentRoute: typeof appRouteRoute
     }
-    '/(app)/website-management/': {
-      id: '/(app)/website-management/'
-      path: '/'
-      fullPath: '/website-management/'
-      preLoaderRoute: typeof appWebsiteManagementIndexRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
+    '/(app)/notices': {
+      id: '/(app)/notices'
+      path: '/notices'
+      fullPath: '/notices'
+      preLoaderRoute: typeof appNoticesRouteRouteImport
+      parentRoute: typeof appRouteRoute
     }
-    '/(app)/notices/': {
-      id: '/(app)/notices/'
-      path: '/'
-      fullPath: '/notices/'
-      preLoaderRoute: typeof appNoticesIndexRouteImport
-      parentRoute: typeof appNoticesRouteRoute
+    '/(app)/website-management': {
+      id: '/(app)/website-management'
+      path: '/website-management'
+      fullPath: '/website-management'
+      preLoaderRoute: typeof appWebsiteManagementRouteRouteImport
+      parentRoute: typeof appRouteRoute
     }
-    '/(app)/meetings/': {
-      id: '/(app)/meetings/'
-      path: '/'
-      fullPath: '/meetings/'
-      preLoaderRoute: typeof appMeetingsIndexRouteImport
-      parentRoute: typeof appMeetingsRouteRoute
+    '/_auth/forgot-password': {
+      id: '/_auth/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof AuthForgotPasswordRouteImport
+      parentRoute: typeof AuthRoute
     }
-    '/(app)/hr/': {
-      id: '/(app)/hr/'
-      path: '/'
-      fullPath: '/hr/'
-      preLoaderRoute: typeof appHrIndexRouteImport
-      parentRoute: typeof appHrRouteRoute
+    '/_auth/login': {
+      id: '/_auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/reset-password': {
+      id: '/_auth/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof AuthResetPasswordRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/set-password': {
+      id: '/_auth/set-password'
+      path: '/set-password'
+      fullPath: '/set-password'
+      preLoaderRoute: typeof AuthSetPasswordRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/(app)/admin/': {
       id: '/(app)/admin/'
@@ -977,12 +1106,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appAdminIndexRouteImport
       parentRoute: typeof appAdminRouteRoute
     }
-    '/(app)/notices/$noticeId': {
-      id: '/(app)/notices/$noticeId'
-      path: '/$noticeId'
-      fullPath: '/notices/$noticeId'
-      preLoaderRoute: typeof appNoticesNoticeIdRouteImport
-      parentRoute: typeof appNoticesRouteRoute
+    '/(app)/hr/': {
+      id: '/(app)/hr/'
+      path: '/'
+      fullPath: '/hr/'
+      preLoaderRoute: typeof appHrIndexRouteImport
+      parentRoute: typeof appHrRouteRoute
+    }
+    '/(app)/hr/employees': {
+      id: '/(app)/hr/employees'
+      path: '/employees'
+      fullPath: '/hr/employees'
+      preLoaderRoute: typeof appHrEmployeesRouteRouteImport
+      parentRoute: typeof appHrRouteRoute
+    }
+    '/(app)/hr/holidays': {
+      id: '/(app)/hr/holidays'
+      path: '/holidays'
+      fullPath: '/hr/holidays'
+      preLoaderRoute: typeof appHrHolidaysRouteRouteImport
+      parentRoute: typeof appHrRouteRoute
+    }
+    '/(app)/hr/staff-events': {
+      id: '/(app)/hr/staff-events'
+      path: '/staff-events'
+      fullPath: '/hr/staff-events'
+      preLoaderRoute: typeof appHrStaffEventsRouteRouteImport
+      parentRoute: typeof appHrRouteRoute
+    }
+    '/(app)/meetings/': {
+      id: '/(app)/meetings/'
+      path: '/'
+      fullPath: '/meetings/'
+      preLoaderRoute: typeof appMeetingsIndexRouteImport
+      parentRoute: typeof appMeetingsRouteRoute
     }
     '/(app)/meetings/$meetingId': {
       id: '/(app)/meetings/$meetingId'
@@ -991,60 +1148,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appMeetingsMeetingIdRouteImport
       parentRoute: typeof appMeetingsRouteRoute
     }
-    '/(app)/website-management/spray-missions': {
-      id: '/(app)/website-management/spray-missions'
-      path: '/spray-missions'
-      fullPath: '/website-management/spray-missions'
-      preLoaderRoute: typeof appWebsiteManagementSprayMissionsRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
+    '/(app)/notices/': {
+      id: '/(app)/notices/'
+      path: '/'
+      fullPath: '/notices/'
+      preLoaderRoute: typeof appNoticesIndexRouteImport
+      parentRoute: typeof appNoticesRouteRoute
     }
-    '/(app)/website-management/public-requests': {
-      id: '/(app)/website-management/public-requests'
-      path: '/public-requests'
-      fullPath: '/website-management/public-requests'
-      preLoaderRoute: typeof appWebsiteManagementPublicRequestsRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
+    '/(app)/notices/$noticeId': {
+      id: '/(app)/notices/$noticeId'
+      path: '/$noticeId'
+      fullPath: '/notices/$noticeId'
+      preLoaderRoute: typeof appNoticesNoticeIdRouteImport
+      parentRoute: typeof appNoticesRouteRoute
     }
-    '/(app)/website-management/notices': {
-      id: '/(app)/website-management/notices'
-      path: '/notices'
-      fullPath: '/website-management/notices'
-      preLoaderRoute: typeof appWebsiteManagementNoticesRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
-    }
-    '/(app)/website-management/notice-categories': {
-      id: '/(app)/website-management/notice-categories'
-      path: '/notice-categories'
-      fullPath: '/website-management/notice-categories'
-      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
-    }
-    '/(app)/website-management/meetings': {
-      id: '/(app)/website-management/meetings'
-      path: '/meetings'
-      fullPath: '/website-management/meetings'
-      preLoaderRoute: typeof appWebsiteManagementMeetingsRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
-    }
-    '/(app)/website-management/job-postings': {
-      id: '/(app)/website-management/job-postings'
-      path: '/job-postings'
-      fullPath: '/website-management/job-postings'
-      preLoaderRoute: typeof appWebsiteManagementJobPostingsRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
-    }
-    '/(app)/website-management/insecticides': {
-      id: '/(app)/website-management/insecticides'
-      path: '/insecticides'
-      fullPath: '/website-management/insecticides'
-      preLoaderRoute: typeof appWebsiteManagementInsecticidesRouteRouteImport
-      parentRoute: typeof appWebsiteManagementRouteRoute
-    }
-    '/(app)/website-management/documents': {
-      id: '/(app)/website-management/documents'
-      path: '/documents'
-      fullPath: '/website-management/documents'
-      preLoaderRoute: typeof appWebsiteManagementDocumentsRouteRouteImport
+    '/(app)/website-management/': {
+      id: '/(app)/website-management/'
+      path: '/'
+      fullPath: '/website-management/'
+      preLoaderRoute: typeof appWebsiteManagementIndexRouteImport
       parentRoute: typeof appWebsiteManagementRouteRoute
     }
     '/(app)/website-management/document-categories': {
@@ -1054,82 +1176,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesRouteRouteImport
       parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/hr/employees': {
-      id: '/(app)/hr/employees'
-      path: '/employees'
-      fullPath: '/hr/employees'
-      preLoaderRoute: typeof appHrEmployeesRouteRouteImport
-      parentRoute: typeof appHrRouteRoute
-    }
-    '/(app)/website-management/weekly-activity/': {
-      id: '/(app)/website-management/weekly-activity/'
-      path: '/weekly-activity'
-      fullPath: '/website-management/weekly-activity'
-      preLoaderRoute: typeof appWebsiteManagementWeeklyActivityIndexRouteImport
+    '/(app)/website-management/documents': {
+      id: '/(app)/website-management/documents'
+      path: '/documents'
+      fullPath: '/website-management/documents'
+      preLoaderRoute: typeof appWebsiteManagementDocumentsRouteRouteImport
       parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/spray-missions/': {
-      id: '/(app)/website-management/spray-missions/'
-      path: '/'
-      fullPath: '/website-management/spray-missions/'
-      preLoaderRoute: typeof appWebsiteManagementSprayMissionsIndexRouteImport
-      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    '/(app)/website-management/insecticides': {
+      id: '/(app)/website-management/insecticides'
+      path: '/insecticides'
+      fullPath: '/website-management/insecticides'
+      preLoaderRoute: typeof appWebsiteManagementInsecticidesRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/public-requests/': {
-      id: '/(app)/website-management/public-requests/'
-      path: '/'
-      fullPath: '/website-management/public-requests/'
-      preLoaderRoute: typeof appWebsiteManagementPublicRequestsIndexRouteImport
-      parentRoute: typeof appWebsiteManagementPublicRequestsRouteRoute
+    '/(app)/website-management/job-postings': {
+      id: '/(app)/website-management/job-postings'
+      path: '/job-postings'
+      fullPath: '/website-management/job-postings'
+      preLoaderRoute: typeof appWebsiteManagementJobPostingsRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/notices/': {
-      id: '/(app)/website-management/notices/'
-      path: '/'
-      fullPath: '/website-management/notices/'
-      preLoaderRoute: typeof appWebsiteManagementNoticesIndexRouteImport
-      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    '/(app)/website-management/meetings': {
+      id: '/(app)/website-management/meetings'
+      path: '/meetings'
+      fullPath: '/website-management/meetings'
+      preLoaderRoute: typeof appWebsiteManagementMeetingsRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/notice-categories/': {
-      id: '/(app)/website-management/notice-categories/'
-      path: '/'
-      fullPath: '/website-management/notice-categories/'
-      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesIndexRouteImport
-      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    '/(app)/website-management/notice-categories': {
+      id: '/(app)/website-management/notice-categories'
+      path: '/notice-categories'
+      fullPath: '/website-management/notice-categories'
+      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/meetings/': {
-      id: '/(app)/website-management/meetings/'
-      path: '/'
-      fullPath: '/website-management/meetings/'
-      preLoaderRoute: typeof appWebsiteManagementMeetingsIndexRouteImport
-      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
+    '/(app)/website-management/notices': {
+      id: '/(app)/website-management/notices'
+      path: '/notices'
+      fullPath: '/website-management/notices'
+      preLoaderRoute: typeof appWebsiteManagementNoticesRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/job-postings/': {
-      id: '/(app)/website-management/job-postings/'
-      path: '/'
-      fullPath: '/website-management/job-postings/'
-      preLoaderRoute: typeof appWebsiteManagementJobPostingsIndexRouteImport
-      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
+    '/(app)/website-management/public-requests': {
+      id: '/(app)/website-management/public-requests'
+      path: '/public-requests'
+      fullPath: '/website-management/public-requests'
+      preLoaderRoute: typeof appWebsiteManagementPublicRequestsRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/insecticides/': {
-      id: '/(app)/website-management/insecticides/'
-      path: '/'
-      fullPath: '/website-management/insecticides/'
-      preLoaderRoute: typeof appWebsiteManagementInsecticidesIndexRouteImport
-      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
+    '/(app)/website-management/spray-missions': {
+      id: '/(app)/website-management/spray-missions'
+      path: '/spray-missions'
+      fullPath: '/website-management/spray-missions'
+      preLoaderRoute: typeof appWebsiteManagementSprayMissionsRouteRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
     }
-    '/(app)/website-management/documents/': {
-      id: '/(app)/website-management/documents/'
-      path: '/'
-      fullPath: '/website-management/documents/'
-      preLoaderRoute: typeof appWebsiteManagementDocumentsIndexRouteImport
-      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
-    }
-    '/(app)/website-management/document-categories/': {
-      id: '/(app)/website-management/document-categories/'
-      path: '/'
-      fullPath: '/website-management/document-categories/'
-      preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesIndexRouteImport
-      parentRoute: typeof appWebsiteManagementDocumentCategoriesRouteRoute
+    '/(app)/admin/users/': {
+      id: '/(app)/admin/users/'
+      path: '/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof appAdminUsersIndexRouteImport
+      parentRoute: typeof appAdminRouteRoute
     }
     '/(app)/hr/employees/': {
       id: '/(app)/hr/employees/'
@@ -1138,123 +1246,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appHrEmployeesIndexRouteImport
       parentRoute: typeof appHrEmployeesRouteRoute
     }
-    '/(app)/admin/users/': {
-      id: '/(app)/admin/users/'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof appAdminUsersIndexRouteImport
-      parentRoute: typeof appAdminRouteRoute
+    '/(app)/hr/employees/$employeeId': {
+      id: '/(app)/hr/employees/$employeeId'
+      path: '/$employeeId'
+      fullPath: '/hr/employees/$employeeId'
+      preLoaderRoute: typeof appHrEmployeesEmployeeIdRouteImport
+      parentRoute: typeof appHrEmployeesRouteRoute
     }
-    '/(app)/website-management/spray-missions/create': {
-      id: '/(app)/website-management/spray-missions/create'
+    '/(app)/hr/holidays/': {
+      id: '/(app)/hr/holidays/'
+      path: '/'
+      fullPath: '/hr/holidays/'
+      preLoaderRoute: typeof appHrHolidaysIndexRouteImport
+      parentRoute: typeof appHrHolidaysRouteRoute
+    }
+    '/(app)/hr/holidays/$holidayId': {
+      id: '/(app)/hr/holidays/$holidayId'
+      path: '/$holidayId'
+      fullPath: '/hr/holidays/$holidayId'
+      preLoaderRoute: typeof appHrHolidaysHolidayIdRouteImport
+      parentRoute: typeof appHrHolidaysRouteRoute
+    }
+    '/(app)/hr/holidays/create': {
+      id: '/(app)/hr/holidays/create'
       path: '/create'
-      fullPath: '/website-management/spray-missions/create'
-      preLoaderRoute: typeof appWebsiteManagementSprayMissionsCreateRouteImport
-      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+      fullPath: '/hr/holidays/create'
+      preLoaderRoute: typeof appHrHolidaysCreateRouteImport
+      parentRoute: typeof appHrHolidaysRouteRoute
     }
-    '/(app)/website-management/spray-missions/$sprayScheduleId': {
-      id: '/(app)/website-management/spray-missions/$sprayScheduleId'
-      path: '/$sprayScheduleId'
-      fullPath: '/website-management/spray-missions/$sprayScheduleId'
-      preLoaderRoute: typeof appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport
-      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    '/(app)/hr/staff-events/': {
+      id: '/(app)/hr/staff-events/'
+      path: '/'
+      fullPath: '/hr/staff-events/'
+      preLoaderRoute: typeof appHrStaffEventsIndexRouteImport
+      parentRoute: typeof appHrStaffEventsRouteRoute
     }
-    '/(app)/website-management/public-requests/$requestId': {
-      id: '/(app)/website-management/public-requests/$requestId'
-      path: '/$requestId'
-      fullPath: '/website-management/public-requests/$requestId'
-      preLoaderRoute: typeof appWebsiteManagementPublicRequestsRequestIdRouteImport
-      parentRoute: typeof appWebsiteManagementPublicRequestsRouteRoute
+    '/(app)/hr/staff-events/$staffEventId': {
+      id: '/(app)/hr/staff-events/$staffEventId'
+      path: '/$staffEventId'
+      fullPath: '/hr/staff-events/$staffEventId'
+      preLoaderRoute: typeof appHrStaffEventsStaffEventIdRouteImport
+      parentRoute: typeof appHrStaffEventsRouteRoute
     }
-    '/(app)/website-management/notices/create': {
-      id: '/(app)/website-management/notices/create'
+    '/(app)/hr/staff-events/create': {
+      id: '/(app)/hr/staff-events/create'
       path: '/create'
-      fullPath: '/website-management/notices/create'
-      preLoaderRoute: typeof appWebsiteManagementNoticesCreateRouteImport
-      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+      fullPath: '/hr/staff-events/create'
+      preLoaderRoute: typeof appHrStaffEventsCreateRouteImport
+      parentRoute: typeof appHrStaffEventsRouteRoute
     }
-    '/(app)/website-management/notices/$noticeId': {
-      id: '/(app)/website-management/notices/$noticeId'
-      path: '/$noticeId'
-      fullPath: '/website-management/notices/$noticeId'
-      preLoaderRoute: typeof appWebsiteManagementNoticesNoticeIdRouteImport
-      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
-    }
-    '/(app)/website-management/notice-categories/create': {
-      id: '/(app)/website-management/notice-categories/create'
-      path: '/create'
-      fullPath: '/website-management/notice-categories/create'
-      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCreateRouteImport
-      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
-    }
-    '/(app)/website-management/notice-categories/$categoryId': {
-      id: '/(app)/website-management/notice-categories/$categoryId'
-      path: '/$categoryId'
-      fullPath: '/website-management/notice-categories/$categoryId'
-      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCategoryIdRouteImport
-      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
-    }
-    '/(app)/website-management/meetings/create': {
-      id: '/(app)/website-management/meetings/create'
-      path: '/create'
-      fullPath: '/website-management/meetings/create'
-      preLoaderRoute: typeof appWebsiteManagementMeetingsCreateRouteImport
-      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
-    }
-    '/(app)/website-management/meetings/$meetingId': {
-      id: '/(app)/website-management/meetings/$meetingId'
-      path: '/$meetingId'
-      fullPath: '/website-management/meetings/$meetingId'
-      preLoaderRoute: typeof appWebsiteManagementMeetingsMeetingIdRouteImport
-      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
-    }
-    '/(app)/website-management/job-postings/create': {
-      id: '/(app)/website-management/job-postings/create'
-      path: '/create'
-      fullPath: '/website-management/job-postings/create'
-      preLoaderRoute: typeof appWebsiteManagementJobPostingsCreateRouteImport
-      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
-    }
-    '/(app)/website-management/job-postings/$postingId': {
-      id: '/(app)/website-management/job-postings/$postingId'
-      path: '/$postingId'
-      fullPath: '/website-management/job-postings/$postingId'
-      preLoaderRoute: typeof appWebsiteManagementJobPostingsPostingIdRouteImport
-      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
-    }
-    '/(app)/website-management/insecticides/create': {
-      id: '/(app)/website-management/insecticides/create'
-      path: '/create'
-      fullPath: '/website-management/insecticides/create'
-      preLoaderRoute: typeof appWebsiteManagementInsecticidesCreateRouteImport
-      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
-    }
-    '/(app)/website-management/insecticides/$insecticideId': {
-      id: '/(app)/website-management/insecticides/$insecticideId'
-      path: '/$insecticideId'
-      fullPath: '/website-management/insecticides/$insecticideId'
-      preLoaderRoute: typeof appWebsiteManagementInsecticidesInsecticideIdRouteImport
-      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
-    }
-    '/(app)/website-management/documents/create': {
-      id: '/(app)/website-management/documents/create'
-      path: '/create'
-      fullPath: '/website-management/documents/create'
-      preLoaderRoute: typeof appWebsiteManagementDocumentsCreateRouteImport
-      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
-    }
-    '/(app)/website-management/documents/$documentId': {
-      id: '/(app)/website-management/documents/$documentId'
-      path: '/$documentId'
-      fullPath: '/website-management/documents/$documentId'
-      preLoaderRoute: typeof appWebsiteManagementDocumentsDocumentIdRouteImport
-      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
-    }
-    '/(app)/website-management/document-categories/create': {
-      id: '/(app)/website-management/document-categories/create'
-      path: '/create'
-      fullPath: '/website-management/document-categories/create'
-      preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesCreateRouteImport
+    '/(app)/website-management/document-categories/': {
+      id: '/(app)/website-management/document-categories/'
+      path: '/'
+      fullPath: '/website-management/document-categories/'
+      preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesIndexRouteImport
       parentRoute: typeof appWebsiteManagementDocumentCategoriesRouteRoute
     }
     '/(app)/website-management/document-categories/$categoryId': {
@@ -1264,61 +1309,201 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesCategoryIdRouteImport
       parentRoute: typeof appWebsiteManagementDocumentCategoriesRouteRoute
     }
-    '/(app)/hr/employees/$employeeId': {
-      id: '/(app)/hr/employees/$employeeId'
-      path: '/$employeeId'
-      fullPath: '/hr/employees/$employeeId'
-      preLoaderRoute: typeof appHrEmployeesEmployeeIdRouteImport
-      parentRoute: typeof appHrEmployeesRouteRoute
+    '/(app)/website-management/document-categories/create': {
+      id: '/(app)/website-management/document-categories/create'
+      path: '/create'
+      fullPath: '/website-management/document-categories/create'
+      preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesCreateRouteImport
+      parentRoute: typeof appWebsiteManagementDocumentCategoriesRouteRoute
     }
-    '/(app)/website-management/spray-missions/$sprayScheduleId_/edit': {
-      id: '/(app)/website-management/spray-missions/$sprayScheduleId_/edit'
-      path: '/$sprayScheduleId/edit'
-      fullPath: '/website-management/spray-missions/$sprayScheduleId/edit'
-      preLoaderRoute: typeof appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    '/(app)/website-management/documents/': {
+      id: '/(app)/website-management/documents/'
+      path: '/'
+      fullPath: '/website-management/documents/'
+      preLoaderRoute: typeof appWebsiteManagementDocumentsIndexRouteImport
+      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
     }
-    '/(app)/website-management/notices/$noticeId_/edit': {
-      id: '/(app)/website-management/notices/$noticeId_/edit'
-      path: '/$noticeId/edit'
-      fullPath: '/website-management/notices/$noticeId/edit'
-      preLoaderRoute: typeof appWebsiteManagementNoticesNoticeIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    '/(app)/website-management/documents/$documentId': {
+      id: '/(app)/website-management/documents/$documentId'
+      path: '/$documentId'
+      fullPath: '/website-management/documents/$documentId'
+      preLoaderRoute: typeof appWebsiteManagementDocumentsDocumentIdRouteImport
+      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
     }
-    '/(app)/website-management/notice-categories/$categoryId_/edit': {
-      id: '/(app)/website-management/notice-categories/$categoryId_/edit'
-      path: '/$categoryId/edit'
-      fullPath: '/website-management/notice-categories/$categoryId/edit'
-      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    '/(app)/website-management/documents/create': {
+      id: '/(app)/website-management/documents/create'
+      path: '/create'
+      fullPath: '/website-management/documents/create'
+      preLoaderRoute: typeof appWebsiteManagementDocumentsCreateRouteImport
+      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
     }
-    '/(app)/website-management/meetings/$meetingId_/edit': {
-      id: '/(app)/website-management/meetings/$meetingId_/edit'
-      path: '/$meetingId/edit'
-      fullPath: '/website-management/meetings/$meetingId/edit'
-      preLoaderRoute: typeof appWebsiteManagementMeetingsMeetingIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
-    }
-    '/(app)/website-management/job-postings/$postingId_/edit': {
-      id: '/(app)/website-management/job-postings/$postingId_/edit'
-      path: '/$postingId/edit'
-      fullPath: '/website-management/job-postings/$postingId/edit'
-      preLoaderRoute: typeof appWebsiteManagementJobPostingsPostingIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
-    }
-    '/(app)/website-management/insecticides/$insecticideId_/edit': {
-      id: '/(app)/website-management/insecticides/$insecticideId_/edit'
-      path: '/$insecticideId/edit'
-      fullPath: '/website-management/insecticides/$insecticideId/edit'
-      preLoaderRoute: typeof appWebsiteManagementInsecticidesInsecticideIdEditRouteImport
+    '/(app)/website-management/insecticides/': {
+      id: '/(app)/website-management/insecticides/'
+      path: '/'
+      fullPath: '/website-management/insecticides/'
+      preLoaderRoute: typeof appWebsiteManagementInsecticidesIndexRouteImport
       parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
     }
-    '/(app)/website-management/documents/$documentId_/edit': {
-      id: '/(app)/website-management/documents/$documentId_/edit'
-      path: '/$documentId/edit'
-      fullPath: '/website-management/documents/$documentId/edit'
-      preLoaderRoute: typeof appWebsiteManagementDocumentsDocumentIdEditRouteImport
-      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
+    '/(app)/website-management/insecticides/$insecticideId': {
+      id: '/(app)/website-management/insecticides/$insecticideId'
+      path: '/$insecticideId'
+      fullPath: '/website-management/insecticides/$insecticideId'
+      preLoaderRoute: typeof appWebsiteManagementInsecticidesInsecticideIdRouteImport
+      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
+    }
+    '/(app)/website-management/insecticides/create': {
+      id: '/(app)/website-management/insecticides/create'
+      path: '/create'
+      fullPath: '/website-management/insecticides/create'
+      preLoaderRoute: typeof appWebsiteManagementInsecticidesCreateRouteImport
+      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
+    }
+    '/(app)/website-management/job-postings/': {
+      id: '/(app)/website-management/job-postings/'
+      path: '/'
+      fullPath: '/website-management/job-postings/'
+      preLoaderRoute: typeof appWebsiteManagementJobPostingsIndexRouteImport
+      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
+    }
+    '/(app)/website-management/job-postings/$postingId': {
+      id: '/(app)/website-management/job-postings/$postingId'
+      path: '/$postingId'
+      fullPath: '/website-management/job-postings/$postingId'
+      preLoaderRoute: typeof appWebsiteManagementJobPostingsPostingIdRouteImport
+      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
+    }
+    '/(app)/website-management/job-postings/create': {
+      id: '/(app)/website-management/job-postings/create'
+      path: '/create'
+      fullPath: '/website-management/job-postings/create'
+      preLoaderRoute: typeof appWebsiteManagementJobPostingsCreateRouteImport
+      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
+    }
+    '/(app)/website-management/meetings/': {
+      id: '/(app)/website-management/meetings/'
+      path: '/'
+      fullPath: '/website-management/meetings/'
+      preLoaderRoute: typeof appWebsiteManagementMeetingsIndexRouteImport
+      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
+    }
+    '/(app)/website-management/meetings/$meetingId': {
+      id: '/(app)/website-management/meetings/$meetingId'
+      path: '/$meetingId'
+      fullPath: '/website-management/meetings/$meetingId'
+      preLoaderRoute: typeof appWebsiteManagementMeetingsMeetingIdRouteImport
+      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
+    }
+    '/(app)/website-management/meetings/create': {
+      id: '/(app)/website-management/meetings/create'
+      path: '/create'
+      fullPath: '/website-management/meetings/create'
+      preLoaderRoute: typeof appWebsiteManagementMeetingsCreateRouteImport
+      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
+    }
+    '/(app)/website-management/notice-categories/': {
+      id: '/(app)/website-management/notice-categories/'
+      path: '/'
+      fullPath: '/website-management/notice-categories/'
+      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesIndexRouteImport
+      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    }
+    '/(app)/website-management/notice-categories/$categoryId': {
+      id: '/(app)/website-management/notice-categories/$categoryId'
+      path: '/$categoryId'
+      fullPath: '/website-management/notice-categories/$categoryId'
+      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCategoryIdRouteImport
+      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    }
+    '/(app)/website-management/notice-categories/create': {
+      id: '/(app)/website-management/notice-categories/create'
+      path: '/create'
+      fullPath: '/website-management/notice-categories/create'
+      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCreateRouteImport
+      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    }
+    '/(app)/website-management/notices/': {
+      id: '/(app)/website-management/notices/'
+      path: '/'
+      fullPath: '/website-management/notices/'
+      preLoaderRoute: typeof appWebsiteManagementNoticesIndexRouteImport
+      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    }
+    '/(app)/website-management/notices/$noticeId': {
+      id: '/(app)/website-management/notices/$noticeId'
+      path: '/$noticeId'
+      fullPath: '/website-management/notices/$noticeId'
+      preLoaderRoute: typeof appWebsiteManagementNoticesNoticeIdRouteImport
+      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    }
+    '/(app)/website-management/notices/create': {
+      id: '/(app)/website-management/notices/create'
+      path: '/create'
+      fullPath: '/website-management/notices/create'
+      preLoaderRoute: typeof appWebsiteManagementNoticesCreateRouteImport
+      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    }
+    '/(app)/website-management/public-requests/': {
+      id: '/(app)/website-management/public-requests/'
+      path: '/'
+      fullPath: '/website-management/public-requests/'
+      preLoaderRoute: typeof appWebsiteManagementPublicRequestsIndexRouteImport
+      parentRoute: typeof appWebsiteManagementPublicRequestsRouteRoute
+    }
+    '/(app)/website-management/public-requests/$requestId': {
+      id: '/(app)/website-management/public-requests/$requestId'
+      path: '/$requestId'
+      fullPath: '/website-management/public-requests/$requestId'
+      preLoaderRoute: typeof appWebsiteManagementPublicRequestsRequestIdRouteImport
+      parentRoute: typeof appWebsiteManagementPublicRequestsRouteRoute
+    }
+    '/(app)/website-management/spray-missions/': {
+      id: '/(app)/website-management/spray-missions/'
+      path: '/'
+      fullPath: '/website-management/spray-missions/'
+      preLoaderRoute: typeof appWebsiteManagementSprayMissionsIndexRouteImport
+      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    }
+    '/(app)/website-management/spray-missions/$sprayScheduleId': {
+      id: '/(app)/website-management/spray-missions/$sprayScheduleId'
+      path: '/$sprayScheduleId'
+      fullPath: '/website-management/spray-missions/$sprayScheduleId'
+      preLoaderRoute: typeof appWebsiteManagementSprayMissionsSprayScheduleIdRouteImport
+      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    }
+    '/(app)/website-management/spray-missions/create': {
+      id: '/(app)/website-management/spray-missions/create'
+      path: '/create'
+      fullPath: '/website-management/spray-missions/create'
+      preLoaderRoute: typeof appWebsiteManagementSprayMissionsCreateRouteImport
+      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
+    }
+    '/(app)/website-management/weekly-activity/': {
+      id: '/(app)/website-management/weekly-activity/'
+      path: '/weekly-activity'
+      fullPath: '/website-management/weekly-activity/'
+      preLoaderRoute: typeof appWebsiteManagementWeeklyActivityIndexRouteImport
+      parentRoute: typeof appWebsiteManagementRouteRoute
+    }
+    '/(app)/hr/employees/$employeeId_/edit': {
+      id: '/(app)/hr/employees/$employeeId_/edit'
+      path: '/$employeeId/edit'
+      fullPath: '/hr/employees/$employeeId/edit'
+      preLoaderRoute: typeof appHrEmployeesEmployeeIdEditRouteImport
+      parentRoute: typeof appHrEmployeesRouteRoute
+    }
+    '/(app)/hr/holidays/$holidayId_/edit': {
+      id: '/(app)/hr/holidays/$holidayId_/edit'
+      path: '/$holidayId/edit'
+      fullPath: '/hr/holidays/$holidayId/edit'
+      preLoaderRoute: typeof appHrHolidaysHolidayIdEditRouteImport
+      parentRoute: typeof appHrHolidaysRouteRoute
+    }
+    '/(app)/hr/staff-events/$staffEventId_/edit': {
+      id: '/(app)/hr/staff-events/$staffEventId_/edit'
+      path: '/$staffEventId/edit'
+      fullPath: '/hr/staff-events/$staffEventId/edit'
+      preLoaderRoute: typeof appHrStaffEventsStaffEventIdEditRouteImport
+      parentRoute: typeof appHrStaffEventsRouteRoute
     }
     '/(app)/website-management/document-categories/$categoryId_/edit': {
       id: '/(app)/website-management/document-categories/$categoryId_/edit'
@@ -1327,12 +1512,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appWebsiteManagementDocumentCategoriesCategoryIdEditRouteImport
       parentRoute: typeof appWebsiteManagementDocumentCategoriesRouteRoute
     }
-    '/(app)/hr/employees/$employeeId_/edit': {
-      id: '/(app)/hr/employees/$employeeId_/edit'
-      path: '/$employeeId/edit'
-      fullPath: '/hr/employees/$employeeId/edit'
-      preLoaderRoute: typeof appHrEmployeesEmployeeIdEditRouteImport
-      parentRoute: typeof appHrEmployeesRouteRoute
+    '/(app)/website-management/documents/$documentId_/edit': {
+      id: '/(app)/website-management/documents/$documentId_/edit'
+      path: '/$documentId/edit'
+      fullPath: '/website-management/documents/$documentId/edit'
+      preLoaderRoute: typeof appWebsiteManagementDocumentsDocumentIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementDocumentsRouteRoute
+    }
+    '/(app)/website-management/insecticides/$insecticideId_/edit': {
+      id: '/(app)/website-management/insecticides/$insecticideId_/edit'
+      path: '/$insecticideId/edit'
+      fullPath: '/website-management/insecticides/$insecticideId/edit'
+      preLoaderRoute: typeof appWebsiteManagementInsecticidesInsecticideIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementInsecticidesRouteRoute
+    }
+    '/(app)/website-management/job-postings/$postingId_/edit': {
+      id: '/(app)/website-management/job-postings/$postingId_/edit'
+      path: '/$postingId/edit'
+      fullPath: '/website-management/job-postings/$postingId/edit'
+      preLoaderRoute: typeof appWebsiteManagementJobPostingsPostingIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementJobPostingsRouteRoute
+    }
+    '/(app)/website-management/meetings/$meetingId_/edit': {
+      id: '/(app)/website-management/meetings/$meetingId_/edit'
+      path: '/$meetingId/edit'
+      fullPath: '/website-management/meetings/$meetingId/edit'
+      preLoaderRoute: typeof appWebsiteManagementMeetingsMeetingIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementMeetingsRouteRoute
+    }
+    '/(app)/website-management/notice-categories/$categoryId_/edit': {
+      id: '/(app)/website-management/notice-categories/$categoryId_/edit'
+      path: '/$categoryId/edit'
+      fullPath: '/website-management/notice-categories/$categoryId/edit'
+      preLoaderRoute: typeof appWebsiteManagementNoticeCategoriesCategoryIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementNoticeCategoriesRouteRoute
+    }
+    '/(app)/website-management/notices/$noticeId_/edit': {
+      id: '/(app)/website-management/notices/$noticeId_/edit'
+      path: '/$noticeId/edit'
+      fullPath: '/website-management/notices/$noticeId/edit'
+      preLoaderRoute: typeof appWebsiteManagementNoticesNoticeIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementNoticesRouteRoute
+    }
+    '/(app)/website-management/spray-missions/$sprayScheduleId_/edit': {
+      id: '/(app)/website-management/spray-missions/$sprayScheduleId_/edit'
+      path: '/$sprayScheduleId/edit'
+      fullPath: '/website-management/spray-missions/$sprayScheduleId/edit'
+      preLoaderRoute: typeof appWebsiteManagementSprayMissionsSprayScheduleIdEditRouteImport
+      parentRoute: typeof appWebsiteManagementSprayMissionsRouteRoute
     }
   }
 }
@@ -1366,13 +1593,53 @@ const appHrEmployeesRouteRouteChildren: appHrEmployeesRouteRouteChildren = {
 const appHrEmployeesRouteRouteWithChildren =
   appHrEmployeesRouteRoute._addFileChildren(appHrEmployeesRouteRouteChildren)
 
+interface appHrHolidaysRouteRouteChildren {
+  appHrHolidaysHolidayIdRoute: typeof appHrHolidaysHolidayIdRoute
+  appHrHolidaysCreateRoute: typeof appHrHolidaysCreateRoute
+  appHrHolidaysIndexRoute: typeof appHrHolidaysIndexRoute
+  appHrHolidaysHolidayIdEditRoute: typeof appHrHolidaysHolidayIdEditRoute
+}
+
+const appHrHolidaysRouteRouteChildren: appHrHolidaysRouteRouteChildren = {
+  appHrHolidaysHolidayIdRoute: appHrHolidaysHolidayIdRoute,
+  appHrHolidaysCreateRoute: appHrHolidaysCreateRoute,
+  appHrHolidaysIndexRoute: appHrHolidaysIndexRoute,
+  appHrHolidaysHolidayIdEditRoute: appHrHolidaysHolidayIdEditRoute,
+}
+
+const appHrHolidaysRouteRouteWithChildren =
+  appHrHolidaysRouteRoute._addFileChildren(appHrHolidaysRouteRouteChildren)
+
+interface appHrStaffEventsRouteRouteChildren {
+  appHrStaffEventsStaffEventIdRoute: typeof appHrStaffEventsStaffEventIdRoute
+  appHrStaffEventsCreateRoute: typeof appHrStaffEventsCreateRoute
+  appHrStaffEventsIndexRoute: typeof appHrStaffEventsIndexRoute
+  appHrStaffEventsStaffEventIdEditRoute: typeof appHrStaffEventsStaffEventIdEditRoute
+}
+
+const appHrStaffEventsRouteRouteChildren: appHrStaffEventsRouteRouteChildren = {
+  appHrStaffEventsStaffEventIdRoute: appHrStaffEventsStaffEventIdRoute,
+  appHrStaffEventsCreateRoute: appHrStaffEventsCreateRoute,
+  appHrStaffEventsIndexRoute: appHrStaffEventsIndexRoute,
+  appHrStaffEventsStaffEventIdEditRoute: appHrStaffEventsStaffEventIdEditRoute,
+}
+
+const appHrStaffEventsRouteRouteWithChildren =
+  appHrStaffEventsRouteRoute._addFileChildren(
+    appHrStaffEventsRouteRouteChildren,
+  )
+
 interface appHrRouteRouteChildren {
   appHrEmployeesRouteRoute: typeof appHrEmployeesRouteRouteWithChildren
+  appHrHolidaysRouteRoute: typeof appHrHolidaysRouteRouteWithChildren
+  appHrStaffEventsRouteRoute: typeof appHrStaffEventsRouteRouteWithChildren
   appHrIndexRoute: typeof appHrIndexRoute
 }
 
 const appHrRouteRouteChildren: appHrRouteRouteChildren = {
   appHrEmployeesRouteRoute: appHrEmployeesRouteRouteWithChildren,
+  appHrHolidaysRouteRoute: appHrHolidaysRouteRouteWithChildren,
+  appHrStaffEventsRouteRoute: appHrStaffEventsRouteRouteWithChildren,
   appHrIndexRoute: appHrIndexRoute,
 }
 
@@ -1667,6 +1934,8 @@ interface appRouteRouteChildren {
   appMeetingsRouteRoute: typeof appMeetingsRouteRouteWithChildren
   appNoticesRouteRoute: typeof appNoticesRouteRouteWithChildren
   appWebsiteManagementRouteRoute: typeof appWebsiteManagementRouteRouteWithChildren
+  appCalendarRoute: typeof appCalendarRoute
+  appHolidaysRoute: typeof appHolidaysRoute
   appIndexRoute: typeof appIndexRoute
 }
 
@@ -1676,6 +1945,8 @@ const appRouteRouteChildren: appRouteRouteChildren = {
   appMeetingsRouteRoute: appMeetingsRouteRouteWithChildren,
   appNoticesRouteRoute: appNoticesRouteRouteWithChildren,
   appWebsiteManagementRouteRoute: appWebsiteManagementRouteRouteWithChildren,
+  appCalendarRoute: appCalendarRoute,
+  appHolidaysRoute: appHolidaysRoute,
   appIndexRoute: appIndexRoute,
 }
 
