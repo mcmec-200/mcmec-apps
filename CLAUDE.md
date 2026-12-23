@@ -281,8 +281,9 @@ repo-root `railway.json` belongs to `api`.
 
 - `central`: static SPA in `dist/`, served by `apps/central/server/serve.mjs` (`sirv` with the SPA
   fallback and cache headers), on Serverless (sleeps when idle)
-- `public`: SSR (Nitro), started from `.output/server/index.mjs`, always-on. Its CSP and
-  `X-Robots-Tag` headers are set in `apps/public/server/plugins/`
+- `public`: SSR (Nitro), started from `.output/server/index.mjs`, always-on in
+  production and on Serverless in staging. Its CSP and `X-Robots-Tag` headers are set in
+  `apps/public/server/plugins/`
 - `public`'s canonical host is `www.middlesexmosquito.org` (`SITE_URL` in
   `apps/public/src/lib/site.ts`); the bare apex is a registrar forward, not a Railway domain
 - Staging and production each run `api`, `central` and `public`. The old `hr`, `admin` and
