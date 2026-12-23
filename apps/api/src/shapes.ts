@@ -114,12 +114,26 @@ function isDroppedConnection(e: unknown): boolean {
 
 // Node reuses connections to Electric, and Electric can close one just as a request goes out on
 // it (#331). Reading a shape changes nothing, so a dropped connection is safe to retry, once.
-async function fetchElectric(url: URL): Promise<Response> {
+//
+// Aborts when the browser leaves, so a live request doesn't stay open at Electric (#339). That
+// stops once Electric starts answering: from there @hono/node-server cancels the body itself, and
+// would log an error for one that had been aborted.
+async function fetchElectric(
+	url: URL,
+	browserSignal: AbortSignal,
+): Promise<Response> {
+	browserSignal.throwIfAborted();
+	const controller = new AbortController();
+	const { signal } = controller;
+	const abort = () => controller.abort();
+	browserSignal.addEventListener("abort", abort);
 	try {
-		return await fetch(url);
+		return await fetch(url, { signal });
 	} catch (e) {
 		if (!isDroppedConnection(e)) throw e;
-		return await fetch(url);
+		return await fetch(url, { signal });
+	} finally {
+		browserSignal.removeEventListener("abort", abort);
 	}
 }
 
@@ -176,10 +190,13 @@ export async function shapeProxy(c: Context): Promise<Response> {
 		if (k.startsWith(SAFE_PARAM_PREFIX)) origin.searchParams.set(k, v);
 	}
 
+	const browserSignal = c.req.raw.signal;
 	let electricRes: Response;
 	try {
-		electricRes = await fetchElectric(origin);
+		electricRes = await fetchElectric(origin, browserSignal);
 	} catch (e) {
+		// Nobody is left to read this answer. 499 is nginx's status for a client that has gone.
+		if (browserSignal.aborted) return new Response(null, { status: 499 });
 		// The Electric client retries a 5xx with backoff, so the browser recovers from this.
 		console.error(`[shapes] Electric request failed for ${table}`, e);
 		return c.json({ error: "electric unavailable" }, 502);
