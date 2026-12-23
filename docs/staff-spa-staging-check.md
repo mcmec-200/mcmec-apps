@@ -6,6 +6,9 @@ suite covers the App Role gates and which tables each route asks for (#242). Thi
 what only a real browser against real staging shows: which shapes actually go over the wire,
 whether the session cookie survives a refresh, and whether one User's data reaches the next.
 
+`pnpm e2e` runs most of these steps in a browser against a local build (see `e2e/README.md`). It
+does not replace this check: the real cookies, domains and database are only here.
+
 ## How to use it
 
 1. Each fold-in PR links this doc in its description.

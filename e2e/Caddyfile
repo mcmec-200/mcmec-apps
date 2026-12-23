@@ -1,0 +1,19 @@
+# HTTPS and HTTP/2 for the e2e servers, for the reasons in the repo-root Caddyfile. The ports are
+# the dev ports plus 200, so the suite can run while `pnpm dev` and its Caddy are up.
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+}
+
+https://localhost:3643 {
+	reverse_proxy localhost:3743
+}
+
+https://localhost:3644 {
+	reverse_proxy localhost:3744
+}
+
+https://localhost:3648 {
+	reverse_proxy localhost:3748
+}
