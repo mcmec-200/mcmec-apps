@@ -7,5 +7,5 @@
 #
 # Do not edit by hand — run `pnpm stage`.
 
-released: 2026-10-28T15:37:36.812Z
-commit: 767df5f Merge pull request #319 from thebigthing313/fix/central-index-cache
+released: 2026-12-23T02:43:50.907Z
+commit: 22c779d chore: run CI checks locally before a push to develop (#326)
