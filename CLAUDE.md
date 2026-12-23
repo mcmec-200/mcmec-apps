@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MCMEC (Middlesex County Mosquito Extermination Commission) monorepo with two web apps, the `api` service and six shared packages, managed with **pnpm workspaces** and **Turborepo**.
+MCMEC (Middlesex County Mosquito Extermination Commission) monorepo with two web apps, the `api` service and six shared packages, managed with **pnpm workspaces**.
 
 ### Apps
 - **central** (`apps/central`) — the only staff SPA (Vite, port 3544). It holds four Apps behind
@@ -101,7 +101,7 @@ pnpm --filter public dev
 pnpm build
 
 # Build a single app
-pnpm turbo run build --filter=central
+pnpm --filter central build
 
 # Type checking
 pnpm check-types
@@ -156,8 +156,8 @@ pnpm version-pkgs
 
 - **Biome** is the sole linter/formatter — configured at repo root `biome.json`
 - Lint from the repo root with `pnpm lint` — the same command CI runs. Biome walks the whole
-  workspace in one pass, so there is deliberately no per-package `lint` script and no turbo
-  `lint` task; a second path would only be a way for the two to disagree
+  workspace in one pass, so there is deliberately no per-package `lint`
+  script; a second path would only be a way for the two to disagree
 - `pnpm lint:fix` (`biome check --write .`) is the root fix-up pass — it also applies formatting
   and the assist actions (import organization, attribute sorting) that `biome lint` only reads
   past. The pre-commit hook runs the same command over staged files

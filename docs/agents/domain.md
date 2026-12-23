@@ -23,7 +23,7 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 └── packages/      ← ui, lib, schemas, domain, auth, typescript-config
 ```
 
-This is a pnpm/Turborepo monorepo, but it models a single domain — the apps are surfaces over the same MCMEC concepts, not separate bounded contexts. If a genuinely distinct context ever emerges, switch to a root `CONTEXT-MAP.md` pointing at per-context `CONTEXT.md` files and update this file.
+This is a pnpm monorepo, but it models a single domain — the apps are surfaces over the same MCMEC concepts, not separate bounded contexts. If a genuinely distinct context ever emerges, switch to a root `CONTEXT-MAP.md` pointing at per-context `CONTEXT.md` files and update this file.
 
 ## Use the glossary's vocabulary
 
