@@ -41,7 +41,7 @@ served to the internet; privacy lives in the Better Auth session and permission 
 Production deploys on every merge to `main`. **Staging does not deploy on every merge to
 `develop`** — see below.
 
-## Staging deploys on demand (`pnpm stage`)
+## Staging deploys on demand (`pnpm run stage`)
 
 Staging is only worth rebuilding when someone is about to browser-test it. Every service
 rebuilding on every merged PR is build minutes and churn spent on a copy nobody is looking at,
@@ -63,7 +63,7 @@ Railway skips a build when nothing in a service's watch patterns changed, so **p
 
 ```bash
 git checkout develop && git pull
-pnpm stage              # or: pnpm stage --dry-run
+pnpm run stage              # or: pnpm run stage --dry-run
 ```
 
 `scripts/stage.mjs` writes a timestamp into `deploy/staging-release.txt`, commits it and pushes

@@ -29,7 +29,6 @@
 	"private": true,
 	"scripts": {
 		"build": "pnpm -r build",
-		"change": "changeset",
 		"check-bundle": "tsx apps/central/bundle/check-bundle.ts",
 		"check-pkgs": "manypkg check",
 		"check-types": "pnpm -r check-types",

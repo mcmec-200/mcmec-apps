@@ -195,7 +195,7 @@ All changes go through branches and pull requests — never commit directly to `
 ### Feature → develop → main flow
 1. **Create a feature branch** from `develop`
 2. **Make changes and commit** — pre-commit hooks auto-run Biome lint/format on staged files
-3. **Add a changeset** if the PR affects app behavior: `pnpm change` — skip for CI/config-only changes
+3. **Add a changeset** if the PR affects app behavior: `pnpm changeset` — skip for CI/config-only changes
 4. **Push and open a PR to `develop`** — the pre-push hook runs `pnpm verify` first (about a minute; docs-only pushes skip it); the PR template pre-fills a checklist; auto-labeler tags the PR by affected area
 5. **Review, resolve conversations, and squash merge** into `develop` — no need to wait for CI
 6. **CI runs on `develop` after the merge** — if it fails, fix it before merging anything else
@@ -226,9 +226,11 @@ bypass; without it, PR the version commit into `develop` first, then re-run.
 
 Railway's **staging** environment does *not* rebuild on every merge to `develop`. Each
 `railway.json` has an `environments.staging` block watching one file, `deploy/staging-release.txt`,
-so pushes to `develop` build nothing. When you are ready to browser-test, run `pnpm stage` on a
+so pushes to `develop` build nothing. When you are ready to browser-test, run `pnpm run stage` on a
 clean, up-to-date `develop` — it stamps that file, commits and pushes, and all three staging
-services rebuild from the latest `develop`. `pnpm stage --dry-run` prints the plan.
+services rebuild from the latest `develop`. `pnpm run stage --dry-run` prints the plan.
+
+The `run` is needed: pnpm 12 has a built-in `pnpm stage` of its own.
 
 Production is unaffected: `main` still deploys on every merge. See `docs/railway-deployment.md`.
 
@@ -271,7 +273,7 @@ block the merge, and on `develop` after each merge, where they report. Keep `scr
 
 Every app deploys to **Railway**, one service per app plus `Postgres` and `electric`, in a
 `production` environment (← `main`) and a `staging` environment (← `develop`, rebuilt only by
-`pnpm stage`). Each app's build and start commands live in `apps/<app>/railway.json`; the
+`pnpm run stage`). Each app's build and start commands live in `apps/<app>/railway.json`; the
 repo-root `railway.json` belongs to `api`.
 
 - `central`: static SPA in `dist/`, served by `apps/central/server/serve.mjs` (`sirv` with the SPA

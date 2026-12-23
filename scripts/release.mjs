@@ -141,7 +141,7 @@ function readPlan() {
 		if (output.includes("no changesets were found")) {
 			fail(
 				"Some packages have changed but carry no changeset.",
-				"Run `pnpm change` to describe them, or `pnpm change --empty` if they need no release.",
+				"Run `pnpm changeset` to describe them, or `pnpm changeset --empty` if they need no release.",
 			);
 		}
 		fail("`changeset status` failed.", output.trim());
