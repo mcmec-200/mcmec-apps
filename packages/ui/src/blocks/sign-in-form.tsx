@@ -1,5 +1,7 @@
 import type { AuthClient } from "@mcmec/auth/client";
+import { RateLimitedError, UnauthenticatedError } from "@mcmec/auth/errors";
 import { signIn } from "@mcmec/auth/signIn";
+import { ErrorMessages } from "@mcmec/lib/constants/errors";
 import {
 	PasswordSchema,
 	ValidEmailSchema,
@@ -22,6 +24,18 @@ interface SignInFormProps {
 	onSignedIn: () => void;
 	/** The app's own route to password recovery. Rendered opposite the action. */
 	forgotPassword?: React.ReactNode;
+}
+
+/** Blames the credentials only when the api rejected them. */
+function failureMessage(error: unknown): string {
+	if (error instanceof UnauthenticatedError) {
+		// Deliberately does not say which half was wrong.
+		return "That email and password don't match an account.";
+	}
+	if (error instanceof RateLimitedError) {
+		return ErrorMessages.AUTH.RATE_LIMITED;
+	}
+	return ErrorMessages.AUTH.SIGN_IN_INCOMPLETE;
 }
 
 /**
@@ -51,9 +65,8 @@ export function SignInForm({
 					email: value.email,
 					password: value.password,
 				});
-			} catch {
-				// Deliberately does not say which half was wrong.
-				setError("That email and password don't match an account.");
+			} catch (error) {
+				setError(failureMessage(error));
 				return;
 			}
 			onSignedIn();

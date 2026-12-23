@@ -3,6 +3,8 @@ import {
 	AuthError,
 	ForbiddenError,
 	NoEmployeeError,
+	RateLimitedError,
+	SignInIncompleteError,
 	UnauthenticatedError,
 } from "./errors";
 
@@ -54,5 +56,27 @@ describe("NoEmployeeError", () => {
 		expect(error.name).toBe("NoEmployeeError");
 		expect(error.code).toBe("NO_EMPLOYEE");
 		expect(error.message).toBe("This account is not linked to an Employee.");
+	});
+});
+
+describe("RateLimitedError", () => {
+	it("should have correct defaults", () => {
+		const error = new RateLimitedError();
+		expect(error).toBeInstanceOf(AuthError);
+		expect(error.name).toBe("RateLimitedError");
+		expect(error.code).toBe("RATE_LIMITED");
+		expect(error.message).toBe(
+			"Too many sign-in attempts. Wait a moment and try again.",
+		);
+	});
+});
+
+describe("SignInIncompleteError", () => {
+	it("should have correct defaults", () => {
+		const error = new SignInIncompleteError();
+		expect(error).toBeInstanceOf(AuthError);
+		expect(error.name).toBe("SignInIncompleteError");
+		expect(error.code).toBe("SIGN_IN_INCOMPLETE");
+		expect(error.message).toBe("Sign-in couldn't be completed. Try again.");
 	});
 });
