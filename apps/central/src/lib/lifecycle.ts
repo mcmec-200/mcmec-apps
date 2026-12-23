@@ -24,7 +24,7 @@ type UpdatableCollection<TDraft> = {
 		id: string,
 		config: OperationConfig,
 		callback: (draft: WritableDeep<TDraft>) => void,
-	): { isPersisted: { promise: Promise<unknown> } };
+	): { when(state: "settled"): Promise<unknown> };
 };
 
 /**

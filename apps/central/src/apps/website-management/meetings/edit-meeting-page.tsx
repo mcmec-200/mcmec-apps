@@ -39,12 +39,10 @@ export function EditMeetingPage() {
 	const { meetingId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveMeetings } = useLiveQuery(
-		(q) =>
-			q
-				.from({ meeting: meetings })
-				.where(({ meeting }) => eq(meeting.id, meetingId)),
-		[meetings, meetingId],
+	const { data: liveMeetings } = useLiveQuery((q) =>
+		q
+			.from({ meeting: meetings })
+			.where(({ meeting }) => eq(meeting.id, meetingId)),
 	);
 	const meeting = liveMeetings[0] ?? loadedMeeting;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(meeting));

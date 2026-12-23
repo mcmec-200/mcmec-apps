@@ -26,15 +26,13 @@ export function JobPostingsPage() {
 	const { jobPostings } = route.useRouteContext();
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
-	const { data: postingList, collection } = useLiveQuery(
-		(q) =>
-			q.from({ posting: jobPostings }).select(({ posting }) => ({
-				id: posting.id,
-				is_closed: posting.is_closed,
-				published_at: posting.published_at,
-				title: posting.title,
-			})),
-		[jobPostings],
+	const { data: postingList, collection } = useLiveQuery((q) =>
+		q.from({ posting: jobPostings }).select(({ posting }) => ({
+			id: posting.id,
+			is_closed: posting.is_closed,
+			published_at: posting.published_at,
+			title: posting.title,
+		})),
 	);
 
 	const rows: JobPostingRow[] = postingList ?? [];

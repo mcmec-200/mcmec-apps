@@ -37,22 +37,18 @@ export function EditDocumentPage() {
 	const { documentId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveDocuments } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document: documents })
-				.where(({ document }) => eq(document.id, documentId)),
-		[documents, documentId],
+	const { data: liveDocuments } = useLiveQuery((q) =>
+		q
+			.from({ document: documents })
+			.where(({ document }) => eq(document.id, documentId)),
 	);
 	const document = liveDocuments[0] ?? loadedDocument;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(document));
 
-	const { data: categories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.orderBy(({ document_type }) => document_type.name),
-		[documentTypes],
+	const { data: categories } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.orderBy(({ document_type }) => document_type.name),
 	);
 
 	const items = categories.map((category) => ({

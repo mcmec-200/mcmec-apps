@@ -15,35 +15,31 @@ export function CreateSprayMissionPage() {
 		route.useRouteContext();
 	const navigate = route.useNavigate();
 
-	const { data: insecticideData } = useLiveQuery(
-		(q) =>
-			q
-				.from({ insecticide: insecticides })
-				.orderBy(({ insecticide }) => insecticide.trade_name)
-				.select(({ insecticide }) => ({
-					label: insecticide.trade_name,
-					value: insecticide.id,
-				})),
-		[insecticides],
+	const { data: insecticideData } = useLiveQuery((q) =>
+		q
+			.from({ insecticide: insecticides })
+			.orderBy(({ insecticide }) => insecticide.trade_name)
+			.select(({ insecticide }) => ({
+				label: insecticide.trade_name,
+				value: insecticide.id,
+			})),
 	);
 
-	const { data: municipalityData } = useLiveQuery(
-		(q) =>
-			q
-				.from({ municipality: municipalities })
-				.orderBy(({ municipality }) => municipality.name)
-				.select(({ municipality }) => ({
-					label: municipality.name,
-					value: municipality.id,
-				})),
-		[municipalities],
+	const { data: municipalityData } = useLiveQuery((q) =>
+		q
+			.from({ municipality: municipalities })
+			.orderBy(({ municipality }) => municipality.name)
+			.select(({ municipality }) => ({
+				label: municipality.name,
+				value: municipality.id,
+			})),
 	);
 
 	const handleSubmit = async (value: SprayMissionFormValues) => {
 		const now = new Date();
 		const { municipality_ids, ...details } = value;
 		// One request, both tables. Under the old path this was an insert followed by a
-		// separate PUT of the junction set, with an `await tx.isPersisted.promise` between them
+		// separate PUT of the junction set, with an `await tx.when("settled")` between them
 		// so the schedule existed before the second write could reference it — and nothing to
 		// undo the first if the second failed.
 		const id = crypto.randomUUID();

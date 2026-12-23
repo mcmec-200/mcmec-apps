@@ -21,25 +21,23 @@ export function NoticeCategoriesPage() {
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
 
-	const { data, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice_type: noticeTypes })
-				.leftJoin({ notice: notices }, ({ notice_type, notice }) =>
-					eq(notice_type.id, notice.notice_type_id),
-				)
-				.groupBy(({ notice_type }) => [
-					notice_type.id,
-					notice_type.name,
-					notice_type.description,
-				])
-				.select(({ notice_type, notice }) => ({
-					description: notice_type.description,
-					id: notice_type.id,
-					name: notice_type.name,
-					notices: count(notice?.id),
-				})),
-		[noticeTypes, notices],
+	const { data, collection } = useLiveQuery((q) =>
+		q
+			.from({ notice_type: noticeTypes })
+			.leftJoin({ notice: notices }, ({ notice_type, notice }) =>
+				eq(notice_type.id, notice.notice_type_id),
+			)
+			.groupBy(({ notice_type }) => [
+				notice_type.id,
+				notice_type.name,
+				notice_type.description,
+			])
+			.select(({ notice_type, notice }) => ({
+				description: notice_type.description,
+				id: notice_type.id,
+				name: notice_type.name,
+				notices: count(notice?.id),
+			})),
 	);
 
 	const rows: CategoryRow[] = data ?? [];

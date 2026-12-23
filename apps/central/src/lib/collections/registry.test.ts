@@ -1,3 +1,8 @@
+import {
+	createCollection,
+	createLiveQueryCollection,
+	localOnlyCollectionOptions,
+} from "@tanstack/db";
 import { describe, expect, it, vi } from "vitest";
 import { createCollectionRegistry } from "./registry";
 
@@ -80,6 +85,31 @@ describe("collection registry", () => {
 
 		const { notices } = await pending;
 		expect(notices.cleanup).toHaveBeenCalledOnce();
+	});
+
+	it("stops a collection a mounted screen is still reading", async () => {
+		// A real collection: it refuses a plain `cleanup()` while a live query subscribes to it.
+		const registry = createCollectionRegistry({
+			notices: async () =>
+				createCollection(
+					localOnlyCollectionOptions({
+						getKey: (row: { id: string }) => row.id,
+						id: "notices",
+						initialData: [{ id: "n1" }],
+					}),
+				),
+		});
+		const { notices } = await registry.use("notices");
+		const screen = createLiveQueryCollection((q) =>
+			q.from({ notice: notices }),
+		);
+		screen.subscribeChanges(() => {});
+		await screen.preload();
+		expect(screen.size).toBe(1);
+
+		await registry.endSession();
+
+		expect(notices.status).toBe("cleaned-up");
 	});
 
 	it("leaves nothing to clean up when nothing was asked for", async () => {

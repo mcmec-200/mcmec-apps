@@ -27,9 +27,8 @@ export function StaffEventsPage() {
 	const { staffEvents } = route.useRouteContext();
 	const navigate = useNavigate();
 	const search = route.useSearch();
-	const { data, collection } = useLiveQuery(
-		(q) => q.from({ event: staffEvents }),
-		[staffEvents],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ event: staffEvents }),
 	);
 
 	const rows: StaffEventRow[] = (data ?? []).map((event) => ({

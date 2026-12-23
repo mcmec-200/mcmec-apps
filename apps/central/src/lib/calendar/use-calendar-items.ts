@@ -34,21 +34,17 @@ export function useCalendarItems({
 	meetings?: CentralCollection<"meetings">;
 	spraySchedules?: CentralCollection<"spraySchedules">;
 }): { items: CalendarItem[]; isReady: boolean } {
-	const staffEventRows = useLiveQuery(
-		(q) => (staffEvents ? q.from({ event: staffEvents }) : undefined),
-		[staffEvents],
+	const staffEventRows = useLiveQuery((q) =>
+		staffEvents ? q.from({ event: staffEvents }) : undefined,
 	);
-	const holidayRows = useLiveQuery(
-		(q) => (holidays ? q.from({ holiday: holidays }) : undefined),
-		[holidays],
+	const holidayRows = useLiveQuery((q) =>
+		holidays ? q.from({ holiday: holidays }) : undefined,
 	);
-	const meetingRows = useLiveQuery(
-		(q) => (meetings ? q.from({ meeting: meetings }) : undefined),
-		[meetings],
+	const meetingRows = useLiveQuery((q) =>
+		meetings ? q.from({ meeting: meetings }) : undefined,
 	);
-	const missionRows = useLiveQuery(
-		(q) => (spraySchedules ? q.from({ mission: spraySchedules }) : undefined),
-		[spraySchedules],
+	const missionRows = useLiveQuery((q) =>
+		spraySchedules ? q.from({ mission: spraySchedules }) : undefined,
 	);
 
 	const items = useMemo(

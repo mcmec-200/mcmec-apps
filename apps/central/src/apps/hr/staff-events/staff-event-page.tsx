@@ -21,12 +21,10 @@ export function StaffEventPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: live } = useLiveQuery(
-		(q) =>
-			q
-				.from({ event: staffEvents })
-				.where(({ event }) => eq(event.id, staffEventId)),
-		[staffEvents, staffEventId],
+	const { data: live } = useLiveQuery((q) =>
+		q
+			.from({ event: staffEvents })
+			.where(({ event }) => eq(event.id, staffEventId)),
 	);
 	const event = live[0] ?? loaded;
 	const lifecycle = staffEventLifecycle(staffEvents, event);

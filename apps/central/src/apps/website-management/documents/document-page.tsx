@@ -20,24 +20,20 @@ export function DocumentPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveDocuments } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document: documents })
-				.where(({ document }) => eq(document.id, documentId)),
-		[documents, documentId],
+	const { data: liveDocuments } = useLiveQuery((q) =>
+		q
+			.from({ document: documents })
+			.where(({ document }) => eq(document.id, documentId)),
 	);
 	const document = liveDocuments[0] ?? loadedDocument;
 	const { id, document_type_id, fiscal_year, url, is_published } = document;
 	// A subscription, not a one-shot `documentTypes.get()`: the loader preloads `documentTypes`,
 	// and a preloaded collection nobody subscribes to syncs for the rest of the session
 	// (src/lib/collections/registry.ts).
-	const { data: liveTypes } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.where(({ document_type }) => eq(document_type.id, document_type_id)),
-		[documentTypes, document_type_id],
+	const { data: liveTypes } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.where(({ document_type }) => eq(document_type.id, document_type_id)),
 	);
 	const type = liveTypes[0]?.name;
 

@@ -86,22 +86,18 @@ export function PublicRequestPage() {
 	const { publicRequests, zipCodes } = route.useRouteContext();
 	const { requestId } = route.useParams();
 
-	const { data: request } = useLiveQuery(
-		(q) =>
-			q
-				.from({ r: publicRequests })
-				.where(({ r }) => eq(r.id, requestId))
-				.findOne(),
-		[publicRequests, requestId],
+	const { data: request } = useLiveQuery((q) =>
+		q
+			.from({ r: publicRequests })
+			.where(({ r }) => eq(r.id, requestId))
+			.findOne(),
 	);
 
-	const { data: zipCode } = useLiveQuery(
-		(q) =>
-			q
-				.from({ zc: zipCodes })
-				.where(({ zc }) => eq(zc.id, request?.zip_code_id ?? ""))
-				.findOne(),
-		[zipCodes, request?.zip_code_id],
+	const { data: zipCode } = useLiveQuery((q) =>
+		q
+			.from({ zc: zipCodes })
+			.where(({ zc }) => eq(zc.id, request?.zip_code_id ?? ""))
+			.findOne(),
 	);
 
 	if (!request) {

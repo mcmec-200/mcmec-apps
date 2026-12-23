@@ -48,21 +48,19 @@ export function PublicRequestsPage() {
 
 	// One collection for every intake type — filtered here. Requests are created by the public
 	// site (POST /api/requests); staff triage them here.
-	const { data, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ r: publicRequests })
-				.orderBy(({ r }) => r.created_at, "desc")
-				.select(({ r }) => ({
-					createdAt: r.created_at,
-					email: r.email,
-					id: r.id,
-					name: r.name,
-					phone: r.phone,
-					requestType: r.request_type,
-					status: r.status,
-				})),
-		[publicRequests],
+	const { data, collection } = useLiveQuery((q) =>
+		q
+			.from({ r: publicRequests })
+			.orderBy(({ r }) => r.created_at, "desc")
+			.select(({ r }) => ({
+				createdAt: r.created_at,
+				email: r.email,
+				id: r.id,
+				name: r.name,
+				phone: r.phone,
+				requestType: r.request_type,
+				status: r.status,
+			})),
 	);
 
 	const rows = (data ?? []) as RequestRow[];

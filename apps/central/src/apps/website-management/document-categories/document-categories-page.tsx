@@ -21,25 +21,23 @@ export function DocumentCategoriesPage() {
 	const navigate = route.useNavigate();
 	const search = route.useSearch();
 
-	const { data, collection } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.leftJoin({ document: documents }, ({ document_type, document }) =>
-					eq(document_type.id, document.document_type_id),
-				)
-				.groupBy(({ document_type }) => [
-					document_type.id,
-					document_type.name,
-					document_type.description,
-				])
-				.select(({ document_type, document }) => ({
-					description: document_type.description,
-					id: document_type.id,
-					name: document_type.name,
-					documents: count(document?.id),
-				})),
-		[documentTypes, documents],
+	const { data, collection } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.leftJoin({ document: documents }, ({ document_type, document }) =>
+				eq(document_type.id, document.document_type_id),
+			)
+			.groupBy(({ document_type }) => [
+				document_type.id,
+				document_type.name,
+				document_type.description,
+			])
+			.select(({ document_type, document }) => ({
+				description: document_type.description,
+				id: document_type.id,
+				name: document_type.name,
+				documents: count(document?.id),
+			})),
 	);
 
 	const rows: CategoryRow[] = data ?? [];

@@ -30,13 +30,11 @@ export function JobPostingPage() {
 
 	// Live, so returning from a Publish or Close on the edit screen shows the new status rather
 	// than the one the loader captured.
-	const { data: posting } = useLiveQuery(
-		(q) =>
-			q
-				.from({ posting: jobPostings })
-				.where(({ posting }) => eq(posting.id, postingId))
-				.findOne(),
-		[jobPostings, postingId],
+	const { data: posting } = useLiveQuery((q) =>
+		q
+			.from({ posting: jobPostings })
+			.where(({ posting }) => eq(posting.id, postingId))
+			.findOne(),
 	);
 
 	if (!posting) return null;

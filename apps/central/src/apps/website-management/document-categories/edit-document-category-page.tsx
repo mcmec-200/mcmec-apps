@@ -20,12 +20,10 @@ export function EditDocumentCategoryPage() {
 	const { categoryId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveCategories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.where(({ document_type }) => eq(document_type.id, categoryId)),
-		[documentTypes, categoryId],
+	const { data: liveCategories } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.where(({ document_type }) => eq(document_type.id, categoryId)),
 	);
 	const category = liveCategories[0] ?? loadedCategory;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(category));

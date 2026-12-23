@@ -20,11 +20,11 @@ function findRefusal(error: unknown): CommandRefusedError | undefined {
  * date can be changed — not in a toast on the page the user was sent to.
  */
 export async function saveHoliday(
-	tx: { isPersisted: { promise: Promise<unknown> } },
+	tx: { when(state: "settled"): Promise<unknown> },
 	failure: string,
 ): Promise<{ saved: true } | { saved: false; errors?: HolidayFieldErrors }> {
 	try {
-		await tx.isPersisted.promise;
+		await tx.when("settled");
 		return { saved: true };
 	} catch (error) {
 		const refusal = findRefusal(error);

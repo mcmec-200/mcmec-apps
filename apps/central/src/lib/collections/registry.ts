@@ -47,7 +47,9 @@
  *
  * `endSession()` runs `cleanup()` on every collection built so far — including one whose
  * import was still in flight — and throws the whole set away, so nothing one User loaded can
- * reach the next User on a shared workstation. The registry object itself survives (it lives
+ * reach the next User on a shared workstation. It passes `dependents: true` because a plain
+ * `cleanup()` rejects while a live query still reads the collection, and at sign-out React may not
+ * have committed the last screen's unmount yet. The registry object itself survives (it lives
  * in the router's context); only its contents are discarded.
  *
  * A cleaned-up collection is not dead: TanStack DB restarts its sync the moment anything
@@ -58,7 +60,9 @@
  */
 
 /** What the registry needs from a collection: a way to stop it. */
-export type Cleanable = { cleanup(): Promise<void> };
+export type Cleanable = {
+	cleanup(options?: { dependents?: boolean }): Promise<void>;
+};
 
 /** How to build each table's collection, keyed by the name routes ask for it by. */
 export type TableDefinitions = Record<string, () => Promise<Cleanable>>;
@@ -112,7 +116,9 @@ export function createCollectionRegistry<TTables extends TableDefinitions>(
 			const settled = await Promise.allSettled(ending);
 			await Promise.all(
 				settled.map((result) =>
-					result.status === "fulfilled" ? result.value.cleanup() : undefined,
+					result.status === "fulfilled"
+						? result.value.cleanup({ dependents: true })
+						: undefined,
 				),
 			);
 		},

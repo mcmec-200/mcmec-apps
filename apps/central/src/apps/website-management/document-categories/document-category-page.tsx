@@ -19,24 +19,20 @@ export function DocumentCategoryPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveCategories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document_type: documentTypes })
-				.where(({ document_type }) => eq(document_type.id, categoryId)),
-		[documentTypes, categoryId],
+	const { data: liveCategories } = useLiveQuery((q) =>
+		q
+			.from({ document_type: documentTypes })
+			.where(({ document_type }) => eq(document_type.id, categoryId)),
 	);
 	const category = liveCategories[0] ?? loadedCategory;
 
 	// The count is the whole reason this page has a danger zone rather than a row button: it is
 	// what decides whether Delete is offered at all, and the person about to click needs to see
 	// it. The server refuses the raced case with a 409 naming the blocker.
-	const { data: heldDocuments } = useLiveQuery(
-		(q) =>
-			q
-				.from({ document: documents })
-				.where(({ document }) => eq(document.document_type_id, categoryId)),
-		[documents, categoryId],
+	const { data: heldDocuments } = useLiveQuery((q) =>
+		q
+			.from({ document: documents })
+			.where(({ document }) => eq(document.document_type_id, categoryId)),
 	);
 	const documentCount = heldDocuments.length;
 

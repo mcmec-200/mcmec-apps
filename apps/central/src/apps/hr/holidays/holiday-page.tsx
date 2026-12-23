@@ -18,12 +18,10 @@ export function HolidayPage() {
 
 	// Read live rather than from the loader's one-shot read, which can land on the shape
 	// snapshot before the change log applies — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveHolidays } = useLiveQuery(
-		(q) =>
-			q
-				.from({ holiday: holidays })
-				.where(({ holiday }) => eq(holiday.id, holidayId)),
-		[holidays, holidayId],
+	const { data: liveHolidays } = useLiveQuery((q) =>
+		q
+			.from({ holiday: holidays })
+			.where(({ holiday }) => eq(holiday.id, holidayId)),
 	);
 	const holiday = liveHolidays[0] ?? loadedHoliday;
 	// Back to the year this Holiday belongs to, which is the year it is observed in.

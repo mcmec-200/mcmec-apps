@@ -35,9 +35,8 @@ export function HolidaysPage() {
 	const search = route.useSearch();
 	const year = search.year ?? yearOf(commissionToday());
 
-	const { data, collection } = useLiveQuery(
-		(q) => q.from({ holiday: holidays }),
-		[holidays],
+	const { data, collection } = useLiveQuery((q) =>
+		q.from({ holiday: holidays }),
 	);
 
 	const rows: HolidayRow[] = (data ?? [])

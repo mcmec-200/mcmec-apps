@@ -24,7 +24,7 @@ export type SubmitPublicRequestResult = {
 };
 
 export const submitPublicRequestServerFn = createServerFn({ method: "POST" })
-	.inputValidator(EnvelopeSchema)
+	.validator(EnvelopeSchema)
 	.handler(async ({ data }): Promise<SubmitPublicRequestResult> => {
 		const apiUrl = process.env.API_URL;
 		if (!apiUrl) {

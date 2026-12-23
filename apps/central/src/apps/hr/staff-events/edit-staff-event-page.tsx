@@ -25,12 +25,10 @@ export function EditStaffEventPage() {
 	const { staffEventId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: live } = useLiveQuery(
-		(q) =>
-			q
-				.from({ event: staffEvents })
-				.where(({ event }) => eq(event.id, staffEventId)),
-		[staffEvents, staffEventId],
+	const { data: live } = useLiveQuery((q) =>
+		q
+			.from({ event: staffEvents })
+			.where(({ event }) => eq(event.id, staffEventId)),
 	);
 	const event = live[0] ?? loaded;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(event));

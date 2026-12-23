@@ -35,22 +35,16 @@ export function EditNoticePage() {
 	const { noticeId } = route.useParams();
 
 	// Seed from the live row, not the loader's one-shot read — see @mcmec/ui/hooks/use-form-seed.
-	const { data: liveNotices } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice: notices })
-				.where(({ notice }) => eq(notice.id, noticeId)),
-		[notices, noticeId],
+	const { data: liveNotices } = useLiveQuery((q) =>
+		q.from({ notice: notices }).where(({ notice }) => eq(notice.id, noticeId)),
 	);
 	const notice = liveNotices[0] ?? loadedNotice;
 	const { seedKey, latchProps } = useFormSeed(rowVersion(notice));
 
-	const { data: categories } = useLiveQuery(
-		(q) =>
-			q
-				.from({ notice_type: noticeTypes })
-				.orderBy(({ notice_type }) => notice_type.name),
-		[noticeTypes],
+	const { data: categories } = useLiveQuery((q) =>
+		q
+			.from({ notice_type: noticeTypes })
+			.orderBy(({ notice_type }) => notice_type.name),
 	);
 
 	const items = categories.map((category) => ({
