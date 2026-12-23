@@ -3,6 +3,7 @@ import {
 	expect,
 	type Page,
 	type Request,
+	type Response,
 } from "@playwright/test";
 import { Records } from "./records";
 import { type Role, sessionFile, target } from "./target";
@@ -115,27 +116,37 @@ export async function signIn(page: Page, role: Role): Promise<void> {
 	await fillSignIn(page, role);
 }
 
+/**
+ * Presses a signed-out form's button and returns the api's answer. Deployed, the api limits how
+ * fast one address may use each endpoint, so a refusal for that is waited out, once.
+ */
+export async function submitAuth(
+	page: Page,
+	button: string,
+	path: string,
+): Promise<Response> {
+	const submit = async () => {
+		const answered = page.waitForResponse(
+			(res) =>
+				res.url().split("?")[0] === `${target.api}${path}` &&
+				res.request().method() === "POST",
+		);
+		await page.getByRole("button", { name: button }).click();
+		return answered;
+	};
+	const res = await submit();
+	if (res.status() !== 429) return res;
+	const seconds = Number(res.headers()["x-retry-after"] ?? 10);
+	await page.waitForTimeout((seconds + 1) * 1000);
+	return submit();
+}
+
 /** Signs in on the page already open, keeping whatever the tab still holds in memory. */
 export async function fillSignIn(page: Page, role: Role): Promise<void> {
 	if (!target.password) throw new Error("set E2E_PASSWORD");
 	await page.getByLabel("Email").fill(target.emails[role]);
 	await page.getByLabel("Password", { exact: true }).fill(target.password);
-	const submit = async () => {
-		const answered = page.waitForResponse(
-			(res) =>
-				res.url() === `${target.api}/api/auth/sign-in/email` &&
-				res.request().method() === "POST",
-		);
-		await page.getByRole("button", { name: "Sign in" }).click();
-		return answered;
-	};
-	const res = await submit();
-	// Deployed, the api limits how fast one address may sign in; five Users in a row is too fast.
-	if (res.status() === 429) {
-		const seconds = Number(res.headers()["x-retry-after"] ?? 10);
-		await page.waitForTimeout((seconds + 1) * 1000);
-		await submit();
-	}
+	await submitAuth(page, "Sign in", "/api/auth/sign-in/email");
 	await page.waitForURL((url) => url.pathname !== "/login");
 }
 
