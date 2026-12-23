@@ -157,6 +157,21 @@ describe("ChoosePasswordForm", () => {
 	const newLink = () =>
 		screen.queryByRole("link", { name: "Request a new link" });
 
+	it("keeps offering a new link after a rejection, whatever a retry runs into", async () => {
+		const resetPassword = renderForm();
+		resetPassword.mockImplementationOnce(
+			answers(failure(400, { code: "INVALID_TOKEN" })),
+		);
+		submit();
+		await waitFor(() => expect(status()).toBe(INVALID_TOKEN));
+		expect(newLink()).not.toBeNull();
+
+		resetPassword.mockImplementationOnce(unreachable);
+		submit();
+		await waitFor(() => expect(status()).toBe(INCOMPLETE));
+		expect(newLink()).not.toBeNull();
+	});
+
 	it.each([
 		["the link was rejected", { linkRejected: true }, INVALID_TOKEN],
 		[

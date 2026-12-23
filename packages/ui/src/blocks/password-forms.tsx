@@ -206,7 +206,6 @@ function TokenPasswordForm({
 		onSubmit: async ({ value }) => {
 			setStatus("idle");
 			setErrorMessage("");
-			setTokenRejected(false);
 
 			if (value.password !== value.confirmPassword) {
 				setStatus("error");
@@ -224,7 +223,8 @@ function TokenPasswordForm({
 			if (error || !data) {
 				setStatus("error");
 				setErrorMessage(choosePasswordFailure(error, copy));
-				setTokenRejected(isTokenRejected(error));
+				// Never cleared: a rejected token stays rejected, whatever a retry runs into.
+				if (isTokenRejected(error)) setTokenRejected(true);
 				return;
 			}
 
