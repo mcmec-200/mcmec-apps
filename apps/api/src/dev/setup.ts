@@ -57,7 +57,7 @@ MIGRATION_DATABASE_URL=${OWNER_URL}
 BETTER_AUTH_URL=http://localhost:3543
 BETTER_AUTH_SECRET=${randomBytes(32).toString("hex")}
 TRUSTED_ORIGINS=https://localhost:3444
-AUTH_RESET_URL=https://localhost:3444/reset-password
+AUTH_RESET_URL=https://localhost:3444/set-password
 ELECTRIC_URL=http://localhost:3530
 ELECTRIC_SECRET=local-dev-electric-secret
 # Cloudflare's published always-passes test secret.
