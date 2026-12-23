@@ -42,6 +42,7 @@
 		"prepare": "husky",
 		"release": "node scripts/release.mjs",
 		"stage": "node scripts/stage.mjs",
+		"verify": "node scripts/verify.mjs",
 		"version-pkgs": "changeset version"
 	},
 	"version": "0.1.0"
