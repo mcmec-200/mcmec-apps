@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { UnauthenticatedError } from "./errors";
+import {
+	RateLimitedError,
+	SignInIncompleteError,
+	UnauthenticatedError,
+} from "./errors";
 
 const mockEmailSignIn = vi.fn();
 const mockClient = {
@@ -42,7 +46,7 @@ describe("signIn", () => {
 		});
 	});
 
-	it("should throw UnauthenticatedError when authentication fails", async () => {
+	it("should throw UnauthenticatedError when the api rejects the credentials", async () => {
 		mockEmailSignIn.mockResolvedValue({
 			data: null,
 			error: { message: "Invalid credentials", status: 401 },
@@ -51,13 +55,42 @@ describe("signIn", () => {
 		await expect(signIn(validInput)).rejects.toThrow(UnauthenticatedError);
 	});
 
-	it("should throw UnauthenticatedError when no data is returned", async () => {
+	it("should throw RateLimitedError on a 429", async () => {
+		mockEmailSignIn.mockResolvedValue({
+			data: null,
+			error: { message: "Too many requests", status: 429 },
+		});
+
+		await expect(signIn(validInput)).rejects.toThrow(RateLimitedError);
+	});
+
+	it.each([
+		500, 503,
+	])("should throw SignInIncompleteError on a %i", async (status) => {
+		mockEmailSignIn.mockResolvedValue({
+			data: null,
+			error: { status },
+		});
+
+		await expect(signIn(validInput)).rejects.toThrow(SignInIncompleteError);
+	});
+
+	it("should throw SignInIncompleteError, keeping the cause, when the api is never reached", async () => {
+		const cause = new TypeError("Failed to fetch");
+		mockEmailSignIn.mockRejectedValue(cause);
+
+		const error = await signIn(validInput).catch((e) => e);
+		expect(error).toBeInstanceOf(SignInIncompleteError);
+		expect(error.cause).toBe(cause);
+	});
+
+	it("should throw SignInIncompleteError when there is neither data nor error", async () => {
 		mockEmailSignIn.mockResolvedValue({
 			data: null,
 			error: null,
 		});
 
-		await expect(signIn(validInput)).rejects.toThrow(UnauthenticatedError);
+		await expect(signIn(validInput)).rejects.toThrow(SignInIncompleteError);
 	});
 
 	it("should throw error for invalid email format", async () => {
