@@ -57,6 +57,9 @@ export const proxy = process.env.HTTPS_PROXY
 	? { bypass: "localhost,127.0.0.1", server: process.env.HTTPS_PROXY }
 	: undefined;
 
+/** Where the local api sends its mail, for the one test that reads it (support/inbox.ts). */
+export const MAIL_PORT = 3749;
+
 /** The saved session of one User, written by tests/auth.setup.ts. */
 export const sessionFile = (role: Role) =>
 	fileURLToPath(new URL(`../.auth/${role}.json`, import.meta.url));

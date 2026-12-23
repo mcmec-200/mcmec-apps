@@ -4,7 +4,7 @@ Browser tests for `central` and `public`, with Playwright. They cover most of
 `docs/staff-spa-staging-check.md`, plus the server rendering of every public page.
 
 ```bash
-pnpm dev:setup   # once, and after pulling migrations: the database and the accounts
+pnpm dev:setup   # once, and after a pull that adds migrations or accounts
 pnpm e2e         # builds both apps, starts everything, runs the suite (about a minute)
 pnpm e2e access  # only the specs whose path matches
 ```
@@ -54,7 +54,6 @@ behind.
 
 ## Not covered
 
-- Mailing a reset link, and choosing a password with a real one.
+- Delivery of mail. Locally the api sends it to the suite, which follows the reset link in it;
+  nothing checks that Resend accepts it or that it reaches an inbox.
 - Submitting a public form: Turnstile is there to stop a browser like this one.
-- The Holiday Schedule's **Next** badge and muted past Holidays, which depend on the real ones.
-  `central`'s Vitest suite covers both.

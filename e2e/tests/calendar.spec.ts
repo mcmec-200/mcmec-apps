@@ -323,6 +323,33 @@ test("the Holiday Schedule reads a year at a time", async ({
 	).toBeVisible();
 });
 
+test("the Holiday Schedule mutes what is past and badges what is next", async ({
+	page,
+	records,
+}) => {
+	const holiday = async (name: string, observed_on: string) => {
+		await records.create("holidays", "employees.createHoliday", {
+			falls_on: null,
+			name: `${PREFIX} ${name}`,
+			observed_on,
+		});
+		return page.getByRole("row").filter({ hasText: `${PREFIX} ${name}` });
+	};
+	const past = await holiday("Past", `${CALENDAR_YEAR}-10-12`);
+	const next = await holiday("Coming up", `${CALENDAR_YEAR}-11-11`);
+	const later = await holiday("Later", `${CALENDAR_YEAR}-12-25`);
+
+	// The page asks the browser what today is, so today can be in a year with no real Holidays.
+	await page.clock.setFixedTime(new Date(`${CALENDAR_YEAR}-10-15T16:00:00Z`));
+	await page.goto("/holidays");
+	await expect(next.getByText("Next", { exact: true })).toBeVisible();
+	await expect(page.getByText("Next", { exact: true })).toHaveCount(1);
+	const color = (row: typeof past) =>
+		row.evaluate((el) => getComputedStyle(el).color);
+	expect(await color(later)).toBe(await color(next));
+	expect(await color(past)).not.toBe(await color(next));
+});
+
 test.describe("as HR", () => {
 	signedInAs("hr");
 

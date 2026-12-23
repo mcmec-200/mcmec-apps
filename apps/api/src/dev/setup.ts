@@ -24,7 +24,8 @@ const APP_URL = `postgresql://app_rw:app_rw@${DATABASE}`;
 const PASSWORD = "local-dev-password";
 /**
  * One User who can open every App, then the five of docs/staff-spa-staging-check.md, which the e2e
- * suite signs in as: one per App Role, one with none, and one with no linked Employee.
+ * suite signs in as: one per App Role, one with none, and one with no linked Employee. The last is
+ * the e2e suite's alone, because it changes the password.
  */
 const ACCOUNTS: {
 	email: string;
@@ -47,6 +48,7 @@ const ACCOUNTS: {
 		name: "Local NoEmployee",
 		role: null,
 	},
+	{ email: "reset@example.com", name: "Local Reset", role: null },
 ];
 
 const ENV_FILES = {
