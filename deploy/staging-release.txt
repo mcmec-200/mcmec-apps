@@ -7,5 +7,5 @@
 #
 # Do not edit by hand — run `pnpm stage`.
 
-released: 2026-12-23T05:53:52.536Z
-commit: 899498a chore: upgrade TanStack, the Electric client and Vite 8 (#328)
+released: 2026-12-23T16:59:30.494Z
+commit: b0d595c fix(api): retry a shape request when Electric drops the connection (#333)
